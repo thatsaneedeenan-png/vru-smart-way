@@ -13,7 +13,7 @@ main{max-width:1560px;margin:auto;padding:0 clamp(16px,4vw,62px)}.intro{display:
 <body>
 <header class="topbar"><a class="brand" href="./" aria-label="หน้าหลัก VRU Smart Way"><div class="brandmark"><span>V</span><i></i></div><div><strong>VRU <b>Smart Way</b></strong><small>Campus navigation</small></div></a><nav aria-label="เมนูหลัก"><button class="nav-item active" data-view="search">⌕ <span>ค้นหาสถานที่</span></button><button class="nav-item" data-view="qr">▦ <span>QR Code</span></button><button class="nav-item" data-view="saved">♡ <span>ที่บันทึก</span></button><button class="nav-item" data-view="admin">⚙ <span>จัดการข้อมูล</span></button></nav><div class="pilot">ต้นแบบนักศึกษา</div></header>
 <main>
-<section class="intro"><div class="intro-copy"><p class="eyebrow">มหาวิทยาลัยราชภัฏวไลยอลงกรณ์ · ปทุมธานี</p><h1>วันนี้เรียน <em>ที่ไหน?</em></h1><p>ค้นหาหมายเลขห้องหรือชื่ออาคาร แล้วเลือกจุดเริ่มต้นเพื่อดูเส้นทางเดินเท้า</p></div><button id="gps-hero" class="primary gps-btn"><span class="target-icon">◎</span><span>ใช้ตำแหน่งของฉัน<small>เปิด GPS บนอุปกรณ์</small></span></button></section>
+<section class="intro"><div class="intro-copy"><p class="eyebrow">มหาวิทยาลัยราชภัฏวไลยอลงกรณ์ · ปทุมธานี</p><h1>วันนี้เรียน <em>ที่ไหน?</em></h1><p>ค้นหาหมายเลขห้องหรือชื่ออาคาร แล้วกดนำทางเพื่อดูเส้นทางจาก QR หรือ GPS</p></div><button id="gps-hero" class="primary gps-btn"><span class="target-icon">◎</span><span>ใช้ตำแหน่งของฉัน<small>เปิด GPS บนอุปกรณ์</small></span></button></section>
 <section class="workspace" aria-label="ค้นหาและนำทาง">
 <div class="directory panel"><div id="origin-banner" class="origin-banner" hidden><span>◎</span><div><small>จุดเริ่มต้นของคุณ</small><strong id="origin-banner-name"></strong></div><button id="clear-origin" aria-label="ล้างจุดเริ่มต้น">×</button></div>
 <div class="search-box"><label for="search">ค้นหาปลายทาง</label><div class="input-wrap"><span class="search-icon">⌕</span><input id="search" autocomplete="off" placeholder="เช่น MS201, SLB302, ศูนย์อาหาร"><button id="clear-search" aria-label="ล้างการค้นหา" hidden>×</button></div><div class="search-suggestions" id="suggestions"><button data-query="MS201">MS201</button><button data-query="IT201">IT201</button><button data-query="SLB302">SLB302</button><button data-query="ศูนย์อาหาร">ศูนย์อาหาร</button></div></div>
@@ -1335,6 +1335,7 @@ let {buildings,rooms}=data;
 const getB=id=>buildings.find(b=>b.id===id);
 const getR=code=>rooms.find(r=>norm(r.code)===norm(code));
 let currentTab='all',category='all',view='search',showAll=false,selected=null,origin=null,userGPS=null,route=null,routeLoading=false,routeToken=0;
+let navigationRequested=false,gpsRequestVersion=0;
 let toastTimer;
 function toast(t){$('toast').textContent=t;$('toast').hidden=false;clearTimeout(toastTimer);toastTimer=setTimeout(()=>$('toast').hidden=true,3600)}
 function latLng(b){return [b.lat,b.lng]}
@@ -1374,8 +1375,8 @@ function renderResults(){
  $('results').innerHTML=items.length?items.map(([b,r])=>resultCard(b,r)).join(''):'<div class="no-result"><strong>ไม่พบข้อมูล'+(view==='saved'?'ที่บันทึกไว้':'ที่ค้นหา')+'</strong>'+(view==='saved'?'แตะรูปหัวใจเพื่อบันทึกสถานที่':'ลองค้นหาชื่ออาคารหรือรหัสห้องอื่น หากไม่มีห้องนี้ ทีมสำรวจสามารถเพิ่มข้อมูลได้')+'</div>';
  $('counts').textContent=buildings.length+' สถานที่ · '+rooms.length+' ห้อง / จุดติดต่อ · ข้อมูลอ้างอิง';
 }
-function selectKey(key,scroll=true){let [type,...rest]=key.split(':'),value=rest.join(':');let r=type==='room'?getR(value):null;let b=r?getB(r.building):getB(value);if(!b)return;selected={b,r,key:keyFor(b,r)};route=null;routeToken++;routeLoading=false;renderResults();updateNavigation();if(origin)fitJourney();else{center=latLng(b);zoom=Math.max(zoom,17);renderMap()}if(scroll&&window.matchMedia('(max-width:760px)').matches)document.querySelector('.map-panel').scrollIntoView({behavior:'smooth',block:'start'})}
-function chooseOrigin(b,fromQR=false){if(!b)return;origin={kind:'building',id:b.id,name:b.name,lat:b.lat,lng:b.lng,fromQR};route=null;routeToken++;routeLoading=false;$('origin-select').value=b.id;updateNavigation();if(selected)fitJourney();else{center=latLng(b);zoom=Math.max(zoom,17);renderMap();$('empty-nav').innerHTML='<div class="empty-route-icon">◎</div><div><strong>จุดเริ่มต้น: '+esc(b.name)+'</strong><p>'+(fromQR?'ระบุจาก QR Code แล้ว ':'')+'ค้นหาห้องเรียนหรืออาคารที่ต้องการไป</p></div>';}toast((fromQR?'ระบุจาก QR: ':'จุดเริ่มต้น: ')+b.name)}
+function selectKey(key,scroll=true){let [type,...rest]=key.split(':'),value=rest.join(':');let r=type==='room'?getR(value):null;let b=r?getB(r.building):getB(value);if(!b)return;navigationRequested=false;selected={b,r,key:keyFor(b,r)};route=null;routeToken++;routeLoading=false;renderResults();updateNavigation();if(origin)fitJourney();else{center=latLng(b);zoom=Math.max(zoom,17);renderMap()}if(scroll&&window.matchMedia('(max-width:760px)').matches)document.querySelector('.map-panel').scrollIntoView({behavior:'smooth',block:'start'})}
+function chooseOrigin(b,fromQR=false){if(!b)return;gpsRequestVersion++;origin={kind:'building',id:b.id,name:b.name,lat:b.lat,lng:b.lng,fromQR};route=null;routeToken++;routeLoading=false;$('origin-select').value=b.id;updateNavigation();if(selected)fitJourney();else{center=latLng(b);zoom=Math.max(zoom,17);renderMap();$('empty-nav').innerHTML='<div class="empty-route-icon">◎</div><div><strong>จุดเริ่มต้น: '+esc(b.name)+'</strong><p>'+(fromQR?'ระบุจาก QR Code แล้ว ':'')+'ค้นหาห้องเรียนหรืออาคารที่ต้องการไป</p></div>';}toast((fromQR?'ระบุจาก QR: ':'จุดเริ่มต้น: ')+b.name);if(selected&&navigationRequested)getRoute()}
 function updateNavigation(){
  $('origin-banner').hidden=!origin;$('origin-banner-name').textContent=origin?origin.name+(origin.fromQR?' · จาก QR':''):'';document.querySelector('.map-panel').classList.toggle('route-active',!!selected);
  $('empty-nav').hidden=!!selected;$('route-panel').hidden=!selected;if(!selected)return;
@@ -1397,13 +1398,23 @@ function updateNavigation(){
 }
 function formatM(m){return m>=1000?(m/1000).toFixed(2)+' กม.':Math.round(m)+' ม.'}
 function haversine(a,b){const R=6371000,p=Math.PI/180,lat=(b.lat-a.lat)*p,lng=(b.lng-a.lng)*p,x=Math.sin(lat/2)**2+Math.cos(a.lat*p)*Math.cos(b.lat*p)*Math.sin(lng/2)**2;return 2*R*Math.asin(Math.sqrt(Math.min(1,x)))}
+function navigateNow(key){
+ if(key)selectKey(key);
+ if(!selected)return;
+ navigationRequested=true;
+ if(origin){getRoute();return}
+ requestGPS();
+}
 function requestGPS(survey=false){
- if(!navigator.geolocation){toast('อุปกรณ์นี้ไม่รองรับ GPS');return}
+ if(!navigator.geolocation){toast('อุปกรณ์นี้ไม่รองรับ GPS — เลือกอาคารเริ่มต้นแทนได้');if(!survey&&selected){$('origin-picker').hidden=false;$('route-message').textContent='กรุณาเลือกจุดเริ่มต้นจากรายการอาคาร';}return}
+ const gpsVersion=survey?null:++gpsRequestVersion;
+ if(!survey&&selected&&!origin){$('origin-picker').hidden=false;$('route-message').textContent='กำลังค้นหาตำแหน่ง GPS · อนุญาตตำแหน่งหรือเลือกจุดเริ่มต้นจากรายการ';}
  toast('กำลังขอตำแหน่งจากอุปกรณ์…');navigator.geolocation.getCurrentPosition(p=>{
+  if(!survey&&gpsVersion!==gpsRequestVersion)return;
   const {latitude,longitude,accuracy}=p.coords;
   if(survey){$('admin-lat').value=latitude.toFixed(7);$('admin-lng').value=longitude.toFixed(7);$('admin-status').textContent='รับพิกัดแล้ว (ความแม่นยำประมาณ ±'+Math.round(accuracy)+' เมตร) กรุณาตรวจสอบก่อนบันทึก';return}
-  userGPS={kind:'gps',name:'ตำแหน่งของฉัน',lat:latitude,lng:longitude,accuracy};origin=userGPS;route=null;routeToken++;routeLoading=false;updateNavigation();if(selected)fitJourney();else{center=latLng(userGPS);zoom=16;renderMap();$('empty-nav').innerHTML='<div class="empty-route-icon">◎</div><div><strong>พบตำแหน่งของคุณแล้ว</strong><p>เลือกจุดหมายที่ต้องการเดินทาง</p></div>';}toast('ได้รับตำแหน่ง GPS แล้ว');
- },err=>{toast(err.code===1?'ยังไม่ได้อนุญาต GPS — เลือกอาคารเริ่มต้นแทนได้':err.code===3?'ค้นหาตำแหน่งไม่ทัน — ลองอีกครั้งหรือเลือกอาคาร':'รับตำแหน่งไม่ได้ — เลือกอาคารเริ่มต้นแทนได้');if(selected)$('origin-picker').hidden=false},{enableHighAccuracy:true,timeout:13000,maximumAge:10000});
+  userGPS={kind:'gps',name:'ตำแหน่งของฉัน',lat:latitude,lng:longitude,accuracy};origin=userGPS;route=null;routeToken++;routeLoading=false;updateNavigation();if(selected)fitJourney();else{center=latLng(userGPS);zoom=16;renderMap();$('empty-nav').innerHTML='<div class="empty-route-icon">◎</div><div><strong>พบตำแหน่งของคุณแล้ว</strong><p>เลือกจุดหมายที่ต้องการเดินทาง</p></div>';}toast('ได้รับตำแหน่ง GPS แล้ว');if(selected&&navigationRequested)getRoute();
+ },err=>{if(!survey&&gpsVersion!==gpsRequestVersion)return;toast(err.code===1?'ยังไม่ได้อนุญาต GPS — เลือกอาคารเริ่มต้นแทนได้':err.code===3?'ค้นหาตำแหน่งไม่ทัน — ลองอีกครั้งหรือเลือกอาคาร':'รับตำแหน่งไม่ได้ — เลือกอาคารเริ่มต้นแทนได้');if(!survey&&selected){$('origin-picker').hidden=false;$('route-message').textContent='ยังไม่ได้ตำแหน่ง GPS · เลือกอาคารเริ่มต้นเพื่อเริ่มนำทางได้ทันที หรือกดใช้ GPS อีกครั้ง';}},{enableHighAccuracy:true,timeout:13000,maximumAge:10000});
 }
 async function getRoute(){
  if(!selected)return;if(!origin){$('origin-picker').hidden=false;$('origin-select').focus();toast('กรุณาเลือกจุดเริ่มต้นก่อน');return;}
@@ -1489,13 +1500,13 @@ $('search').onkeydown=e=>{if(e.key==='Enter'){const first=qs('.card-result');if(
 $('clear-search').onclick=()=>{$('search').value='';$('search').focus();showAll=false;currentTab='all';category='all';setTabStyles();renderResults();renderMap()};
 qsa('[data-query]').forEach(b=>b.onclick=()=>{$('search').value=b.dataset.query;currentTab='all';category='all';view='search';setTabStyles();renderResults();renderMap();$('search').focus()});
 $('all-results').onclick=()=>{showAll=true;renderResults()};
-$('results').onclick=e=>{const fav=e.target.closest('[data-fav]'),go=e.target.closest('[data-go]'),card=e.target.closest('[data-key]');if(fav){toggleFav(fav.dataset.fav);return}if(go||card)selectKey((go?.dataset.go||card.dataset.key))};
+$('results').onclick=e=>{const fav=e.target.closest('[data-fav]'),go=e.target.closest('[data-go]'),card=e.target.closest('[data-key]');if(fav){toggleFav(fav.dataset.fav);return}if(go){navigateNow(go.dataset.go);return}if(card)selectKey(card.dataset.key)};
 $('results').onkeydown=e=>{if((e.key==='Enter'||e.key===' ')&&e.target.classList.contains('card-result')){e.preventDefault();selectKey(e.target.dataset.key)}};
 ['gps-hero','map-gps','origin-gps'].forEach(id=>$(id).onclick=()=>requestGPS());
-$('clear-origin').onclick=()=>{origin=null;userGPS=null;route=null;routeToken++;routeLoading=false;$('empty-nav').innerHTML='<div class="empty-route-icon">⌖</div><div><strong>พร้อมออกเดินทาง</strong><p>เลือกห้องเรียนหรืออาคารจากรายการเพื่อเริ่มนำทาง</p></div>';updateNavigation();renderMap();toast('ล้างจุดเริ่มต้นแล้ว')};
+$('clear-origin').onclick=()=>{navigationRequested=false;gpsRequestVersion++;origin=null;userGPS=null;route=null;routeToken++;routeLoading=false;$('empty-nav').innerHTML='<div class="empty-route-icon">⌖</div><div><strong>พร้อมออกเดินทาง</strong><p>เลือกห้องเรียนหรืออาคารจากรายการเพื่อเริ่มนำทาง</p></div>';updateNavigation();renderMap();toast('ล้างจุดเริ่มต้นแล้ว')};
 $('origin-edit').onclick=()=>{$('origin-picker').hidden=!$('origin-picker').hidden};
 $('origin-select').onchange=e=>{const b=getB(e.target.value);if(b)chooseOrigin(b)};
-$('route-btn').onclick=getRoute;$('favorite-detail').onclick=()=>{if(selected)toggleFav(selected.key)};$('qr-detail').onclick=()=>openQR(selected?.b.id||'B12');
+$('route-btn').onclick=()=>navigateNow();$('favorite-detail').onclick=()=>{if(selected)toggleFav(selected.key)};$('qr-detail').onclick=()=>openQR(selected?.b.id||'B12');
 $('qr-select').onchange=updateQR;$('qr-copy').onclick=()=>{const link=qrLink($('qr-select').value);$('qr-paste').value=link;copyText(link)};
 $('qr-use').onclick=()=>{const b=parseOrigin($('qr-paste').value);if(!b){$('qr-status').textContent='ไม่พบรหัสจุดเริ่มต้นในฐานข้อมูล';return}$('qr-dialog').close();chooseOrigin(b,true)};
 qsa('[data-close]').forEach(b=>b.onclick=()=>$(b.dataset.close).close());
