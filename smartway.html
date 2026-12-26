@@ -218,7 +218,7 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible{ou
 <section class="admin-section"><h3>เพิ่มหรือแก้ไขอาคารและพิกัด</h3><form id="building-form"><label>เลือกอาคาร<select id="admin-building"></select></label><div class="form-grid"><label>รหัสอาคาร<input id="admin-id" required placeholder="B59"></label><label>ชื่อสถานที่<input id="admin-name" required></label><label>ประเภท<select id="admin-cat"><option value="learn">อาคารเรียน</option><option value="office">สำนักงาน</option><option value="food">อาหาร/บริการ</option><option value="dorm">หอพัก</option><option value="sport">กีฬา</option></select></label><label>คำค้นเพิ่มเติม<input id="admin-alias"></label><label>ละติจูด<input id="admin-lat" type="number" step="any" readonly></label><label>ลองจิจูด<input id="admin-lng" type="number" step="any" readonly></label></div><div class="form-grid"><label>รหัสทีมสำรวจ<input id="survey-team" required placeholder="เช่น ทีม 1"></label><label>จุดสังเกตทางเข้า<input id="survey-entrance" required placeholder="เช่น ประตูหน้า ป้ายอาคาร"></label></div><label>หมายเหตุ (ถ้ามี)<input id="admin-note" placeholder="เช่น ทางเข้าที่ใช้จริง"></label><p id="survey-reading" class="muted-tip" aria-live="polite"></p><label class="check-label"><input type="checkbox" id="survey-confirm" required> ยืนอยู่ที่ทางเข้าอาคารจริงและตรวจสอบชื่ออาคารแล้ว</label><div class="row-buttons"><button type="button" id="survey-gps" class="secondary">◎ บันทึกพิกัดปัจจุบัน</button><button class="primary" type="submit">บันทึกอาคาร</button></div></form></section>
 <section class="admin-section"><h3>เพิ่มหรือแก้ไขห้องเรียน</h3><form id="room-form"><label>เลือกห้อง<select id="admin-room"></select></label><div class="form-grid"><label>หมายเลขห้อง<input id="room-code" required placeholder="เช่น IT201"></label><label>ชั้น<input id="room-floor" required placeholder="2"></label><label>ชื่อห้อง<input id="room-name" required></label><label>อาคาร<select id="room-building"></select></label></div><label>แหล่งอ้างอิง (URL ถ้ามี)<input type="url" id="room-source"></label><label class="check-label"><input type="checkbox" id="room-checked"> ตรวจสอบเลขห้องและชั้นจากป้ายจริงแล้ว</label><button class="primary" type="submit">บันทึกห้องเรียน</button></form></section>
 <div class="row-buttons"><button id="export-data" class="secondary">ส่งออก JSON</button><label class="secondary upload-btn">รวมข้อมูล JSON<input type="file" id="import-data" accept=".json,application/json"></label><button id="reset-data" class="danger">คืนข้อมูลตั้งต้น</button></div><button class="primary" id="publish-data">ดาวน์โหลดเว็บไซต์พร้อมชุดข้อมูลที่รวมแล้ว</button><p id="admin-status" class="status-text" aria-live="polite"></p></dialog>
-<dialog id="about-dialog" class="modal"><div class="modal-header"><h2>แหล่งข้อมูลและการใช้งาน</h2><button class="close" data-close="about-dialog" aria-label="ปิด">×</button></div><p>VRU Smart Way เป็นเว็บไซต์ต้นแบบโครงการนักศึกษา ออกแบบเพื่อค้นหาห้องตามเลขในตารางเรียน ไม่ใช่เว็บไซต์ทางการของมหาวิทยาลัย</p><ul><li>แผนที่พื้นหลังจาก OpenStreetMap ไม่ฝังหน้าหรือเรียกบริการ VRU Map</li><li><strong>พิกัดสีส้ม:</strong> ใช้พิกัดอ้างอิง 58 จุดจากต้นแบบเดิมที่อ้างอิง VRU Map เพื่อทดลองนำทาง ยังไม่ได้สำรวจและยืนยันทางเข้าจริง</li><li><strong>พิกัดสีน้ำเงิน:</strong> ทีมโครงการลงพื้นที่บันทึก GPS ที่ทางเข้าอาคาร พร้อมความแม่นยำ วันเวลา รหัสทีมและจุดสังเกต แล้วจึงแทนที่ค่าอ้างอิงเดิม</li><li>รายการ 150 ห้อง/จุดติดต่อจากต้นแบบเดิมและข้อมูลทีมโครงการ ต้องยืนยันหมายเลขห้อง ชั้นและชื่อกับป้ายจริง</li><li>การคำนวณเส้นทางเดินอาศัยบริการภายนอก ข้อจำกัดคือทางเดินภายในอาคารอาจไม่มีข้อมูล GPS ของผู้ใช้จะใช้เมื่อได้รับอนุญาตเท่านั้น</li><li>ข้อมูลสำรวจอยู่ในเครื่องจนกว่าจะส่งออก JSON รวมข้อมูลและอัปโหลดไฟล์เว็บไซต์ที่ปรับปรุงแล้ว ไม่มีฐานข้อมูลกลางหรือระบบยืนยันตัวตน</li></ul></dialog>
+<dialog id="about-dialog" class="modal"><div class="modal-header"><h2>แหล่งข้อมูลและการใช้งาน</h2><button class="close" data-close="about-dialog" aria-label="ปิด">×</button></div><p>VRU Smart Way เป็นเว็บไซต์ต้นแบบโครงการนักศึกษา ออกแบบเพื่อค้นหาห้องตามเลขในตารางเรียน ไม่ใช่เว็บไซต์ทางการของมหาวิทยาลัย</p><ul><li>แผนที่พื้นหลังจาก OpenStreetMap ไม่ฝังหน้าหรือเรียกบริการ VRU Map</li><li><strong>พิกัดสีส้ม:</strong> ใช้พิกัดอ้างอิง 58 จุดจากต้นแบบเดิมที่อ้างอิง VRU Map เพื่อทดลองนำทาง ยังไม่ได้สำรวจและยืนยันทางเข้าจริง</li><li><strong>พิกัดสีน้ำเงิน:</strong> ทีมโครงการลงพื้นที่บันทึก GPS ที่ทางเข้าอาคาร พร้อมความแม่นยำ วันเวลา รหัสทีมและจุดสังเกต แล้วจึงแทนที่ค่าอ้างอิงเดิม</li><li>รายการห้องเรียนและจุดติดต่อจากต้นแบบเดิมและข้อมูลทีมโครงการ ต้องยืนยันหมายเลขห้อง ชั้นและชื่อกับป้ายจริง</li><li>การคำนวณเส้นทางเดินอาศัยบริการภายนอก ข้อจำกัดคือทางเดินภายในอาคารอาจไม่มีข้อมูล GPS ของผู้ใช้จะใช้เมื่อได้รับอนุญาตเท่านั้น</li><li>ข้อมูลสำรวจอยู่ในเครื่องจนกว่าจะส่งออก JSON รวมข้อมูลและอัปโหลดไฟล์เว็บไซต์ที่ปรับปรุงแล้ว ไม่มีฐานข้อมูลกลางหรือระบบยืนยันตัวตน</li></ul></dialog>
 <div id="toast" class="toast" hidden role="status"></div>
 
 <script>window.VRU_REFERENCE = {"B01":{"lat":14.133397466678472,"lng":100.61679130159952},"B02":{"lat":14.133258274921008,"lng":100.61551223111131},"B03":{"lat":14.134597163624013,"lng":100.61752594803764},"B04":{"lat":14.135184989880104,"lng":100.61737037993734},"B05":{"lat":14.13455554757654,"lng":100.6166944632823},"B06":{"lat":14.134541,"lng":100.616322},"B07":{"lat":14.134567736643172,"lng":100.61600741342808},"B08":{"lat":14.134505312521508,"lng":100.61547901826519},"B09":{"lat":14.133818792425027,"lng":100.6148105409193},"B10":{"lat":14.133328429376652,"lng":100.61480465093804},"B11":{"lat":14.132844719756545,"lng":100.61482930683772},"B12":{"lat":14.132213834959948,"lng":100.61647890342068},"B13":{"lat":14.132235487115697,"lng":100.61536091285976},"B14":{"lat":14.132322209978879,"lng":100.61462061769859},"B15":{"lat":14.132352830734915,"lng":100.6138774436595},"B16":{"lat":14.132731353004175,"lng":100.61421765570827},"B17":{"lat":14.132905621659678,"lng":100.61365975624697},"B18":{"lat":14.13303184399615,"lng":100.61422111393182},"B19":{"lat":14.133654787984478,"lng":100.61430292130588},"B20":{"lat":14.133880972219217,"lng":100.61403042780074},"B21":{"lat":14.13402480330685,"lng":100.61424892238539},"B22":{"lat":14.134176367150264,"lng":100.61441159718562},"B23":{"lat":14.134564555728428,"lng":100.61505910670776},"B24":{"lat":14.13453702902237,"lng":100.6147432372975},"B25":{"lat":14.134578410756676,"lng":100.61444546980744},"B26":{"lat":14.134540707399877,"lng":100.61423589460838},"B27":{"lat":14.134491968905001,"lng":100.61395045507717},"B28":{"lat":14.134647380297018,"lng":100.61367544688822},"B29":{"lat":14.13498930905594,"lng":100.61272203836192},"B30":{"lat":14.134275109546135,"lng":100.6132697475678},"B31":{"lat":14.133368279054636,"lng":100.61338494276046},"B32":{"lat":14.132952032602624,"lng":100.61270939782261},"B33":{"lat":14.132277084801787,"lng":100.6132256512606},"B34":{"lat":14.132277084801787,"lng":100.6132256512606},"B35":{"lat":14.13268427658007,"lng":100.61171183987307},"B36":{"lat":14.133853740679143,"lng":100.61182218385396},"B37":{"lat":14.134512529366155,"lng":100.61086611402999},"B38":{"lat":14.134114462973214,"lng":100.61082213256215},"B39":{"lat":14.134076187321346,"lng":100.61027969445136},"B40":{"lat":14.13348101829283,"lng":100.6105210833729},"B41":{"lat":14.133264497823934,"lng":100.61085919178126},"B42":{"lat":14.132553071974634,"lng":100.61028185575779},"B43":{"lat":14.133085094992731,"lng":100.6091877879836},"B44":{"lat":14.133094374452943,"lng":100.60859131371602},"B45":{"lat":14.133465552550982,"lng":100.60891347361456},"B46":{"lat":14.133477925143824,"lng":100.60836484487648},"B47":{"lat":14.13364186193544,"lng":100.6085849343121},"B48":{"lat":14.133827450613612,"lng":100.60862959013961},"B49":{"lat":14.133091281300693,"lng":100.6078736307483},"B50":{"lat":14.13328305672956,"lng":100.60780664700702},"B51":{"lat":14.133515042919427,"lng":100.60782259551685},"B52":{"lat":14.13374084258376,"lng":100.6078640616424},"B53":{"lat":14.134442577559449,"lng":100.6089976513036},"B54":{"lat":14.134961957934609,"lng":100.60912740906352},"B55":{"lat":14.13473171730134,"lng":100.60841512172158},"B56":{"lat":14.134953926288528,"lng":100.60812247653459},"B57":{"lat":14.133376639674356,"lng":100.60701347010095},"B58":{"lat":14.135277,"lng":100.615063}};</script>
@@ -1045,7 +1045,7 @@ window.VRU_DATA = {
     },
     {
       "code": "MS201",
-      "floor": "1",
+      "floor": "2",
       "name": "ห้องเรียน MS201",
       "building": "B28",
       "source": "",
@@ -1054,7 +1054,7 @@ window.VRU_DATA = {
     },
     {
       "code": "MS202",
-      "floor": "1",
+      "floor": "2",
       "name": "ห้องเรียน MS202",
       "building": "B28",
       "source": "",
@@ -1063,7 +1063,7 @@ window.VRU_DATA = {
     },
     {
       "code": "MS203",
-      "floor": "1",
+      "floor": "2",
       "name": "ห้องเรียน MS203",
       "building": "B28",
       "source": "",
@@ -1072,7 +1072,7 @@ window.VRU_DATA = {
     },
     {
       "code": "MS204",
-      "floor": "1",
+      "floor": "2",
       "name": "ห้องเรียน MS204",
       "building": "B28",
       "source": "",
@@ -1081,7 +1081,7 @@ window.VRU_DATA = {
     },
     {
       "code": "MS205",
-      "floor": "1",
+      "floor": "2",
       "name": "ห้องเรียน MS205",
       "building": "B28",
       "source": "",
@@ -1090,7 +1090,7 @@ window.VRU_DATA = {
     },
     {
       "code": "MS206",
-      "floor": "1",
+      "floor": "2",
       "name": "ห้องเรียน MS206",
       "building": "B28",
       "source": "",
@@ -1099,7 +1099,7 @@ window.VRU_DATA = {
     },
     {
       "code": "MS207",
-      "floor": "1",
+      "floor": "2",
       "name": "ห้องเรียน MS207",
       "building": "B28",
       "source": "",
@@ -1108,7 +1108,7 @@ window.VRU_DATA = {
     },
     {
       "code": "MS208",
-      "floor": "1",
+      "floor": "2",
       "name": "ห้องเรียน MS208",
       "building": "B28",
       "source": "",
@@ -1117,7 +1117,7 @@ window.VRU_DATA = {
     },
     {
       "code": "MS209",
-      "floor": "1",
+      "floor": "2",
       "name": "ห้องเรียน MS209",
       "building": "B28",
       "source": "",
@@ -1126,7 +1126,7 @@ window.VRU_DATA = {
     },
     {
       "code": "MS210",
-      "floor": "1",
+      "floor": "2",
       "name": "ห้องเรียน MS210",
       "building": "B28",
       "source": "",
@@ -1135,7 +1135,7 @@ window.VRU_DATA = {
     },
     {
       "code": "MS211",
-      "floor": "1",
+      "floor": "2",
       "name": "ห้องเรียน MS211",
       "building": "B28",
       "source": "",
@@ -1144,7 +1144,7 @@ window.VRU_DATA = {
     },
     {
       "code": "MS212",
-      "floor": "1",
+      "floor": "2",
       "name": "ห้องเรียน MS212",
       "building": "B28",
       "source": "",
@@ -1153,7 +1153,7 @@ window.VRU_DATA = {
     },
     {
       "code": "MS213",
-      "floor": "1",
+      "floor": "2",
       "name": "ห้องเรียน MS213",
       "building": "B28",
       "source": "",
@@ -1162,470 +1162,353 @@ window.VRU_DATA = {
     },
     {
       "code": "MS301",
-      "floor": "2",
+      "floor": "3",
       "name": "ห้องเรียน MS301",
       "building": "B28",
       "source": "",
-      "projectStatus": "provisional",
+      "projectStatus": "provided",
       "fieldChecked": false
     },
     {
       "code": "MS302",
-      "floor": "2",
+      "floor": "3",
       "name": "ห้องเรียน MS302",
       "building": "B28",
       "source": "",
-      "projectStatus": "provisional",
+      "projectStatus": "provided",
       "fieldChecked": false
     },
     {
       "code": "MS303",
-      "floor": "2",
+      "floor": "3",
       "name": "ห้องเรียน MS303",
       "building": "B28",
       "source": "",
-      "projectStatus": "provisional",
+      "projectStatus": "provided",
       "fieldChecked": false
     },
     {
       "code": "MS304",
-      "floor": "2",
+      "floor": "3",
       "name": "ห้องเรียน MS304",
       "building": "B28",
       "source": "",
-      "projectStatus": "provisional",
+      "projectStatus": "provided",
       "fieldChecked": false
     },
     {
       "code": "MS305",
-      "floor": "2",
+      "floor": "3",
       "name": "ห้องเรียน MS305",
       "building": "B28",
       "source": "",
-      "projectStatus": "provisional",
+      "projectStatus": "provided",
       "fieldChecked": false
     },
     {
       "code": "MS306",
-      "floor": "2",
+      "floor": "3",
       "name": "ห้องเรียน MS306",
       "building": "B28",
       "source": "",
-      "projectStatus": "provisional",
+      "projectStatus": "provided",
       "fieldChecked": false
     },
     {
       "code": "MS307",
-      "floor": "2",
+      "floor": "3",
       "name": "ห้องเรียน MS307",
       "building": "B28",
       "source": "",
-      "projectStatus": "provisional",
+      "projectStatus": "provided",
       "fieldChecked": false
     },
     {
       "code": "MS308",
-      "floor": "2",
+      "floor": "3",
       "name": "ห้องเรียน MS308",
       "building": "B28",
       "source": "",
-      "projectStatus": "provisional",
+      "projectStatus": "provided",
       "fieldChecked": false
     },
     {
       "code": "MS309",
-      "floor": "2",
+      "floor": "3",
       "name": "ห้องเรียน MS309",
       "building": "B28",
       "source": "",
-      "projectStatus": "provisional",
+      "projectStatus": "provided",
       "fieldChecked": false
     },
     {
       "code": "MS310",
-      "floor": "2",
+      "floor": "3",
       "name": "ห้องเรียน MS310",
       "building": "B28",
       "source": "",
-      "projectStatus": "provisional",
+      "projectStatus": "provided",
       "fieldChecked": false
     },
     {
       "code": "MS311",
-      "floor": "2",
+      "floor": "3",
       "name": "ห้องเรียน MS311",
       "building": "B28",
       "source": "",
-      "projectStatus": "provisional",
+      "projectStatus": "provided",
       "fieldChecked": false
     },
     {
       "code": "MS312",
-      "floor": "2",
+      "floor": "3",
       "name": "ห้องเรียน MS312",
       "building": "B28",
       "source": "",
-      "projectStatus": "provisional",
+      "projectStatus": "provided",
       "fieldChecked": false
     },
     {
       "code": "MS313",
-      "floor": "2",
+      "floor": "3",
       "name": "ห้องเรียน MS313",
       "building": "B28",
       "source": "",
-      "projectStatus": "provisional",
+      "projectStatus": "provided",
       "fieldChecked": false
     },
     {
       "code": "MS401",
-      "floor": "3",
+      "floor": "4",
       "name": "ห้องเรียน MS401",
       "building": "B28",
       "source": "",
-      "projectStatus": "provisional",
+      "projectStatus": "provided",
       "fieldChecked": false
     },
     {
       "code": "MS402",
-      "floor": "3",
+      "floor": "4",
       "name": "ห้องเรียน MS402",
       "building": "B28",
       "source": "",
-      "projectStatus": "provisional",
+      "projectStatus": "provided",
       "fieldChecked": false
     },
     {
       "code": "MS403",
-      "floor": "3",
+      "floor": "4",
       "name": "ห้องเรียน MS403",
       "building": "B28",
       "source": "",
-      "projectStatus": "provisional",
+      "projectStatus": "provided",
       "fieldChecked": false
     },
     {
       "code": "MS404",
-      "floor": "3",
+      "floor": "4",
       "name": "ห้องเรียน MS404",
       "building": "B28",
       "source": "",
-      "projectStatus": "provisional",
+      "projectStatus": "provided",
       "fieldChecked": false
     },
     {
       "code": "MS405",
-      "floor": "3",
+      "floor": "4",
       "name": "ห้องเรียน MS405",
       "building": "B28",
       "source": "",
-      "projectStatus": "provisional",
+      "projectStatus": "provided",
       "fieldChecked": false
     },
     {
       "code": "MS406",
-      "floor": "3",
+      "floor": "4",
       "name": "ห้องเรียน MS406",
       "building": "B28",
       "source": "",
-      "projectStatus": "provisional",
+      "projectStatus": "provided",
       "fieldChecked": false
     },
     {
       "code": "MS407",
-      "floor": "3",
+      "floor": "4",
       "name": "ห้องเรียน MS407",
       "building": "B28",
       "source": "",
-      "projectStatus": "provisional",
+      "projectStatus": "provided",
       "fieldChecked": false
     },
     {
       "code": "MS408",
-      "floor": "3",
+      "floor": "4",
       "name": "ห้องเรียน MS408",
       "building": "B28",
       "source": "",
-      "projectStatus": "provisional",
+      "projectStatus": "provided",
       "fieldChecked": false
     },
     {
       "code": "MS409",
-      "floor": "3",
+      "floor": "4",
       "name": "ห้องเรียน MS409",
       "building": "B28",
       "source": "",
-      "projectStatus": "provisional",
+      "projectStatus": "provided",
       "fieldChecked": false
     },
     {
       "code": "MS410",
-      "floor": "3",
+      "floor": "4",
       "name": "ห้องเรียน MS410",
       "building": "B28",
       "source": "",
-      "projectStatus": "provisional",
+      "projectStatus": "provided",
       "fieldChecked": false
     },
     {
       "code": "MS411",
-      "floor": "3",
+      "floor": "4",
       "name": "ห้องเรียน MS411",
       "building": "B28",
       "source": "",
-      "projectStatus": "provisional",
+      "projectStatus": "provided",
       "fieldChecked": false
     },
     {
       "code": "MS412",
-      "floor": "3",
+      "floor": "4",
       "name": "ห้องเรียน MS412",
       "building": "B28",
       "source": "",
-      "projectStatus": "provisional",
+      "projectStatus": "provided",
       "fieldChecked": false
     },
     {
       "code": "MS413",
-      "floor": "3",
+      "floor": "4",
       "name": "ห้องเรียน MS413",
       "building": "B28",
       "source": "",
-      "projectStatus": "provisional",
+      "projectStatus": "provided",
       "fieldChecked": false
     },
     {
       "code": "MS501",
-      "floor": "4",
+      "floor": "5",
       "name": "ห้องเรียน MS501",
       "building": "B28",
       "source": "",
-      "projectStatus": "provisional",
+      "projectStatus": "provided",
       "fieldChecked": false
     },
     {
       "code": "MS502",
-      "floor": "4",
+      "floor": "5",
       "name": "ห้องเรียน MS502",
       "building": "B28",
       "source": "",
-      "projectStatus": "provisional",
+      "projectStatus": "provided",
       "fieldChecked": false
     },
     {
       "code": "MS503",
-      "floor": "4",
+      "floor": "5",
       "name": "ห้องเรียน MS503",
       "building": "B28",
       "source": "",
-      "projectStatus": "provisional",
+      "projectStatus": "provided",
       "fieldChecked": false
     },
     {
       "code": "MS504",
-      "floor": "4",
+      "floor": "5",
       "name": "ห้องเรียน MS504",
       "building": "B28",
       "source": "",
-      "projectStatus": "provisional",
+      "projectStatus": "provided",
       "fieldChecked": false
     },
     {
       "code": "MS505",
-      "floor": "4",
+      "floor": "5",
       "name": "ห้องเรียน MS505",
       "building": "B28",
       "source": "",
-      "projectStatus": "provisional",
+      "projectStatus": "provided",
       "fieldChecked": false
     },
     {
       "code": "MS506",
-      "floor": "4",
+      "floor": "5",
       "name": "ห้องเรียน MS506",
       "building": "B28",
       "source": "",
-      "projectStatus": "provisional",
+      "projectStatus": "provided",
       "fieldChecked": false
     },
     {
       "code": "MS507",
-      "floor": "4",
+      "floor": "5",
       "name": "ห้องเรียน MS507",
       "building": "B28",
       "source": "",
-      "projectStatus": "provisional",
+      "projectStatus": "provided",
       "fieldChecked": false
     },
     {
       "code": "MS508",
-      "floor": "4",
+      "floor": "5",
       "name": "ห้องเรียน MS508",
       "building": "B28",
       "source": "",
-      "projectStatus": "provisional",
+      "projectStatus": "provided",
       "fieldChecked": false
     },
     {
       "code": "MS509",
-      "floor": "4",
+      "floor": "5",
       "name": "ห้องเรียน MS509",
       "building": "B28",
       "source": "",
-      "projectStatus": "provisional",
+      "projectStatus": "provided",
       "fieldChecked": false
     },
     {
       "code": "MS510",
-      "floor": "4",
+      "floor": "5",
       "name": "ห้องเรียน MS510",
       "building": "B28",
       "source": "",
-      "projectStatus": "provisional",
+      "projectStatus": "provided",
       "fieldChecked": false
     },
     {
       "code": "MS511",
-      "floor": "4",
+      "floor": "5",
       "name": "ห้องเรียน MS511",
       "building": "B28",
       "source": "",
-      "projectStatus": "provisional",
+      "projectStatus": "provided",
       "fieldChecked": false
     },
     {
       "code": "MS512",
-      "floor": "4",
+      "floor": "5",
       "name": "ห้องเรียน MS512",
       "building": "B28",
       "source": "",
-      "projectStatus": "provisional",
+      "projectStatus": "provided",
       "fieldChecked": false
     },
     {
       "code": "MS513",
-      "floor": "4",
+      "floor": "5",
       "name": "ห้องเรียน MS513",
       "building": "B28",
       "source": "",
-      "projectStatus": "provisional",
-      "fieldChecked": false
-    },
-    {
-      "code": "MS601",
-      "floor": "5",
-      "name": "ห้องเรียน MS601",
-      "building": "B28",
-      "source": "",
-      "projectStatus": "provisional",
-      "fieldChecked": false
-    },
-    {
-      "code": "MS602",
-      "floor": "5",
-      "name": "ห้องเรียน MS602",
-      "building": "B28",
-      "source": "",
-      "projectStatus": "provisional",
-      "fieldChecked": false
-    },
-    {
-      "code": "MS603",
-      "floor": "5",
-      "name": "ห้องเรียน MS603",
-      "building": "B28",
-      "source": "",
-      "projectStatus": "provisional",
-      "fieldChecked": false
-    },
-    {
-      "code": "MS604",
-      "floor": "5",
-      "name": "ห้องเรียน MS604",
-      "building": "B28",
-      "source": "",
-      "projectStatus": "provisional",
-      "fieldChecked": false
-    },
-    {
-      "code": "MS605",
-      "floor": "5",
-      "name": "ห้องเรียน MS605",
-      "building": "B28",
-      "source": "",
-      "projectStatus": "provisional",
-      "fieldChecked": false
-    },
-    {
-      "code": "MS606",
-      "floor": "5",
-      "name": "ห้องเรียน MS606",
-      "building": "B28",
-      "source": "",
-      "projectStatus": "provisional",
-      "fieldChecked": false
-    },
-    {
-      "code": "MS607",
-      "floor": "5",
-      "name": "ห้องเรียน MS607",
-      "building": "B28",
-      "source": "",
-      "projectStatus": "provisional",
-      "fieldChecked": false
-    },
-    {
-      "code": "MS608",
-      "floor": "5",
-      "name": "ห้องเรียน MS608",
-      "building": "B28",
-      "source": "",
-      "projectStatus": "provisional",
-      "fieldChecked": false
-    },
-    {
-      "code": "MS609",
-      "floor": "5",
-      "name": "ห้องเรียน MS609",
-      "building": "B28",
-      "source": "",
-      "projectStatus": "provisional",
-      "fieldChecked": false
-    },
-    {
-      "code": "MS610",
-      "floor": "5",
-      "name": "ห้องเรียน MS610",
-      "building": "B28",
-      "source": "",
-      "projectStatus": "provisional",
-      "fieldChecked": false
-    },
-    {
-      "code": "MS611",
-      "floor": "5",
-      "name": "ห้องเรียน MS611",
-      "building": "B28",
-      "source": "",
-      "projectStatus": "provisional",
-      "fieldChecked": false
-    },
-    {
-      "code": "MS612",
-      "floor": "5",
-      "name": "ห้องเรียน MS612",
-      "building": "B28",
-      "source": "",
-      "projectStatus": "provisional",
-      "fieldChecked": false
-    },
-    {
-      "code": "MS613",
-      "floor": "5",
-      "name": "ห้องเรียน MS613",
-      "building": "B28",
-      "source": "",
-      "projectStatus": "provisional",
+      "projectStatus": "provided",
       "fieldChecked": false
     },
     {
@@ -2359,11 +2242,18 @@ function validateData(d){
  const rs=d.rooms.map(r=>{if(!clean(r.code)||!clean(r.floor)||!clean(r.name)||!seen.has(r.building))throw Error('ข้อมูลห้องไม่ถูกต้อง: '+r.code);return{code:clean(r.code).slice(0,100),floor:clean(r.floor).slice(0,30),name:clean(r.name).slice(0,250),building:r.building,source:validURL(r.source),local:!!r.local,fieldChecked:!!r.fieldChecked,projectStatus:['provided','provisional'].includes(r.projectStatus)?r.projectStatus:''}});
  return{schema:'vru-field-1',buildings:bs,rooms:rs};
 }
+// Apply the team's corrected FMS floor list to previously saved or imported room records.
+function correctManagementRooms(list){
+ return list.filter(r=>!(r.building==='B28'&&/^MS6(?:0[1-9]|1[0-3])$/i.test(r.code))).map(r=>{
+  if(r.building!=='B28'||!/^MS[2-5](?:0[1-9]|1[0-3])$/i.test(r.code))return r;
+  const floor=r.code[2];return {...r,floor,projectStatus:'provided',fieldChecked:r.floor===floor&&!!r.fieldChecked};
+ });
+}
 function mergeData(base,extra){
  const bs=new Map(base.buildings.map(b=>[b.id,b])),rs=new Map(base.rooms.map(r=>[norm(r.code),r]));
  for(const b of extra.buildings){const old=bs.get(b.id);if(!old||(surveyed(b)&&(!surveyed(old)||Date.parse(b.survey.recordedAt)>Date.parse(old.survey.recordedAt))))bs.set(b.id,b)}
  for(const r of extra.rooms){const old=rs.get(norm(r.code));if(!old||(!old.fieldChecked&&r.fieldChecked))rs.set(norm(r.code),r)}
- return{schema:'vru-field-1',buildings:[...bs.values()].sort((a,b)=>a.id.localeCompare(b.id,undefined,{numeric:true})),rooms:[...rs.values()]}
+ return{schema:'vru-field-1',buildings:[...bs.values()].sort((a,b)=>a.id.localeCompare(b.id,undefined,{numeric:true})),rooms:correctManagementRooms([...rs.values()])}
 }
 function snapshot(){return{schema:'vru-field-1',buildings,rooms}}
 function persist(){localStorage.setItem(DATA_KEY,JSON.stringify(snapshot()));route=null;routeToken++;routeLoading=false;
