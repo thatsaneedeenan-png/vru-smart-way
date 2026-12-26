@@ -2393,9 +2393,8 @@ function resultCard(b,r){
  let icon=r?'▧':cats[b.category][1];
  let title=r?r.code:b.name;
  let subtitle=r?(b.name+' · ชั้น '+r.floor+((r.name==='ห้องเรียน '+r.code)?'':' · '+r.name)):(cats[b.category][0]+(rooms.some(x=>x.building===b.id)?' · มีข้อมูลห้องเรียน':''));
- let stateTag=(surveyed(b)?'✓ GPS สำรวจแล้ว':positioned(b)?'● พิกัดอ้างอิง · รอตรวจสอบ':'รอสำรวจ GPS')+(r?(r.fieldChecked?' · ยืนยันเลขห้องแล้ว':' · รอตรวจสอบเลขห้อง'):'');
  const ready=positioned(b);
- return '<article class="card-result '+(active?'selected':'')+'" data-key="'+esc(key)+'" tabindex="0" role="button" aria-label="เลือก '+esc(title)+'"><div class="result-icon '+cat+'">'+icon+'</div><div class="result-data"><strong>'+esc(title)+'</strong><small>'+esc(subtitle)+'</small><span class="room-tag '+(!surveyed(b)||r&&!r.fieldChecked?'pending':'')+'">'+esc(stateTag)+'</span></div><button class="icon-button '+(favorites.includes(key)?'saved':'')+'" data-fav="'+esc(key)+'" aria-label="บันทึกสถานที่">'+(favorites.includes(key)?'♥':'♡')+'</button><button class="dir-button '+(!ready?'pending-btn':'')+'" data-go="'+esc(key)+'" aria-label="'+(ready?'นำทางไป ':'ดูข้อมูล ')+esc(title)+'">'+(ready?(surveyed(b)?'นำทาง':'ทดลองนำทาง'):'ดูข้อมูล')+' <span aria-hidden="true">›</span></button></article>';
+ return '<article class="card-result '+(active?'selected':'')+'" data-key="'+esc(key)+'" tabindex="0" role="button" aria-label="เลือก '+esc(title)+'"><div class="result-icon '+cat+'">'+icon+'</div><div class="result-data"><strong>'+esc(title)+'</strong><small>'+esc(subtitle)+'</small></div><button class="icon-button '+(favorites.includes(key)?'saved':'')+'" data-fav="'+esc(key)+'" aria-label="บันทึกสถานที่">'+(favorites.includes(key)?'♥':'♡')+'</button><button class="dir-button '+(!ready?'pending-btn':'')+'" data-go="'+esc(key)+'" aria-label="'+(ready?'นำทางไป ':'ดูข้อมูล ')+esc(title)+'">'+(ready?'นำทาง':'ดูข้อมูล')+' <span aria-hidden="true">›</span></button></article>';
 }
 
 function searchMatches(q){const t=norm(q),tokens=clean(q).split(/\s+/).map(norm).filter(Boolean);const match=s=>{let n=norm(s);return !t||n.includes(t)||tokens.every(k=>n.includes(k));};let bs=buildings.filter(b=>match([b.id,b.name,b.alias,cats[b.category][0]].join(' '))&&(category==='all'||b.category===category));let rs=rooms.filter(r=>{let b=getB(r.building);return b&&match([r.code,r.name,'ชั้น '+r.floor,b.name,b.alias].join(' '))&&(category==='all'||b.category===category)});if(t){const score=(label)=>norm(label)===t?0:norm(label).startsWith(t)?1:2;rs.sort((a,b)=>score(a.code)-score(b.code));bs.sort((a,b)=>score(a.name)-score(b.name));}return{bs,rs}}
@@ -2437,7 +2436,7 @@ function updateNavigation(){
  $('reference-warning').textContent='ทดลองนำทางด้วยพิกัดอ้างอิงเดิมที่ยังไม่ผ่านการสำรวจ กรุณาตรวจสอบชื่ออาคาร ทางเดิน และทางเข้าจริง';
  if(!ready){$('route-preview').textContent='รอสำรวจ GPS';$('route-summary').hidden=true;$('route-message').textContent='ยังนำทางไม่ได้ · ต้องบันทึกพิกัดที่ทางเข้าอาคารจริงก่อน';$('origin-picker').hidden=true;return}
  let url='https://www.google.com/maps/dir/?api=1&travelmode=walking&destination='+encodeURIComponent(p.lat+','+p.lng);if(origin)url+='&origin='+encodeURIComponent(origin.lat+','+origin.lng);$('google-dir').href=url;
- $('route-btn').disabled=routeLoading;$('route-btn').textContent=routeLoading?'กำลังคำนวณเส้นทาง…':route?'คำนวณเส้นทางอีกครั้ง':routeProvisional()?'ทดลองนำทาง':'เริ่มนำทาง';
+ $('route-btn').disabled=routeLoading;$('route-btn').textContent=routeLoading?'กำลังคำนวณเส้นทาง…':route?'คำนวณเส้นทางอีกครั้ง':'นำทาง';
 
  let summary=$('route-summary');summary.hidden=!origin;
  let distance=origin?haversine(origin,b):0;
