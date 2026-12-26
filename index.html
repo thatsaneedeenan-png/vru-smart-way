@@ -1,0 +1,990 @@
+<!DOCTYPE html>
+<html lang="th"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><meta name="theme-color" content="#126c60"><meta name="description" content="ต้นแบบค้นหาห้องเรียน อาคาร และเส้นทางในมหาวิทยาลัย VRU"><title>VRU Smart Way — ค้นหาห้องเรียนและอาคาร</title><style>
+:root{--ink:#173440;--muted:#617782;--green:#116e5e;--dark:#0e574a;--lime:#d9eee6;--bg:#f4f7f8;--line:#e0e8e9;--blue:#247cbd;--shadow:0 7px 26px #1e425912}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family:"Noto Sans Thai","Leelawadee UI",Tahoma,system-ui,sans-serif;font-size:16px;line-height:1.55}button,input,select{font:inherit}button,a,input,select{-webkit-tap-highlight-color:transparent}button,a{touch-action:manipulation}button{cursor:pointer;border:0}button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid #77c7ee;outline-offset:3px}a{color:var(--green);text-decoration:none}a:hover{text-decoration:underline}[hidden]{display:none!important}.topbar{height:76px;background:#fff;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;padding:0 clamp(20px,4vw,62px);gap:32px}.brand{color:var(--ink);display:flex;align-items:center;gap:11px;text-decoration:none!important;white-space:nowrap}.brandmark{width:42px;height:42px;position:relative;background:var(--green);color:#fff;border-radius:13px;display:grid;place-items:center;font:bold 29px system-ui;box-shadow:0 3px 10px #136b5c22}.brandmark i{position:absolute;width:9px;height:9px;border-radius:50%;background:#96dfbd;right:6px;top:6px;border:2px solid #fff}.brand strong{font-size:20px;letter-spacing:-.9px;display:block;line-height:1.12}.brand b{font-weight:600;color:var(--green)}.brand small{display:block;color:#7d9096;font-size:11px;letter-spacing:.8px;text-transform:uppercase;margin-top:4px}.topbar nav{display:flex;align-items:center;gap:8px}.nav-item{background:transparent;color:#687e84;padding:11px 14px;border-radius:9px;white-space:nowrap;font-size:14px;font-weight:600}.nav-item.active{background:#e5f4ee;color:var(--green)}.nav-item:hover{background:#eef5f3}.pilot{color:#42675b;background:#eaf5ec;border:1px solid #d6e9d8;padding:6px 12px;border-radius:6px;font-size:12px;white-space:nowrap}
+main{max-width:1560px;margin:auto;padding:0 clamp(16px,4vw,62px)}.intro{display:flex;align-items:flex-end;justify-content:space-between;gap:18px;padding:33px 0 23px}.eyebrow{font-size:12px;text-transform:uppercase;letter-spacing:.65px;font-weight:700;color:var(--green);margin:0 0 8px}.intro h1{font-size:clamp(36px,4vw,52px);letter-spacing:-2px;line-height:1.2;margin:0 0 10px;font-weight:800}.intro h1 em{font-style:normal;color:var(--green)}.intro-copy>p:last-child{color:var(--muted);margin:0;font-size:16px}.primary,.secondary,.danger{min-height:45px;display:inline-flex;align-items:center;justify-content:center;gap:7px;border-radius:9px;font-size:14px;font-weight:700;padding:10px 16px;text-align:center;line-height:1.35;text-decoration:none!important}.primary{background:var(--green);color:white;box-shadow:0 2px 4px #10554814}.primary:hover{background:var(--dark)}.primary:disabled{opacity:.55;cursor:wait}.secondary{border:1px solid #d5e2e2;background:white;color:var(--green)}.secondary:hover{background:#edf8f3}.danger{background:#fceceb;color:#aa3d35}.gps-btn{min-width:218px;text-align:left;justify-content:flex-start;border-radius:13px;padding:13px 17px;font-size:16px;gap:12px}.gps-btn small{display:block;font-weight:400;font-size:12px;color:#d0ebe3;margin-top:3px}.target-icon{font-size:29px;border:1px solid #ffffff55;display:grid;place-items:center;width:43px;height:43px;border-radius:10px;line-height:1}
+.workspace{display:grid;grid-template-columns:minmax(335px,390px) minmax(0,1fr);gap:18px;align-items:start}.panel{background:white;border:1px solid var(--line);border-radius:16px;box-shadow:var(--shadow);overflow:hidden}.directory{display:flex;flex-direction:column;min-height:650px}.search-box{padding:19px 17px 10px}.search-box label{display:block;font-size:14px;font-weight:700;margin:0 0 9px}.input-wrap{display:flex;align-items:center;border:2px solid #b7d8ce;border-radius:12px;overflow:hidden;background:#f9fcfb;padding:0 12px;gap:9px}.input-wrap:focus-within{border-color:var(--green);box-shadow:0 0 0 3px #cdede2}.search-icon{font-size:29px;color:var(--green);line-height:1}.input-wrap input{width:100%;background:transparent;outline:none!important;border:0;color:var(--ink);padding:14px 0;min-width:0;font-size:15px}.input-wrap button{background:none;font-size:22px;color:var(--muted);padding:0 3px}.search-suggestions{display:flex;gap:6px;flex-wrap:wrap;margin:11px 0 0}.search-suggestions button{border:1px solid #dce7e6;color:#42675f;background:white;padding:5px 9px;border-radius:7px;font-size:12px}.search-suggestions button:hover{background:#e7f4ee}.tabs{display:flex;gap:4px;padding:3px 17px 0;border-bottom:1px solid var(--line)}.tab{background:none;padding:11px 6px 12px;color:var(--muted);border-radius:0;font-size:14px;font-weight:600;border-bottom:3px solid transparent;flex:1;white-space:nowrap}.tab.active{color:var(--green);border-color:var(--green);font-weight:800}.category-scroll{display:flex;gap:7px;padding:13px 17px 6px;overflow-x:auto;scrollbar-width:thin}.chip{flex:none;background:#f4f7f8;border:1px solid #e4eaea;color:#576c75;padding:5px 11px;border-radius:20px;font-size:12px}.chip.selected{background:#e2f2eb;border-color:#c6e3d7;color:#146e5d;font-weight:700}.results-header{padding:13px 17px 9px;display:flex;align-items:center;justify-content:space-between;gap:8px}.results-header strong{font-size:15px}.results-header span{font-size:12px;color:var(--muted);margin-left:7px}.subtle{color:var(--green);background:transparent;padding:2px 4px;white-space:nowrap;font-weight:700;font-size:13px}.results{padding:0 11px 9px;max-height:445px;min-height:353px;overflow:auto}.card-result{display:flex;align-items:center;gap:11px;border:1px solid transparent;border-bottom-color:#edf0f0;padding:12px 8px;cursor:pointer;position:relative;transition:background .15s;border-radius:10px;min-height:81px}.card-result:hover,.card-result.selected{background:#edf7f1;border-color:#d5e9df}.card-result:focus-within{background:#edf7f1}.result-icon{width:42px;height:42px;min-width:42px;border-radius:10px;background:#e6f1eb;color:#287d68;display:grid;place-items:center;font-size:21px;font-weight:700}.result-icon.room{background:#e6f1fc;color:#287cbd}.result-icon.food{background:#fff0db;color:#a36519}.result-icon.dorm{background:#eee6f8;color:#7955a5}.result-icon.office{background:#e6edf1;color:#557581}.result-icon.sport{background:#e6f4e5;color:#3f8851}.result-data{flex:1;min-width:0}.result-data strong{font-size:14px;line-height:1.42;display:block;overflow-wrap:anywhere}.result-data small{color:var(--muted);font-size:12px;display:block;line-height:1.45;margin-top:3px}.room-tag{font-size:11px;color:#2477ac;font-weight:700}.icon-button{font:22px system-ui;background:transparent;padding:7px 5px;color:#577681;min-width:35px}.icon-button.saved{color:#c74961}.dir-button{color:var(--green);background:white;border:1px solid #cde2d8;border-radius:7px;padding:6px 9px;white-space:nowrap;font-size:12px;font-weight:700}.directory-foot{border-top:1px solid var(--line);padding:12px 17px;font-size:12px;color:var(--muted);display:flex;align-items:center;gap:8px;margin-top:auto}.tiny-dot{width:7px;height:7px;border-radius:50%;background:#46987c;flex:none}.no-result{padding:35px 15px;text-align:center;color:var(--muted)}.no-result strong{display:block;color:var(--ink);font-size:16px;margin-bottom:4px}
+.map-heading{padding:17px 19px;display:flex;justify-content:space-between;align-items:center;gap:12px}.map-heading h2{font-size:18px;line-height:1.25;margin:0 0 4px}.map-heading p{margin:0;font-size:13px;color:var(--muted)}.small-btn{padding:8px 11px;background:#fff;color:var(--green);border:1px solid #d5e2e2;border-radius:8px;font-weight:600;font-size:13px;white-space:nowrap}.map-area{position:relative;isolation:isolate;height:413px;overflow:hidden;background-color:#e2eee4;background-image:linear-gradient(#c3d9cd50 1px,transparent 1px),linear-gradient(90deg,#c3d9cd50 1px,transparent 1px);background-size:40px 40px;touch-action:none;cursor:grab}.map-area.dragging{cursor:grabbing}.map-area #map-tiles,.map-area #map-markers,#route-layer{position:absolute;inset:0}.map-area #map-tiles{pointer-events:none}.tile{position:absolute;width:256px;height:256px;user-select:none;pointer-events:none}.map-area #map-markers{pointer-events:none}.mark{position:absolute;transform:translate(-50%,-50%);width:16px;height:16px;border:2px solid #fff;border-radius:50%;box-shadow:0 1px 5px #0005;background:#358671;pointer-events:auto;z-index:1;padding:0}.mark:hover{z-index:10;scale:1.2}.mark.food{background:#d18c31}.mark.dorm{background:#8a69b3}.mark.office{background:#6c8b96}.mark.sport{background:#579b62}.mark.selected,.mark.origin{width:28px;height:28px;z-index:5;display:grid;place-items:center;font-size:13px;font-weight:800;color:#fff;border:3px solid white}.mark.selected{background:#ed6959}.mark.origin{background:#216db7}.mark.origin.selected{background:#6b40af}.mark.gps{width:20px;height:20px;border:3px solid white;background:#347de1;box-shadow:0 0 0 9px #327be245;z-index:6}.mark-label{position:absolute;transform:translate(-50%,-100%);white-space:nowrap;font-size:11px;font-weight:700;padding:5px 8px;background:#fff;border-radius:5px;box-shadow:0 2px 6px #0002;pointer-events:none;z-index:7;color:var(--ink);max-width:205px;text-overflow:ellipsis;overflow:hidden}.map-top{position:absolute;top:14px;left:14px;pointer-events:none}.map-pill{background:white;box-shadow:0 2px 6px #234f3c25;display:flex;align-items:center;gap:7px;padding:6px 10px;border-radius:7px;font-size:12px;color:#466e61;font-weight:700}.map-pill i{width:7px;height:7px;background:#50a37e;border-radius:50%}.map-controls{position:absolute;right:13px;top:13px;display:flex;flex-direction:column;gap:5px}.map-controls button{width:36px;height:36px;background:white;color:#23463e;font:700 22px system-ui;border-radius:8px;box-shadow:0 2px 7px #0002;display:grid;place-items:center}.map-controls button:hover{background:#e8f5ef}.map-bottom{position:absolute;bottom:0;left:0;right:0;display:flex;justify-content:space-between;align-items:end;gap:10px;background:#ffffffbb;padding:2px 7px;font-size:10px;color:#526b61;pointer-events:none}.map-bottom a{pointer-events:auto;color:#2b695a;text-decoration:underline}.map-fallback{position:absolute;bottom:24px;left:10px;background:#fff8d9;color:#7b5c13;max-width:85%;padding:6px 9px;border-radius:5px;font-size:12px;pointer-events:none}.navigation{padding:17px 19px 20px}.empty-nav{min-height:142px;display:flex;align-items:center;justify-content:center;gap:14px;text-align:left}.empty-nav strong{font-size:18px}.empty-nav p{font-size:14px;color:var(--muted);margin:5px 0}.empty-route-icon{width:52px;height:52px;border-radius:14px;background:#e0f0e8;color:var(--green);display:grid;place-items:center;font-size:28px}.journey{display:grid;gap:9px}.journey-label{display:flex;align-items:center;gap:12px;background:#f6f9f9;padding:10px 12px;border-radius:9px;min-height:56px}.journey-label>div{flex:1;min-width:0}.journey-label span:not(.loc-dot):not(.dest-dot){font-size:12px;color:var(--muted);display:block}.journey-label strong{font-size:15px;font-weight:700;display:block;line-height:1.45}.journey-label small{font-size:13px;color:#2b729f;display:block}.loc-dot,.dest-dot{width:15px;height:15px;border-radius:50%;flex:none;background:#2e82c8;border:3px solid #d5e9ff;box-shadow:0 0 0 3px #2e82c822}.dest-dot{background:#ef6a54;border-color:#ffe1d8;box-shadow:0 0 0 3px #ed6d5122}.origin-form{display:grid;grid-template-columns:1fr auto;gap:7px;margin:12px 0}.origin-form label{grid-column:1/-1;font-weight:700;font-size:13px}select,input:not(#search){width:100%;border:1px solid #d3e0e1;background:#fff;color:var(--ink);padding:11px 12px;border-radius:8px;min-width:0;font-size:15px}select{appearance:none;padding-right:32px;background-image:linear-gradient(45deg, transparent 50%, #67817a 50%),linear-gradient(135deg,#67817a 50%, transparent 50%);background-position:calc(100% - 18px) 50%,calc(100% - 13px) 50%;background-size:5px 6px;background-repeat:no-repeat}.route-summary{margin:12px 0 4px;background:#eaf6ee;padding:9px 12px;color:#205f4e;display:flex;align-items:center;justify-content:space-between;gap:12px;border-radius:8px;font-size:14px}.route-message{color:#617782;font-size:12px;margin:10px 0;line-height:1.5}.route-message.error{color:#986b22}.route-actions{display:flex;flex-wrap:wrap;gap:7px}.route-actions .primary{flex:1;min-width:175px}.route-actions .secondary{min-width:120px}.route-actions .compact{min-width:auto}.source-line{margin-top:12px;color:#687e84;font-size:12px;display:flex;flex-wrap:wrap;gap:8px}.source-line a{text-decoration:underline}footer{display:flex;justify-content:space-between;font-size:12px;color:#74878c;gap:15px;padding:20px 0 24px}footer button{background:transparent;color:var(--green);font-size:12px;padding:0}footer>div:last-child{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.modal{width:min(92vw,480px);max-height:90dvh;background:#fff;color:var(--ink);border:0;border-radius:18px;padding:24px;box-shadow:0 20px 65px #0e313e50;overflow:auto}.modal.wide{width:min(94vw,710px)}.modal::backdrop{background:#102d3d8c;backdrop-filter:blur(3px)}.modal-header{display:flex;align-items:flex-start;justify-content:space-between;gap:14px;margin-bottom:13px}.modal-header h2{font-size:24px;line-height:1.3;letter-spacing:-.4px;margin:0}.modal p,.modal li{font-size:14px;color:var(--muted)}.modal label{font-size:14px;font-weight:700;display:block;margin:9px 0 5px}.close{font-size:23px;line-height:1;background:#edf4f3;color:var(--ink);border-radius:9px;padding:7px 10px}.qr-card{background:#f3f8f6;border:1px solid #dceae3;border-radius:14px;text-align:center;padding:15px 15px 12px;margin:15px 0;display:flex;flex-direction:column;align-items:center}.qr-card img{max-width:80%;height:auto;border:1px solid #e7e9e8;background:white;border-radius:8px;image-rendering:pixelated}.qr-card h3{margin:5px 0;font-size:17px}.qr-card p{margin:5px 0}.qr-id{font-size:13px;color:var(--green);font-weight:700}.row-buttons{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0}.row-buttons>*{flex:1}.muted-tip{color:#61786e;background:#f0f6f1;border:1px solid #dcebe1;font-size:13px;border-radius:9px;padding:10px 12px;line-height:1.55;margin:12px 0}.paste-row{display:flex;gap:8px}.paste-row input{flex:1;min-width:0}.status-text{min-height:20px;font-size:14px;color:var(--green)!important}.admin-section{border-top:1px solid var(--line);padding:15px 0;margin-top:15px}.admin-section h3{font-size:18px;margin:0 0 7px}.form-grid{display:grid;grid-template-columns:1fr 1fr;gap:5px 12px}.form-grid label{margin:7px 0}.admin-section label input,.admin-section label select{margin-top:5px}.upload-btn{cursor:pointer;position:relative;display:flex!important;margin:0!important}.upload-btn input{position:absolute;opacity:0;inset:0;width:100%;cursor:pointer}.toast{position:fixed;bottom:18px;right:18px;z-index:1000;background:#163e37;color:#fff;padding:12px 17px;border-radius:9px;box-shadow:0 7px 22px #0003;max-width:min(90vw,420px);font-size:14px}.modal ul{padding-left:22px}.modal li{margin:8px 0}.modal a{text-decoration:underline}
+@media(max-width:1050px){.topbar{gap:12px;padding:0 24px}.topbar nav{gap:3px}.nav-item{padding:10px 9px}.workspace{grid-template-columns:330px minmax(0,1fr)}.map-area{height:380px}.pilot{display:none}}@media(max-width:760px){main{padding:0 14px}.topbar{height:auto;flex-wrap:wrap;padding:12px 14px 5px;gap:10px}.topbar nav{width:100%;justify-content:space-between;gap:4px}.nav-item{flex:1;font-size:12px;padding:8px 4px}.brandmark{width:37px;height:37px;font-size:25px}.brand strong{font-size:19px}.intro{padding:23px 0 17px;align-items:flex-start;flex-direction:column;gap:14px}.intro h1{font-size:37px}.intro-copy>p:last-child{font-size:14px}.gps-btn{width:100%;min-width:0;padding:10px 14px}.gps-btn .target-icon{width:36px;height:36px;font-size:23px}.workspace{display:flex;flex-direction:column;gap:13px}.directory,.map-panel{width:100%}.directory{min-height:auto}.results{min-height:0;max-height:350px}.card-result{min-height:75px}.search-box{padding:15px 13px 8px}.tabs,.category-scroll{padding-left:13px;padding-right:13px}.results-header{padding-left:13px;padding-right:13px}.directory-foot{padding:9px 13px}.map-heading{padding:14px}.map-area{height:330px}.navigation{padding:14px}.route-actions .primary{min-width:100%;flex-basis:100%}.route-actions .secondary{flex:1}.empty-nav{min-height:100px}.intro .eyebrow{font-size:11px;letter-spacing:0}.form-grid{grid-template-columns:1fr}.origin-form{grid-template-columns:1fr}.origin-form label{grid-column:auto}.modal{padding:19px}.map-bottom{font-size:9px}.modal h2{font-size:21px}footer{flex-direction:column;gap:5px;padding:18px 0}.toast{bottom:12px;right:12px}}
+.origin-banner{display:flex;gap:10px;align-items:center;background:#e4f3eb;border-bottom:1px solid #cce8d8;padding:11px 15px;color:var(--green)}.origin-banner>span{font-size:22px;font-weight:700}.origin-banner>div{flex:1;min-width:0}.origin-banner small,.origin-banner strong{display:block;line-height:1.35}.origin-banner small{font-size:12px}.origin-banner strong{font-size:14px;overflow-wrap:anywhere}.origin-banner button{background:transparent;color:var(--green);font-size:22px;padding:4px 8px}.map-legend{position:absolute;bottom:21px;left:10px;background:#fffef9e8;padding:5px 9px;display:flex;flex-wrap:wrap;gap:7px;border-radius:6px;box-shadow:0 1px 6px #0001;pointer-events:none;font-size:11px;color:#49665c}.map-legend span{display:flex;gap:4px;align-items:center}.map-legend i{width:9px;height:9px;border-radius:50%;background:var(--dot)}.map-fallback{bottom:56px}.category-scroll{scrollbar-width:none}.category-scroll::-webkit-scrollbar{display:none}@media(max-width:760px){.map-panel.route-active{display:flex;flex-direction:column}.map-panel.route-active .map-heading{order:0}.map-panel.route-active .navigation{order:1;border-bottom:1px solid var(--line)}.map-panel.route-active .map-area{order:2}.map-panel.route-active .journey-label{padding:8px 10px}.map-legend{font-size:10px;gap:5px;left:5px;bottom:22px;padding:3px 6px}}
+
+</style></head>
+<body>
+<header class="topbar"><a class="brand" href="./" aria-label="หน้าหลัก VRU Smart Way"><div class="brandmark"><span>V</span><i></i></div><div><strong>VRU <b>Smart Way</b></strong><small>Campus navigation</small></div></a><nav aria-label="เมนูหลัก"><button class="nav-item active" data-view="search">⌕ <span>ค้นหาสถานที่</span></button><button class="nav-item" data-view="qr">▦ <span>QR Code</span></button><button class="nav-item" data-view="saved">♡ <span>ที่บันทึก</span></button><button class="nav-item" data-view="admin">⚙ <span>จัดการข้อมูล</span></button></nav><div class="pilot">ต้นแบบนักศึกษา</div></header>
+<main>
+<section class="intro"><div class="intro-copy"><p class="eyebrow">มหาวิทยาลัยราชภัฏวไลยอลงกรณ์ · ปทุมธานี</p><h1>วันนี้เรียน <em>ที่ไหน?</em></h1><p>ค้นหาหมายเลขห้องหรือชื่ออาคาร แล้วเลือกจุดเริ่มต้นเพื่อดูเส้นทางเดินเท้า</p></div><button id="gps-hero" class="primary gps-btn"><span class="target-icon">◎</span><span>ใช้ตำแหน่งของฉัน<small>เปิด GPS บนอุปกรณ์</small></span></button></section>
+<section class="workspace" aria-label="ค้นหาและนำทาง">
+<div class="directory panel"><div id="origin-banner" class="origin-banner" hidden><span>◎</span><div><small>จุดเริ่มต้นของคุณ</small><strong id="origin-banner-name"></strong></div><button id="clear-origin" aria-label="ล้างจุดเริ่มต้น">×</button></div>
+<div class="search-box"><label for="search">ค้นหาปลายทาง</label><div class="input-wrap"><span class="search-icon">⌕</span><input id="search" autocomplete="off" placeholder="เช่น IT201, SLB302, ศูนย์อาหาร"><button id="clear-search" aria-label="ล้างการค้นหา" hidden>×</button></div><div class="search-suggestions" id="suggestions"><button data-query="IT201">IT201</button><button data-query="SLB302">SLB302</button><button data-query="ศูนย์อาหาร">ศูนย์อาหาร</button></div></div>
+<div class="tabs" role="tablist" aria-label="ประเภทการค้นหา"><button class="tab active" data-tab="all" role="tab" aria-selected="true">ทั้งหมด</button><button class="tab" data-tab="room" role="tab" aria-selected="false">ห้องเรียน</button><button class="tab" data-tab="building" role="tab" aria-selected="false">อาคาร / สถานที่</button></div>
+<div class="category-scroll" id="categories"><button class="chip selected" data-cat="all">ทุกประเภท</button><button class="chip" data-cat="learn">อาคารเรียน</button><button class="chip" data-cat="food">อาหาร</button><button class="chip" data-cat="dorm">หอพัก</button><button class="chip" data-cat="office">สำนักงาน</button><button class="chip" data-cat="sport">กีฬา</button></div>
+<div class="results-header"><div><strong id="result-title">จุดหมายแนะนำ</strong><span id="result-count"></span></div><button class="subtle" id="all-results">ดูทั้งหมด</button></div>
+<div id="results" class="results" aria-live="polite"></div>
+<div class="directory-foot"><span class="tiny-dot"></span><span id="counts">ชื่ออาคารและพิกัดจาก VRU Map</span></div>
+</div>
+<div class="map-panel panel">
+<div class="map-heading"><div><h2>แผนที่มหาวิทยาลัย</h2><p>แตะหมุด หรือเลือกปลายทางจากรายการ</p></div><button id="fit" class="small-btn">⊡ ภาพรวม</button></div>
+<div class="map-area" id="map-area" aria-label="แผนที่โต้ตอบของมหาวิทยาลัย"><div id="map-tiles" aria-hidden="true"></div><canvas id="route-layer" aria-hidden="true"></canvas><div id="map-markers"></div><div class="map-top"><span class="map-pill"><i></i> แคมปัสปทุมธานี</span></div><div class="map-controls"><button id="zoom-in" aria-label="ซูมเข้า">+</button><button id="zoom-out" aria-label="ซูมออก">−</button><button id="map-gps" aria-label="ตำแหน่งปัจจุบัน">◎</button></div><div class="map-legend"><span><i style="--dot:#358671"></i>เรียน</span><span><i style="--dot:#d18c31"></i>อาหาร</span><span><i style="--dot:#8a69b3"></i>หอพัก</span><span><i style="--dot:#6c8b96"></i>สำนักงาน</span><span><i style="--dot:#579b62"></i>กีฬา</span></div><div class="map-bottom"><span id="scale-info"></span><span>© <a target="_blank" rel="noopener" href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors · พิกัดจาก VRU</span></div><div id="map-fallback" class="map-fallback" hidden>โหลดแผนที่พื้นหลังไม่ได้ · แสดงหมุดตามพิกัดอ้างอิง</div></div>
+<div id="navigation" class="navigation">
+<div class="empty-nav" id="empty-nav"><div class="empty-route-icon">⌖</div><div><strong>พร้อมออกเดินทาง</strong><p>เลือกห้องเรียนหรืออาคารจากรายการเพื่อเริ่มนำทาง</p></div></div>
+<div id="route-panel" hidden>
+<div class="journey"><div class="journey-label"><span class="loc-dot"></span><div><span>จุดเริ่มต้น</span><strong id="origin-name">ยังไม่ได้เลือก</strong></div><button id="origin-edit" class="subtle">เปลี่ยน</button></div><div class="journey-label destination"><span class="dest-dot"></span><div><span>จุดหมายปลายทาง</span><strong id="dest-name"></strong><small id="room-detail"></small></div><button id="favorite-detail" class="icon-button" aria-label="บันทึกสถานที่">♡</button></div></div>
+<div id="origin-picker" hidden><div class="origin-form"><label for="origin-select">เลือกจุดเริ่มต้น</label><select id="origin-select"><option value="">เลือกอาคารที่อยู่ตอนนี้</option></select><button id="origin-gps" class="secondary">◎ ใช้ GPS แทน</button></div></div>
+<div id="route-summary" class="route-summary" hidden></div>
+<div id="route-message" class="route-message" aria-live="polite"></div><div class="route-actions"><button id="route-btn" class="primary">ดูเส้นทางเดินเท้า</button><a id="google-dir" class="secondary" href="#" target="_blank" rel="noopener">Google Maps</a><button id="qr-detail" class="secondary compact">▦ QR จุดนี้</button></div><div class="source-line"><a id="source-link" href="#" target="_blank" rel="noopener">ข้อมูลตำแหน่งอ้างอิง</a><span id="location-note"></span></div>
+</div></div>
+</div></section>
+<footer><div><strong>VRU Smart Way</strong> · โครงการวิศวกรสังคม (ต้นแบบ)</div><div><a href="https://map.vru.ac.th/" target="_blank" rel="noopener">VRU Map ทางการ</a><span>·</span><button id="about">เกี่ยวกับข้อมูล</button></div></footer>
+</main>
+<dialog id="qr-dialog" class="modal"><div class="modal-header"><div><p class="eyebrow">SMART QR LOCATION</p><h2>QR Code จุดเริ่มต้น</h2></div><button class="close" data-close="qr-dialog" aria-label="ปิด">×</button></div><p>เลือกรหัสอาคารเพื่อนำ QR ไปติด ณ จุดจริง นักศึกษาสแกนด้วยกล้องโทรศัพท์เพื่อระบุจุดที่ยืนอยู่</p><label for="qr-select">อาคาร / จุดติดตั้ง</label><select id="qr-select"></select><div class="qr-card"><img id="qr-img" alt="QR Code สำหรับจุดเริ่มต้น" width="220" height="220"><div><span class="qr-id" id="qr-id"></span><h3 id="qr-name"></h3><p>สแกน แล้วค้นหาห้องเรียน</p></div></div><div class="row-buttons"><a class="primary" id="qr-download" download>ดาวน์โหลด PNG</a><button id="qr-copy" class="secondary">คัดลอกลิงก์</button></div><div class="muted-tip">QR ระบุพิกัดของป้าย ไม่ได้ตรวจ GPS โดยอัตโนมัติ ต้องติดตั้ง ณ ตำแหน่งจริงและทดสอบก่อนใช้งาน</div><label for="qr-paste">ทดลองเปิดจากลิงก์ QR</label><div class="paste-row"><input id="qr-paste" placeholder="วางลิงก์ หรือ B12"><button id="qr-use" class="primary">ทดลอง</button></div><p id="qr-status" class="status-text" aria-live="polite"></p></dialog>
+<dialog id="admin-dialog" class="modal wide"><div class="modal-header"><div><p class="eyebrow">DATA MANAGEMENT</p><h2>จัดการข้อมูลสำรวจ</h2></div><button class="close" data-close="admin-dialog" aria-label="ปิด">×</button></div><div class="muted-tip">ต้นแบบสำหรับทีมสำรวจ ข้อมูลที่เพิ่มหรือแก้ไขบันทึกในเบราว์เซอร์เครื่องนี้เท่านั้น ยังไม่ใช่ฐานข้อมูลกลางของมหาวิทยาลัย ให้ส่งออก JSON เพื่อนำไปตรวจสอบและรวมข้อมูล</div>
+<section class="admin-section"><h3>เพิ่มหรือแก้ไขอาคารและพิกัด</h3><form id="building-form"><label>เลือกอาคาร<select id="admin-building"></select></label><div class="form-grid"><label>รหัสอาคาร<input id="admin-id" required placeholder="B59"></label><label>ชื่อสถานที่<input id="admin-name" required></label><label>ประเภท<select id="admin-cat"><option value="learn">อาคารเรียน</option><option value="office">สำนักงาน</option><option value="food">อาหาร/บริการ</option><option value="dorm">หอพัก</option><option value="sport">กีฬา</option></select></label><label>คำค้นเพิ่มเติม<input id="admin-alias"></label><label>ละติจูด<input id="admin-lat" type="number" step="any" required></label><label>ลองจิจูด<input id="admin-lng" type="number" step="any" required></label></div><label>แหล่งข้อมูล / หมายเหตุ<input id="admin-note" placeholder="ที่มาและวันที่สำรวจ"></label><div class="row-buttons"><button type="button" id="survey-gps" class="secondary">◎ บันทึกพิกัดปัจจุบัน</button><button class="primary" type="submit">บันทึกอาคาร</button></div></form></section>
+<section class="admin-section"><h3>เพิ่มหรือแก้ไขห้องเรียน</h3><form id="room-form"><label>เลือกห้อง<select id="admin-room"></select></label><div class="form-grid"><label>หมายเลขห้อง<input id="room-code" required placeholder="เช่น IT201"></label><label>ชั้น<input id="room-floor" required placeholder="2"></label><label>ชื่อห้อง<input id="room-name" required></label><label>อาคาร<select id="room-building"></select></label></div><label>แหล่งอ้างอิง (URL ถ้ามี)<input type="url" id="room-source"></label><button class="primary" type="submit">บันทึกห้องเรียน</button></form></section>
+<div class="row-buttons"><button id="export-data" class="secondary">ส่งออก JSON</button><label class="secondary upload-btn">นำเข้า JSON<input type="file" id="import-data" accept=".json,application/json"></label><button id="reset-data" class="danger">คืนข้อมูลตั้งต้น</button></div><p id="admin-status" class="status-text" aria-live="polite"></p></dialog>
+<dialog id="about-dialog" class="modal"><div class="modal-header"><h2>เกี่ยวกับข้อมูลและความเป็นส่วนตัว</h2><button class="close" data-close="about-dialog" aria-label="ปิด">×</button></div><p>เว็บไซต์เป็นต้นแบบโครงการ VRU Smart Way ของนักศึกษา ไม่ใช่เว็บไซต์อย่างเป็นทางการของมหาวิทยาลัย</p><ul><li>พิกัดอ้างอิงจาก <a href="https://map.vru.ac.th/" target="_blank" rel="noopener">VRU Map</a> ทั้ง 58 จุด ยังไม่ได้ลงพื้นที่ยืนยันทางเข้าอาคาร</li><li>ข้อมูลห้องที่มีแหล่งอ้างอิงจาก <a href="https://cs.vru.ac.th/lab.php" target="_blank" rel="noopener">หลักสูตรวิทยาการคอมพิวเตอร์</a> และข่าวกิจกรรมของมหาวิทยาลัย ยังไม่ครบทุกห้อง</li><li>GPS ใช้เมื่อคุณอนุญาตเท่านั้น ไม่บันทึกพิกัดผู้ใช้ไว้ในระบบ เมื่อขอคำนวณเส้นทาง พิกัดเริ่มต้นและปลายทางจะส่งไปยังบริการ routing.openstreetmap.de การเปิด Google Maps จะส่งพิกัดตามลิงก์</li><li>เส้นทางเดินที่คำนวณจากแผนที่สาธารณะอาจไม่ครอบคลุมทางเดินภายในหรือเส้นทางที่ปิด ให้ตรวจสอบหน้างานก่อนเดิน และขึ้นชั้นตามป้ายภายในอาคาร</li></ul></dialog>
+<div id="toast" class="toast" hidden role="status"></div>
+
+<script>
+window.VRU_DATA = {
+  "buildings": [
+    {
+      "id": "B01",
+      "name": "หอประชุม 80 ปี วไลยอลงกรณ์",
+      "category": "learn",
+      "lat": 14.133397466678472,
+      "lng": 100.61679130159952,
+      "alias": "หอประชุม hall",
+      "source": "https://map.vru.ac.th/map.php?bd=1",
+      "note": ""
+    },
+    {
+      "id": "B02",
+      "name": "อาคาร 100 ปี สมเด็จพระศรีนครินทร์ (SPB)",
+      "category": "learn",
+      "lat": 14.133258274921008,
+      "lng": 100.61551223111131,
+      "alias": "ตึก100ปี 100 year SPB",
+      "source": "https://map.vru.ac.th/map.php?bd=2",
+      "note": ""
+    },
+    {
+      "id": "B03",
+      "name": "ศูนย์ฝึกประสบการณ์วิชาชีพ (โรงแรม)",
+      "category": "learn",
+      "lat": 14.134597163624013,
+      "lng": 100.61752594803764,
+      "alias": "",
+      "source": "https://map.vru.ac.th/map.php?bd=3",
+      "note": ""
+    },
+    {
+      "id": "B04",
+      "name": "VRU Green Community Mall",
+      "category": "food",
+      "lat": 14.135184989880104,
+      "lng": 100.61737037993734,
+      "alias": "",
+      "source": "https://map.vru.ac.th/map.php?bd=4",
+      "note": ""
+    },
+    {
+      "id": "B05",
+      "name": "อาคารศูนย์ส่งเสริมสุขภาพ (สระว่ายน้ำอวยพร เปล่งวานิช)",
+      "category": "sport",
+      "lat": 14.13455554757654,
+      "lng": 100.6166944632823,
+      "alias": "",
+      "source": "https://map.vru.ac.th/map.php?bd=5",
+      "note": ""
+    },
+    {
+      "id": "B06",
+      "name": "อาคารปฏิบัติการขยะ",
+      "category": "learn",
+      "lat": 14.134541,
+      "lng": 100.616322,
+      "alias": "waste bank ธนาคารขยะ",
+      "source": "https://map.vru.ac.th/map.php?bd=6",
+      "note": ""
+    },
+    {
+      "id": "B07",
+      "name": "อาคารปฏิบัติการด้านธุรกิจบริการ",
+      "category": "learn",
+      "lat": 14.134567736643172,
+      "lng": 100.61600741342808,
+      "alias": "",
+      "source": "https://map.vru.ac.th/map.php?bd=7",
+      "note": ""
+    },
+    {
+      "id": "B08",
+      "name": "อาคารส่งเสริมการเรียนรู้",
+      "category": "learn",
+      "lat": 14.134505312521508,
+      "lng": 100.61547901826519,
+      "alias": "",
+      "source": "https://map.vru.ac.th/map.php?bd=8",
+      "note": ""
+    },
+    {
+      "id": "B09",
+      "name": "หอประชุมวไลยอลงกรณ์",
+      "category": "learn",
+      "lat": 14.133818792425027,
+      "lng": 100.6148105409193,
+      "alias": "",
+      "source": "https://map.vru.ac.th/map.php?bd=9",
+      "note": ""
+    },
+    {
+      "id": "B10",
+      "name": "ศูนย์อาหาร",
+      "category": "food",
+      "lat": 14.133328429376652,
+      "lng": 100.61480465093804,
+      "alias": "โรงอาหาร canteen food court",
+      "source": "https://map.vru.ac.th/map.php?bd=10",
+      "note": ""
+    },
+    {
+      "id": "B11",
+      "name": "ยิมเนเซียม 1",
+      "category": "sport",
+      "lat": 14.132844719756545,
+      "lng": 100.61482930683772,
+      "alias": "",
+      "source": "https://map.vru.ac.th/map.php?bd=11",
+      "note": ""
+    },
+    {
+      "id": "B12",
+      "name": "อาคาร 75 ปี วไลยอลงกรณ์ (VAB / ศูนย์ภาษา)",
+      "category": "learn",
+      "lat": 14.132213834959948,
+      "lng": 100.61647890342068,
+      "alias": "75ปี VAB IT อาคารคอมพิวเตอร์ ศูนย์ภาษา",
+      "source": "https://map.vru.ac.th/map.php?bd=12",
+      "note": ""
+    },
+    {
+      "id": "B13",
+      "name": "ศูนย์วิทยาศาสตร์ (SCB)",
+      "category": "learn",
+      "lat": 14.132235487115697,
+      "lng": 100.61536091285976,
+      "alias": "",
+      "source": "https://map.vru.ac.th/map.php?bd=13",
+      "note": ""
+    },
+    {
+      "id": "B14",
+      "name": "อาคารเรียนคณะเทคโนโลยีการเกษตร",
+      "category": "learn",
+      "lat": 14.132322209978879,
+      "lng": 100.61462061769859,
+      "alias": "",
+      "source": "https://map.vru.ac.th/map.php?bd=14",
+      "note": ""
+    },
+    {
+      "id": "B15",
+      "name": "คณะเทคโนโลยีการเกษตร (FAT)",
+      "category": "learn",
+      "lat": 14.132352830734915,
+      "lng": 100.6138774436595,
+      "alias": "",
+      "source": "https://map.vru.ac.th/map.php?bd=15",
+      "note": ""
+    },
+    {
+      "id": "B16",
+      "name": "อาคารเรียนคณะครุศาสตร์",
+      "category": "learn",
+      "lat": 14.132731353004175,
+      "lng": 100.61421765570827,
+      "alias": "ครุศาสตร์ education",
+      "source": "https://map.vru.ac.th/map.php?bd=16",
+      "note": ""
+    },
+    {
+      "id": "B17",
+      "name": "คณะครุศาสตร์ (FE)",
+      "category": "learn",
+      "lat": 14.132905621659678,
+      "lng": 100.61365975624697,
+      "alias": "",
+      "source": "https://map.vru.ac.th/map.php?bd=17",
+      "note": ""
+    },
+    {
+      "id": "B18",
+      "name": "กองพัฒนานักศึกษา",
+      "category": "office",
+      "lat": 14.13303184399615,
+      "lng": 100.61422111393182,
+      "alias": "",
+      "source": "https://map.vru.ac.th/map.php?bd=18",
+      "note": ""
+    },
+    {
+      "id": "B19",
+      "name": "คณะวิทยาศาสตร์และเทคโนโลยี (FST)",
+      "category": "learn",
+      "lat": 14.133654787984478,
+      "lng": 100.61430292130588,
+      "alias": "",
+      "source": "https://map.vru.ac.th/map.php?bd=19",
+      "note": ""
+    },
+    {
+      "id": "B20",
+      "name": "อาคารพยาบาล",
+      "category": "office",
+      "lat": 14.133880972219217,
+      "lng": 100.61403042780074,
+      "alias": "",
+      "source": "https://map.vru.ac.th/map.php?bd=20",
+      "note": ""
+    },
+    {
+      "id": "B21",
+      "name": "ร้านสะดวกซื้อ (Tops daily)",
+      "category": "food",
+      "lat": 14.13402480330685,
+      "lng": 100.61424892238539,
+      "alias": "",
+      "source": "https://map.vru.ac.th/map.php?bd=21",
+      "note": ""
+    },
+    {
+      "id": "B22",
+      "name": "ธนาคารกรุงไทย (Krung Thai)",
+      "category": "food",
+      "lat": 14.134176367150264,
+      "lng": 100.61441159718562,
+      "alias": "",
+      "source": "https://map.vru.ac.th/map.php?bd=22",
+      "note": ""
+    },
+    {
+      "id": "B23",
+      "name": "อาคารซิมโฟนี่ (VRU Wind Symphony)",
+      "category": "learn",
+      "lat": 14.134564555728428,
+      "lng": 100.61505910670776,
+      "alias": "",
+      "source": "https://map.vru.ac.th/map.php?bd=23",
+      "note": ""
+    },
+    {
+      "id": "B24",
+      "name": "อาคาร 60 ปี วไลยอลงกรณ์",
+      "category": "learn",
+      "lat": 14.13453702902237,
+      "lng": 100.6147432372975,
+      "alias": "ตึก60ปี",
+      "source": "https://map.vru.ac.th/map.php?bd=24",
+      "note": ""
+    },
+    {
+      "id": "B25",
+      "name": "อาคารปฏิบัติการคหกรรมศาสตร์",
+      "category": "learn",
+      "lat": 14.134578410756676,
+      "lng": 100.61444546980744,
+      "alias": "",
+      "source": "https://map.vru.ac.th/map.php?bd=25",
+      "note": ""
+    },
+    {
+      "id": "B26",
+      "name": "งานสื่อสารองค์การและการตลาด",
+      "category": "office",
+      "lat": 14.134540707399877,
+      "lng": 100.61423589460838,
+      "alias": "",
+      "source": "https://map.vru.ac.th/map.php?bd=26",
+      "note": ""
+    },
+    {
+      "id": "B27",
+      "name": "สำนักส่งเสริมการเรียนรู้และบริการวิชาการ",
+      "category": "office",
+      "lat": 14.134491968905001,
+      "lng": 100.61395045507717,
+      "alias": "",
+      "source": "https://map.vru.ac.th/map.php?bd=27",
+      "note": ""
+    },
+    {
+      "id": "B28",
+      "name": "คณะวิทยาการจัดการ (FMS)",
+      "category": "learn",
+      "lat": 14.134647380297018,
+      "lng": 100.61367544688822,
+      "alias": "FMS การจัดการ โลจิสติกส์",
+      "source": "https://map.vru.ac.th/map.php?bd=28",
+      "note": ""
+    },
+    {
+      "id": "B29",
+      "name": "อาคารเรียนรวมวิทยาศาสตร์ (SCC2)",
+      "category": "learn",
+      "lat": 14.13498930905594,
+      "lng": 100.61272203836192,
+      "alias": "SCC2 วิทยาศาสตร์",
+      "source": "https://map.vru.ac.th/map.php?bd=29",
+      "note": ""
+    },
+    {
+      "id": "B30",
+      "name": "โรงเรียนสาธิต (มัธยมศึกษา)",
+      "category": "learn",
+      "lat": 14.134275109546135,
+      "lng": 100.6132697475678,
+      "alias": "",
+      "source": "https://map.vru.ac.th/map.php?bd=30",
+      "note": ""
+    },
+    {
+      "id": "B31",
+      "name": "สำนักวิทยบริการและเทคโนโลยีสารสนเทศ",
+      "category": "office",
+      "lat": 14.133368279054636,
+      "lng": 100.61338494276046,
+      "alias": "ห้องสมุด library",
+      "source": "https://map.vru.ac.th/map.php?bd=31",
+      "note": ""
+    },
+    {
+      "id": "B32",
+      "name": "คณะมนุษยศาสตร์และสังคมศาสตร์ (FHS)",
+      "category": "learn",
+      "lat": 14.132952032602624,
+      "lng": 100.61270939782261,
+      "alias": "",
+      "source": "https://map.vru.ac.th/map.php?bd=32",
+      "note": ""
+    },
+    {
+      "id": "B33",
+      "name": "อาคารเรียนรวมสังคมศาสตร์ (SLB)",
+      "category": "learn",
+      "lat": 14.132277084801787,
+      "lng": 100.6132256512606,
+      "alias": "SLB สังคมศาสตร์",
+      "source": "https://map.vru.ac.th/map.php?bd=33",
+      "note": "พิกัดอ้างอิงซ้ำกับอีกจุดใน VRU Map ควรตรวจสอบทางเข้าอาคาร"
+    },
+    {
+      "id": "B34",
+      "name": "สถาบันวิจัยและพัฒนา",
+      "category": "office",
+      "lat": 14.132277084801787,
+      "lng": 100.6132256512606,
+      "alias": "",
+      "source": "https://map.vru.ac.th/map.php?bd=34",
+      "note": "พิกัดอ้างอิงซ้ำกับอีกจุดใน VRU Map ควรตรวจสอบทางเข้าอาคาร"
+    },
+    {
+      "id": "B35",
+      "name": "โรงเรียนสาธิต (ประถมศึกษา)",
+      "category": "learn",
+      "lat": 14.13268427658007,
+      "lng": 100.61171183987307,
+      "alias": "",
+      "source": "https://map.vru.ac.th/map.php?bd=35",
+      "note": ""
+    },
+    {
+      "id": "B36",
+      "name": "เรือนเจ้าฟ้า (เรือนไทยภาคกลาง)",
+      "category": "learn",
+      "lat": 14.133853740679143,
+      "lng": 100.61182218385396,
+      "alias": "",
+      "source": "https://map.vru.ac.th/map.php?bd=36",
+      "note": ""
+    },
+    {
+      "id": "B37",
+      "name": "ฝ่ายยานพาหนะ",
+      "category": "office",
+      "lat": 14.134512529366155,
+      "lng": 100.61086611402999,
+      "alias": "",
+      "source": "https://map.vru.ac.th/map.php?bd=37",
+      "note": ""
+    },
+    {
+      "id": "B38",
+      "name": "อาคารปฏิบัติการเทคโนโลยีอุตสาหกรรม",
+      "category": "learn",
+      "lat": 14.134114462973214,
+      "lng": 100.61082213256215,
+      "alias": "",
+      "source": "https://map.vru.ac.th/map.php?bd=38",
+      "note": ""
+    },
+    {
+      "id": "B39",
+      "name": "คณะเทคโนโลยีอุตสาหกรรม (FIT)",
+      "category": "learn",
+      "lat": 14.134076187321346,
+      "lng": 100.61027969445136,
+      "alias": "",
+      "source": "https://map.vru.ac.th/map.php?bd=39",
+      "note": ""
+    },
+    {
+      "id": "B40",
+      "name": "หอพักโกเมน",
+      "category": "dorm",
+      "lat": 14.13348101829283,
+      "lng": 100.6105210833729,
+      "alias": "",
+      "source": "https://map.vru.ac.th/map.php?bd=40",
+      "note": ""
+    },
+    {
+      "id": "B41",
+      "name": "หอพักเพทาย",
+      "category": "dorm",
+      "lat": 14.133264497823934,
+      "lng": 100.61085919178126,
+      "alias": "",
+      "source": "https://map.vru.ac.th/map.php?bd=41",
+      "note": ""
+    },
+    {
+      "id": "B42",
+      "name": "ยิมเนเซียม 2",
+      "category": "sport",
+      "lat": 14.132553071974634,
+      "lng": 100.61028185575779,
+      "alias": "",
+      "source": "https://map.vru.ac.th/map.php?bd=42",
+      "note": ""
+    },
+    {
+      "id": "B43",
+      "name": "หอพักทับทิม",
+      "category": "dorm",
+      "lat": 14.133085094992731,
+      "lng": 100.6091877879836,
+      "alias": "",
+      "source": "https://map.vru.ac.th/map.php?bd=43",
+      "note": ""
+    },
+    {
+      "id": "B44",
+      "name": "หอพักมรกต",
+      "category": "dorm",
+      "lat": 14.133094374452943,
+      "lng": 100.60859131371602,
+      "alias": "",
+      "source": "https://map.vru.ac.th/map.php?bd=44",
+      "note": ""
+    },
+    {
+      "id": "B45",
+      "name": "หอพักบุษราคัม",
+      "category": "dorm",
+      "lat": 14.133465552550982,
+      "lng": 100.60891347361456,
+      "alias": "",
+      "source": "https://map.vru.ac.th/map.php?bd=45",
+      "note": ""
+    },
+    {
+      "id": "B46",
+      "name": "หอพักนิลรัตน์",
+      "category": "dorm",
+      "lat": 14.133477925143824,
+      "lng": 100.60836484487648,
+      "alias": "",
+      "source": "https://map.vru.ac.th/map.php?bd=46",
+      "note": ""
+    },
+    {
+      "id": "B47",
+      "name": "หอพักเพชร",
+      "category": "dorm",
+      "lat": 14.13364186193544,
+      "lng": 100.6085849343121,
+      "alias": "",
+      "source": "https://map.vru.ac.th/map.php?bd=47",
+      "note": ""
+    },
+    {
+      "id": "B48",
+      "name": "หอพักมุกดา",
+      "category": "dorm",
+      "lat": 14.133827450613612,
+      "lng": 100.60862959013961,
+      "alias": "",
+      "source": "https://map.vru.ac.th/map.php?bd=48",
+      "note": ""
+    },
+    {
+      "id": "B49",
+      "name": "หอนานาชาติ อาคาร A",
+      "category": "dorm",
+      "lat": 14.133091281300693,
+      "lng": 100.6078736307483,
+      "alias": "",
+      "source": "https://map.vru.ac.th/map.php?bd=49",
+      "note": ""
+    },
+    {
+      "id": "B50",
+      "name": "หอนานาชาติ อาคาร B",
+      "category": "dorm",
+      "lat": 14.13328305672956,
+      "lng": 100.60780664700702,
+      "alias": "",
+      "source": "https://map.vru.ac.th/map.php?bd=50",
+      "note": ""
+    },
+    {
+      "id": "B51",
+      "name": "หอนานาชาติ อาคาร C",
+      "category": "dorm",
+      "lat": 14.133515042919427,
+      "lng": 100.60782259551685,
+      "alias": "",
+      "source": "https://map.vru.ac.th/map.php?bd=51",
+      "note": ""
+    },
+    {
+      "id": "B52",
+      "name": "VRU HOTEL",
+      "category": "dorm",
+      "lat": 14.13374084258376,
+      "lng": 100.6078640616424,
+      "alias": "",
+      "source": "https://map.vru.ac.th/map.php?bd=52",
+      "note": ""
+    },
+    {
+      "id": "B53",
+      "name": "ศูนย์ประสานงานโครงการอนุรักษ์พันธุกรรมพืช",
+      "category": "office",
+      "lat": 14.134442577559449,
+      "lng": 100.6089976513036,
+      "alias": "",
+      "source": "https://map.vru.ac.th/map.php?bd=53",
+      "note": ""
+    },
+    {
+      "id": "B54",
+      "name": "อาคารปฏิบัติการโครงการอนุรักษ์พันธุกรรมพืช",
+      "category": "learn",
+      "lat": 14.134961957934609,
+      "lng": 100.60912740906352,
+      "alias": "",
+      "source": "https://map.vru.ac.th/map.php?bd=54",
+      "note": ""
+    },
+    {
+      "id": "B55",
+      "name": "Valaya Hut (Valaya Hub)",
+      "category": "food",
+      "lat": 14.13473171730134,
+      "lng": 100.60841512172158,
+      "alias": "valaya hub hut คาเฟ่",
+      "source": "https://map.vru.ac.th/map.php?bd=55",
+      "note": ""
+    },
+    {
+      "id": "B56",
+      "name": "รีสอร์ท",
+      "category": "dorm",
+      "lat": 14.134953926288528,
+      "lng": 100.60812247653459,
+      "alias": "",
+      "source": "https://map.vru.ac.th/map.php?bd=56",
+      "note": ""
+    },
+    {
+      "id": "B57",
+      "name": "สนามกีฬากลาง",
+      "category": "sport",
+      "lat": 14.133376639674356,
+      "lng": 100.60701347010095,
+      "alias": "",
+      "source": "https://map.vru.ac.th/map.php?bd=57",
+      "note": ""
+    },
+    {
+      "id": "B58",
+      "name": "อาคาร 50 ปี ในพระบรมราชูปถัมภ์",
+      "category": "learn",
+      "lat": 14.135277,
+      "lng": 100.615063,
+      "alias": "ตึก50ปี",
+      "source": "https://map.vru.ac.th/map.php?bd=58",
+      "note": ""
+    }
+  ],
+  "rooms": [
+    {
+      "code": "IT501",
+      "floor": "5",
+      "name": "ห้องสื่อนิเวศดิจิทัล",
+      "building": "B12",
+      "source": "https://cs.vru.ac.th/lab.php"
+    },
+    {
+      "code": "IT304",
+      "floor": "3",
+      "name": "พื้นที่เรียนรู้ด้วยตนเอง",
+      "building": "B12",
+      "source": "https://cs.vru.ac.th/lab.php"
+    },
+    {
+      "code": "IT402",
+      "floor": "4",
+      "name": "ห้องปฏิบัติการเขียนโปรแกรม",
+      "building": "B12",
+      "source": "https://cs.vru.ac.th/lab.php"
+    },
+    {
+      "code": "IT502",
+      "floor": "5",
+      "name": "ห้องปฏิบัติการพัฒนาเว็บ",
+      "building": "B12",
+      "source": "https://cs.vru.ac.th/lab.php"
+    },
+    {
+      "code": "IT601",
+      "floor": "6",
+      "name": "ห้องปฏิบัติการวิศวกรรมซอฟต์แวร์",
+      "building": "B12",
+      "source": "https://cs.vru.ac.th/lab.php"
+    },
+    {
+      "code": "IT603",
+      "floor": "6",
+      "name": "ห้องปฏิบัติการแอปมือถือและ IoT",
+      "building": "B12",
+      "source": "https://cs.vru.ac.th/lab.php"
+    },
+    {
+      "code": "IT701",
+      "floor": "7",
+      "name": "ห้องปฏิบัติการเครือข่าย",
+      "building": "B12",
+      "source": "https://cs.vru.ac.th/lab.php"
+    },
+    {
+      "code": "IT703",
+      "floor": "7",
+      "name": "ห้องปฏิบัติการคลาวด์",
+      "building": "B12",
+      "source": "https://cs.vru.ac.th/lab.php"
+    },
+    {
+      "code": "IT802",
+      "floor": "8",
+      "name": "ห้องปฏิบัติการวิทยาการข้อมูล",
+      "building": "B12",
+      "source": "https://cs.vru.ac.th/lab.php"
+    },
+    {
+      "code": "IT803",
+      "floor": "8",
+      "name": "ห้องปฏิบัติการคอมพิวเตอร์",
+      "building": "B12",
+      "source": "https://cs.vru.ac.th/lab.php"
+    },
+    {
+      "code": "IT201",
+      "floor": "2",
+      "name": "ห้องปฏิบัติการและติดต่อสาขาวิทยาการคอมพิวเตอร์",
+      "building": "B12",
+      "source": "https://cs.vru.ac.th/admission.php"
+    },
+    {
+      "code": "SLB302",
+      "floor": "3",
+      "name": "ห้องเรียน SLB302",
+      "building": "B33",
+      "source": "https://sci.vru.ac.th/home/activity/21722"
+    },
+    {
+      "code": "ครัวร้อน",
+      "floor": "1",
+      "name": "ห้องปฏิบัติการครัวร้อน",
+      "building": "B29",
+      "source": "https://sci.vru.ac.th/home/activity/24580"
+    },
+    {
+      "code": "เพชรบุรีวิทยาลงกรณ์",
+      "floor": "5",
+      "name": "ห้องประชุมเพชรบุรีวิทยาลงกรณ์",
+      "building": "B29",
+      "source": "https://learn.vru.ac.th/blog/5351"
+    },
+    {
+      "code": "เพชรบุรีวิทยาลงกรณ์ 2",
+      "floor": "3",
+      "name": "ห้องประชุมเพชรบุรีวิทยาลงกรณ์ 2",
+      "building": "B33",
+      "source": "https://sci.vru.ac.th/home/activity/5318"
+    }
+  ]
+};
+
+</script>
+<script>
+/* QR Code (byte mode, error correction L), implemented against ISO QR coding rules.
+   All QR rendering is local. No third-party request or fixed hosting URL. */
+(function(global){
+'use strict';
+const specs=[
+ {v:3,d:55,e:15,b:1,a:[6,22]},{v:4,d:80,e:20,b:1,a:[6,26]},
+ {v:5,d:108,e:26,b:1,a:[6,30]},{v:6,d:68,e:18,b:2,a:[6,34]},
+ {v:7,d:78,e:20,b:2,a:[6,22,38]},{v:8,d:97,e:24,b:2,a:[6,24,42]},
+ {v:9,d:116,e:30,b:2,a:[6,26,46]}
+];
+function mul(x,y){let r=0;while(y){if(y&1)r^=x;y>>=1;x<<=1;if(x&256)x^=0x11d;}return r}
+function ecc(data,n){
+ let gen=[1],root=1;for(let i=0;i<n;i++){let next=new Array(gen.length+1).fill(0);for(let j=0;j<gen.length;j++){next[j]^=gen[j];next[j+1]^=mul(gen[j],root)}gen=next;root=mul(root,2)}
+ let rest=[...data,...new Array(n).fill(0)];for(let i=0;i<data.length;i++){let a=rest[i];if(a)for(let j=0;j<gen.length;j++)rest[i+j]^=mul(gen[j],a)}
+ return rest.slice(data.length);
+}
+function bitLen(x){return x?32-Math.clz32(x):0}
+function bch(x,polynomial,shift){let r=x<<shift;while(bitLen(r)>=bitLen(polynomial))r^=polynomial<<(bitLen(r)-bitLen(polynomial));return (x<<shift)|r}
+function matrix(text,forcedMask){
+ let dataBytes=Array.from(new TextEncoder().encode(text)),spec=specs.find(s=>dataBytes.length+2<=s.d*s.b);
+ if(!spec)throw Error('URL ยาวเกินขนาด QR ที่รองรับ');
+ let bits=[],write=(x,n)=>{for(let i=n-1;i>=0;i--)bits.push((x>>i)&1)};
+ write(4,4);write(dataBytes.length,8);dataBytes.forEach(x=>write(x,8));write(0,Math.min(4,spec.d*spec.b*8-bits.length));while(bits.length%8)bits.push(0);
+ let bytes=[];for(let i=0;i<bits.length;i+=8)bytes.push(bits.slice(i,i+8).reduce((a,b)=>a*2+b,0));
+ for(let i=0;bytes.length<spec.d*spec.b;i++)bytes.push(i%2?17:236);
+ let blocks=[],corrections=[];for(let i=0;i<spec.b;i++){let b=bytes.slice(i*spec.d,(i+1)*spec.d);blocks.push(b);corrections.push(ecc(b,spec.e))}
+ let words=[];for(let k=0;k<spec.d;k++)for(let b of blocks)words.push(b[k]);for(let k=0;k<spec.e;k++)for(let b of corrections)words.push(b[k]);
+ const size=17+4*spec.v,base=Array.from({length:size},()=>new Array(size).fill(null));
+ // Finder and separator patterns
+ for(let [r,c] of [[0,0],[size-7,0],[0,size-7]])for(let y=-1;y<=7;y++)for(let x=-1;x<=7;x++){let a=r+y,b=c+x;if(a<0||a>=size||b<0||b>=size)continue;base[a][b]=(y>=0&&y<=6&&x>=0&&x<=6&&(y===0||y===6||x===0||x===6||(y>=2&&y<=4&&x>=2&&x<=4)))}
+ // Calibration marks, then alternating timing tracks in remaining modules.
+ for(let r of spec.a)for(let c of spec.a){if(base[r][c]!==null)continue;for(let y=-2;y<=2;y++)for(let x=-2;x<=2;x++)base[r+y][c+x]=(Math.max(Math.abs(y),Math.abs(x))===2||(x===0&&y===0))}
+ for(let i=8;i<size-8;i++){if(base[i][6]===null)base[i][6]=i%2===0;if(base[6][i]===null)base[6][i]=i%2===0}
+ if(spec.v>=7){let v=bch(spec.v,0x1f25,12);for(let i=0;i<18;i++){let b=!!((v>>i)&1);base[Math.floor(i/3)][i%3+size-11]=b;base[i%3+size-11][Math.floor(i/3)]=b}}
+ const masks=[(r,c)=>(r+c)%2===0,(r,c)=>r%2===0,(r,c)=>c%3===0,(r,c)=>(r+c)%3===0,(r,c)=>(Math.floor(r/2)+Math.floor(c/3))%2===0,(r,c)=>(r*c)%2+(r*c)%3===0,(r,c)=>((r*c)%2+(r*c)%3)%2===0,(r,c)=>((r*c)%3+(r+c)%2)%2===0];
+ function build(mask){
+  let m=base.map(r=>r.slice()),f=bch(8|mask,0x537,10)^0x5412;
+  for(let i=0;i<15;i++){let dark=!!((f>>i)&1);m[i<6?i:i<8?i+1:size-15+i][8]=dark;m[8][i<8?size-i-1:i===8?7:14-i]=dark}
+  m[size-8][8]=true;
+  let p=0,up=true;for(let right=size-1;right>=1;right-=2){if(right===6)right--;for(let k=0;k<size;k++){let r=up?size-1-k:k;for(let c=right;c>=right-1;c--){if(m[r][c]!==null)continue;let bit=p<words.length*8?((words[p>>3]>>(7-(p&7)))&1):0;p++;m[r][c]=!!(bit^Number(masks[mask](r,c)))}}up=!up}
+  return m;
+ }
+ function penalty(m){
+  let score=0,ones=0;
+  for(let x=0;x<size;x++){
+    for(let dir=0;dir<2;dir++){
+      let run=0,last=null,line='';for(let y=0;y<size;y++){let a=dir?m[y][x]:m[x][y];line+=a?'1':'0';if(a===last)run++;else{if(run>=5)score+=3+run-5;run=1;last=a}}if(run>=5)score+=3+run-5;
+      for(let y=0;y<=size-11;y++)if(line.slice(y,y+11)==='00001011101'||line.slice(y,y+11)==='10111010000')score+=40;
+    }
+    for(let y=0;y<size;y++){if(m[x][y])ones++;if(x+1<size&&y+1<size&&m[x][y]===m[x+1][y]&&m[x][y]===m[x][y+1]&&m[x][y]===m[x+1][y+1])score+=3}
+  }
+  return score+Math.floor(Math.abs(ones*100/(size*size)-50)/5)*10;
+ }
+ if(Number.isInteger(forcedMask))return build(forcedMask);
+ let best=null,score=Infinity;for(let mask=0;mask<8;mask++){let candidate=build(mask),p=penalty(candidate);if(p<score){best=candidate;score=p}}return best;
+}
+function png(text,scale=9){const m=matrix(text),quiet=4,n=m.length+quiet*2,c=document.createElement('canvas');c.width=c.height=n*scale;let g=c.getContext('2d');g.fillStyle='#fff';g.fillRect(0,0,c.width,c.height);g.fillStyle='#000';for(let y=0;y<m.length;y++)for(let x=0;x<m.length;x++)if(m[y][x])g.fillRect((x+quiet)*scale,(y+quiet)*scale,scale,scale);return c.toDataURL('image/png')}
+ global.VRU_QR={matrix,png};
+})(typeof window==='undefined'?globalThis:window);
+
+</script>
+<script>
+(() => {
+'use strict';
+const $=id=>document.getElementById(id), qs=(s,c=document)=>c.querySelector(s), qsa=(s,c=document)=>[...c.querySelectorAll(s)];
+const clean=v=>String(v??'').trim(), norm=v=>clean(v).normalize('NFKC').toLowerCase().replace(/[\s\-_.()/]/g,'').replace(/[๐-๙]/g,c=>'๐๑๒๓๔๕๖๗๘๙'.indexOf(c));
+const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const cats={learn:['อาคารเรียน','▥'],food:['อาหาร / บริการ','◉'],dorm:['หอพัก','▣'],office:['สำนักงาน','▤'],sport:['กีฬา','○']};
+const originUrl=new URL('./',location.href).href;
+let data=structuredClone(window.VRU_DATA), favorites=[];
+try{const saved=JSON.parse(localStorage.getItem('vru-data-v1'));if(saved) data=validateData(saved);favorites=JSON.parse(localStorage.getItem('vru-favorites')||'[]');if(!Array.isArray(favorites))favorites=[];}catch(e){console.warn('Cannot read local data',e)}
+let {buildings,rooms}=data;
+const getB=id=>buildings.find(b=>b.id===id);
+const getR=code=>rooms.find(r=>norm(r.code)===norm(code));
+let currentTab='all',category='all',view='search',showAll=false,selected=null,origin=null,userGPS=null,route=null,routeLoading=false,routeToken=0;
+let toastTimer;
+function toast(t){$('toast').textContent=t;$('toast').hidden=false;clearTimeout(toastTimer);toastTimer=setTimeout(()=>$('toast').hidden=true,3600)}
+function latLng(b){return [b.lat,b.lng]}
+function validCoord(lat,lng){return Number.isFinite(lat)&&Number.isFinite(lng)&&lat>=-90&&lat<=90&&lng>=-180&&lng<=180}
+function validURL(s){try{const u=new URL(s);return ['https:','http:'].includes(u.protocol)?u.href:''}catch{return ''}}
+function validateData(d){
+ if(!d||!Array.isArray(d.buildings)||!Array.isArray(d.rooms)||d.buildings.length>500||d.rooms.length>5000)throw Error('รูปแบบ JSON ไม่ถูกต้อง');
+ const seen=new Set(),bs=d.buildings.map(b=>{let id=clean(b.id).toUpperCase();let lat=Number(b.lat),lng=Number(b.lng);
+ if(!/^B[A-Z0-9]{1,10}$/.test(id)||seen.has(id)||!clean(b.name)||!validCoord(lat,lng)||!cats[b.category])throw Error('ข้อมูลอาคารไม่ถูกต้อง: '+id);
+ seen.add(id);return{id,name:clean(b.name).slice(0,250),category:b.category,lat,lng,alias:clean(b.alias).slice(0,300),source:validURL(b.source),note:clean(b.note).slice(0,500),local:!!b.local}});
+ const rs=d.rooms.map(r=>{if(!clean(r.code)||!clean(r.floor)||!clean(r.name)||!seen.has(r.building))throw Error('ข้อมูลห้องไม่ถูกต้อง: '+r.code);return{code:clean(r.code).slice(0,100),floor:clean(r.floor).slice(0,30),name:clean(r.name).slice(0,250),building:r.building,source:validURL(r.source),local:!!r.local}});
+ return{buildings:bs,rooms:rs};
+}
+function persist(){localStorage.setItem('vru-data-v1',JSON.stringify({buildings,rooms}));refreshSelects();renderResults();renderMap();if(selected&&!getB(selected.b.id)){selected=null;}else if(selected){selected.b=getB(selected.b.id);if(selected.r)selected.r=getR(selected.r.code)||null;route=null;routeToken++;}if(origin?.kind==='building'){const b=getB(origin.id);origin=b?{kind:'building',id:b.id,name:b.name,lat:b.lat,lng:b.lng}:null;}updateNavigation()}
+function chooseView(v){view=v;qsa('.nav-item').forEach(b=>b.classList.toggle('active',b.dataset.view===v));if(v==='qr'){openQR(selected?.b.id||origin?.id||'B12');return}if(v==='admin'){openAdmin();return}if(v==='saved'){currentTab='all';category='all';showAll=true;$('search').value='';setTabStyles();renderResults();return}showAll=false;renderResults()}
+function setTabStyles(){qsa('.tab').forEach(b=>{const on=b.dataset.tab===currentTab;b.classList.toggle('active',on);b.setAttribute('aria-selected',on)});qsa('.chip').forEach(b=>b.classList.toggle('selected',b.dataset.cat===category));$('categories').hidden=currentTab==='room'}
+function toggleFav(key){const i=favorites.indexOf(key);if(i<0)favorites.push(key);else favorites.splice(i,1);try{localStorage.setItem('vru-favorites',JSON.stringify(favorites))}catch{};renderResults();updateNavigation();toast(i<0?'บันทึกสถานที่แล้ว':'นำออกจากรายการที่บันทึกแล้ว')}
+const keyFor=(b,r)=>r?'room:'+r.code:'building:'+b.id;
+function resultCard(b,r){
+ let key=keyFor(b,r),active=selected?.key===key;
+ let cat=r?'room':b.category;
+ let icon=r?'▧':cats[b.category][1];
+ let title=r?r.code+' · '+r.name:b.name;
+ let subtitle=r?b.name+' · ชั้น '+r.floor:(cats[b.category][0]+' · '+b.id+(rooms.filter(x=>x.building===b.id).length?' · มีข้อมูลห้อง':''));
+ return '<article class="card-result '+(active?'selected':'')+'" data-key="'+esc(key)+'" tabindex="0" role="button" aria-label="เลือก '+esc(title)+'"><div class="result-icon '+cat+'">'+icon+'</div><div class="result-data"><strong>'+esc(title)+'</strong><small>'+esc(subtitle)+'</small>'+(r?'<span class="room-tag">'+(r.local?'ข้อมูลสำรวจในเครื่อง':'อ้างอิงจากมหาวิทยาลัย')+'</span>':'')+'</div><button class="icon-button '+(favorites.includes(key)?'saved':'')+'" data-fav="'+esc(key)+'" aria-label="'+(favorites.includes(key)?'นำออกจากรายการที่บันทึก':'บันทึกสถานที่')+'">'+(favorites.includes(key)?'♥':'♡')+'</button><button class="dir-button" data-go="'+esc(key)+'">นำทาง</button></article>';
+}
+function searchMatches(q){const t=norm(q),tokens=clean(q).split(/\s+/).map(norm).filter(Boolean);const match=s=>{let n=norm(s);return !t||n.includes(t)||tokens.every(k=>n.includes(k));};let bs=buildings.filter(b=>match([b.id,b.name,b.alias,cats[b.category][0]].join(' '))&&(category==='all'||b.category===category));let rs=rooms.filter(r=>{let b=getB(r.building);return b&&match([r.code,r.name,'ชั้น '+r.floor,b.name,b.alias].join(' '))&&(category==='all'||b.category===category)});if(t){const score=(label)=>norm(label)===t?0:norm(label).startsWith(t)?1:2;rs.sort((a,b)=>score(a.code)-score(b.code));bs.sort((a,b)=>score(a.name)-score(b.name));}return{bs,rs}}
+function renderResults(){
+ const q=$('search').value, empty=!clean(q), result=searchMatches(q);
+ let bs=currentTab==='room'?[]:result.bs,rs=currentTab==='building'?[]:result.rs;
+ if(view==='saved'){bs=bs.filter(b=>favorites.includes(keyFor(b,null)));rs=rs.filter(r=>favorites.includes(keyFor(getB(r.building),r)))}
+ let total=bs.length+rs.length;let suggested=empty&&category==='all'&&currentTab==='all'&&!showAll&&view==='search';
+ let items=suggested?[...['IT201','SLB302'].map(getR).filter(Boolean).map(r=>[getB(r.building),r]),...['B02','B10','B12','B31','B29'].map(getB).filter(Boolean).map(b=>[b,null])]:[...rs.map(r=>[getB(r.building),r]),...bs.map(b=>[b,null])];
+ $('result-title').textContent=view==='saved'?'สถานที่ที่บันทึก':suggested?'จุดหมายแนะนำ':empty?'รายการจุดหมาย':'ผลการค้นหา';
+ $('result-count').textContent=suggested?'':total+' รายการ';$('all-results').hidden=!suggested;
+ $('clear-search').hidden=empty;$('suggestions').hidden=!empty;
+ $('results').innerHTML=items.length?items.map(([b,r])=>resultCard(b,r)).join(''):'<div class="no-result"><strong>ไม่พบข้อมูล'+(view==='saved'?'ที่บันทึกไว้':'ที่ค้นหา')+'</strong>'+(view==='saved'?'แตะรูปหัวใจเพื่อบันทึกสถานที่':'ลองค้นหาชื่ออาคารหรือรหัสห้องอื่น หากไม่มีห้องนี้ ทีมสำรวจสามารถเพิ่มข้อมูลได้')+'</div>';
+ $('counts').textContent=buildings.length+' สถานที่ · '+rooms.length+' ห้อง / จุดติดต่อ · ข้อมูลอ้างอิง';
+}
+function selectKey(key,scroll=true){let [type,...rest]=key.split(':'),value=rest.join(':');let r=type==='room'?getR(value):null;let b=r?getB(r.building):getB(value);if(!b)return;selected={b,r,key:keyFor(b,r)};route=null;routeToken++;routeLoading=false;renderResults();updateNavigation();if(origin)fitJourney();else{center=latLng(b);zoom=Math.max(zoom,17);renderMap()}if(scroll&&window.matchMedia('(max-width:760px)').matches)document.querySelector('.map-panel').scrollIntoView({behavior:'smooth',block:'start'})}
+function chooseOrigin(b,fromQR=false){if(!b)return;origin={kind:'building',id:b.id,name:b.name,lat:b.lat,lng:b.lng,fromQR};route=null;routeToken++;routeLoading=false;$('origin-select').value=b.id;updateNavigation();if(selected)fitJourney();else{center=latLng(b);zoom=Math.max(zoom,17);renderMap();$('empty-nav').innerHTML='<div class="empty-route-icon">◎</div><div><strong>จุดเริ่มต้น: '+esc(b.name)+'</strong><p>'+(fromQR?'ระบุจาก QR Code แล้ว ':'')+'ค้นหาห้องเรียนหรืออาคารที่ต้องการไป</p></div>';}toast((fromQR?'ระบุจาก QR: ':'จุดเริ่มต้น: ')+b.name)}
+function updateNavigation(){
+ $('origin-banner').hidden=!origin;$('origin-banner-name').textContent=origin?origin.name+(origin.fromQR?' · จาก QR':''):'';document.querySelector('.map-panel').classList.toggle('route-active',!!selected);
+ $('empty-nav').hidden=!!selected;$('route-panel').hidden=!selected;if(!selected)return;
+ let b=selected.b,r=selected.r;
+ $('origin-name').textContent=origin?(origin.name+(origin.fromQR?' · จาก QR':'')+(origin.kind==='gps'&&origin.accuracy?' (±'+Math.round(origin.accuracy)+' ม.)':'')):'ยังไม่ได้เลือก';
+ $('dest-name').textContent=b.name;
+ $('room-detail').textContent=r?'ห้อง '+r.code+' • ชั้น '+r.floor+' · '+r.name:'จุดหมายระดับอาคาร';$('favorite-detail').classList.toggle('saved',favorites.includes(selected.key));$('favorite-detail').textContent=favorites.includes(selected.key)?'♥':'♡';
+ $('origin-picker').hidden=!!origin;$('origin-select').value=origin?.kind==='building'?origin.id:'';
+ const source=validURL(r?.source||b.source);$('source-link').hidden=!source;$('source-link').href=source||'#';$('location-note').textContent=b.note||'ตรวจสอบทางเข้าอาคาร ณ พื้นที่จริง';
+ let url='https://www.google.com/maps/dir/?api=1&travelmode=walking&destination='+encodeURIComponent(b.lat+','+b.lng);if(origin)url+='&origin='+encodeURIComponent(origin.lat+','+origin.lng);$('google-dir').href=url;
+ $('route-btn').disabled=routeLoading;$('route-btn').textContent=routeLoading?'กำลังคำนวณเส้นทาง…':'ดูเส้นทางเดินเท้า';
+ let summary=$('route-summary');summary.hidden=!origin;
+ let distance=origin?haversine(origin,b):0;
+ if(route){summary.innerHTML='<strong>เส้นทางเดิน '+formatM(route.distance)+'</strong><span>ประมาณ '+Math.max(1,Math.round(route.duration/60))+' นาที</span>'}
+ else if(origin){summary.innerHTML='<strong>ระยะเส้นตรง '+formatM(distance)+'</strong><span>ยังไม่ใช่ระยะเดินจริง</span>'}
+ $('route-message').classList.remove('error');
+ $('route-message').textContent=route?'เส้นทางสีฟ้าจากข้อมูล OpenStreetMap; ใช้เป็นแนวทางและตรวจสอบทางเดินจริง':origin?'การคำนวณจะส่งพิกัดเริ่มต้นและปลายทางให้บริการแผนที่ภายนอก':'เลือกจุดเริ่มต้น หรือใช้ GPS ก่อนคำนวณเส้นทาง';
+ if(r)$('route-message').textContent+=' · เมื่อถึงอาคาร ให้ขึ้นชั้น '+r.floor+' ตามป้ายภายในอาคาร';
+}
+function formatM(m){return m>=1000?(m/1000).toFixed(2)+' กม.':Math.round(m)+' ม.'}
+function haversine(a,b){const R=6371000,p=Math.PI/180,lat=(b.lat-a.lat)*p,lng=(b.lng-a.lng)*p,x=Math.sin(lat/2)**2+Math.cos(a.lat*p)*Math.cos(b.lat*p)*Math.sin(lng/2)**2;return 2*R*Math.asin(Math.sqrt(Math.min(1,x)))}
+function requestGPS(survey=false){
+ if(!navigator.geolocation){toast('อุปกรณ์นี้ไม่รองรับ GPS');return}
+ toast('กำลังขอตำแหน่งจากอุปกรณ์…');navigator.geolocation.getCurrentPosition(p=>{
+  const {latitude,longitude,accuracy}=p.coords;
+  if(survey){$('admin-lat').value=latitude.toFixed(7);$('admin-lng').value=longitude.toFixed(7);$('admin-status').textContent='รับพิกัดแล้ว (ความแม่นยำประมาณ ±'+Math.round(accuracy)+' เมตร) กรุณาตรวจสอบก่อนบันทึก';return}
+  userGPS={kind:'gps',name:'ตำแหน่งของฉัน',lat:latitude,lng:longitude,accuracy};origin=userGPS;route=null;routeToken++;routeLoading=false;updateNavigation();if(selected)fitJourney();else{center=latLng(userGPS);zoom=16;renderMap();$('empty-nav').innerHTML='<div class="empty-route-icon">◎</div><div><strong>พบตำแหน่งของคุณแล้ว</strong><p>เลือกจุดหมายที่ต้องการเดินทาง</p></div>';}toast('ได้รับตำแหน่ง GPS แล้ว');
+ },err=>{toast(err.code===1?'ยังไม่ได้อนุญาต GPS — เลือกอาคารเริ่มต้นแทนได้':err.code===3?'ค้นหาตำแหน่งไม่ทัน — ลองอีกครั้งหรือเลือกอาคาร':'รับตำแหน่งไม่ได้ — เลือกอาคารเริ่มต้นแทนได้');if(selected)$('origin-picker').hidden=false},{enableHighAccuracy:true,timeout:13000,maximumAge:10000});
+}
+async function getRoute(){
+ if(!selected)return;if(!origin){$('origin-picker').hidden=false;$('origin-select').focus();toast('กรุณาเลือกจุดเริ่มต้นก่อน');return;}
+ if(haversine(origin,selected.b)<10){route=null;updateNavigation();$('route-message').textContent='จุดเริ่มต้นและปลายทางอยู่ใกล้กันมาก ตรวจสอบป้ายและทางเข้าอาคาร';return;}
+ const token=++routeToken;routeLoading=true;updateNavigation();
+ const ctrl=new AbortController(),timer=setTimeout(()=>ctrl.abort(),12000);
+ try{const b=selected.b;const path=[origin.lng+','+origin.lat,b.lng+','+b.lat].join(';');
+ const endpoint='https://routing.openstreetmap.de/routed-foot/route/v1/driving/'+path+'?overview=full&geometries=geojson&steps=false';
+ const res=await fetch(endpoint,{signal:ctrl.signal});if(!res.ok)throw Error('Route service error');const json=await res.json();let r=json.routes?.[0];
+ if(!r||!r.geometry?.coordinates?.length||!Number.isFinite(r.distance)||!Number.isFinite(r.duration))throw Error('No route');
+ if(token!==routeToken)return;route={distance:r.distance,duration:r.duration,points:r.geometry.coordinates.map(([lng,lat])=>[lat,lng])};routeLoading=false;updateNavigation();fitJourney();
+ }catch(e){if(token!==routeToken)return;routeLoading=false;route=null;updateNavigation();$('route-message').classList.add('error');$('route-message').textContent='ยังคำนวณเส้นทางเดินไม่ได้ ให้เปิด Google Maps ด้านล่างแทน (ไม่มีการแสดงเส้นทางสมมติ)';renderMap();}finally{clearTimeout(timer)}
+}
+// Interactive geographic map, Web Mercator tiles. No made-up roads.
+let center=[14.1338,100.6123],zoom=17,map=$('map-area'),tiles=$('map-tiles'),markers=$('map-markers'),canvas=$('route-layer'),tileKey='',tileFailures=0,drag=null;
+function world(lat,lng,z){const n=256*2**z,cl=Math.max(-85.051128,Math.min(85.051128,lat)),rad=cl*Math.PI/180;return[(lng+180)/360*n,(1-Math.asinh(Math.tan(rad))/Math.PI)/2*n]}
+function unworld(x,y,z){const n=256*2**z;return[Math.atan(Math.sinh(Math.PI*(1-2*y/n)))*180/Math.PI,x/n*360-180]}
+function screen(lat,lng){const [cx,cy]=world(...center,zoom),[x,y]=world(lat,lng,zoom);return [x-cx+map.clientWidth/2,y-cy+map.clientHeight/2]}
+function fitPoints(points){if(!points.length)return;const lats=points.map(p=>p[0]),lngs=points.map(p=>p[1]);center=[(Math.min(...lats)+Math.max(...lats))/2,(Math.min(...lngs)+Math.max(...lngs))/2];
+ const w=map.clientWidth||700,h=map.clientHeight||350;
+ for(let z=19;z>=3;z--){const a=world(Math.max(...lats),Math.min(...lngs),z),b=world(Math.min(...lats),Math.max(...lngs),z);if(Math.abs(b[0]-a[0])<w-95&&Math.abs(b[1]-a[1])<h-95){zoom=z;break;}zoom=3;}
+ renderMap();
+}
+function fitCampus(){fitPoints(buildings.map(latLng))}
+function fitJourney(){let pts=[latLng(selected.b)];if(origin)pts.push(latLng(origin));if(route)pts.push(...route.points);fitPoints(pts);if(zoom>18)zoom=18;renderMap()}
+function addMark(b,extra,text,label){
+ let [x,y]=screen(b.lat,b.lng),w=map.clientWidth,h=map.clientHeight;if(x< -20||x>w+20||y< -20||y>h+20)return;
+ let el=document.createElement('button');el.className='mark '+(b.category||'')+' '+extra;el.style.left=x+'px';el.style.top=y+'px';el.textContent=text||'';el.title=b.name;el.setAttribute('aria-label',b.name);if(b.id)el.addEventListener('click',e=>{e.stopPropagation();selectKey(keyFor(b,null),false)});else el.addEventListener('click',()=>toast(b.name));markers.appendChild(el);if(label){let l=document.createElement('div');l.className='mark-label';l.style.left=x+'px';l.style.top=(y-16)+'px';l.textContent=label;markers.appendChild(l)}
+}
+function renderMap(){
+ const w=map.clientWidth,h=map.clientHeight;if(!w||!h)return;const [cx,cy]=world(...center,zoom),left=cx-w/2,top=cy-h/2;
+ let x0=Math.floor(left/256),x1=Math.floor((left+w)/256),y0=Math.floor(top/256),y1=Math.floor((top+h)/256);
+ let key=[zoom,x0,x1,y0,y1].join(':');if(key!==tileKey){tileKey=key;tileFailures=0;$('map-fallback').hidden=true;tiles.replaceChildren();let max=2**zoom;for(let y=y0;y<=y1;y++)for(let x=x0;x<=x1;x++){if(y<0||y>=max)continue;let img=new Image();img.className='tile';img.alt='';img.draggable=false;img.dataset.tx=x;img.dataset.ty=y;img.src='https://tile.openstreetmap.org/'+zoom+'/'+((x%max+max)%max)+'/'+y+'.png';img.onerror=()=>{img.style.visibility='hidden';if(tileKey===key&&++tileFailures>=2)$('map-fallback').hidden=false};tiles.appendChild(img)}}
+ qsa('.tile',tiles).forEach(img=>{img.style.left=Math.round(+img.dataset.tx*256-left)+'px';img.style.top=Math.round(+img.dataset.ty*256-top)+'px'});
+ const dpr=Math.min(2,devicePixelRatio||1);canvas.width=w*dpr;canvas.height=h*dpr;canvas.style.width=w+'px';canvas.style.height=h+'px';const ctx=canvas.getContext('2d');ctx.scale(dpr,dpr);
+ if(route&&route.points.length){ctx.lineCap='round';ctx.lineJoin='round';const draw=(stroke,line)=>{ctx.beginPath();route.points.forEach((p,i)=>{let a=screen(...p);i?ctx.lineTo(...a):ctx.moveTo(...a)});ctx.strokeStyle=stroke;ctx.lineWidth=line;ctx.stroke()};draw('#ffffff',9);draw('#267bd6',5)}
+ markers.replaceChildren();
+ const filtered=searchMatches($('search').value).bs;
+ const visibleIds=new Set(filtered.map(b=>b.id));if(currentTab==='room'||clean($('search').value)){searchMatches($('search').value).rs.forEach(r=>visibleIds.add(r.building));}
+ let list=buildings.filter(b=>visibleIds.has(b.id)||selected?.b.id===b.id||origin?.id===b.id);
+ for(const b of list){if(selected?.b.id===b.id||origin?.id===b.id)continue;addMark(b,'','','')}
+ if(origin?.kind==='building'){const b=getB(origin.id);if(b)addMark(b,'origin','A','เริ่มต้น')}
+ if(selected)addMark(selected.b,'selected','B','ปลายทาง');
+ if(userGPS)addMark(userGPS,'gps','','ตำแหน่งของคุณ');
+ let meterPerPx=Math.cos(center[0]*Math.PI/180)*2*Math.PI*6378137/(256*2**zoom);$('scale-info').textContent='≈ '+formatM(meterPerPx*100)+' / 100 px';
+}
+map.addEventListener('pointerdown',e=>{if(e.target.closest('button')||e.target.closest('a'))return;drag={x:e.clientX,y:e.clientY,c:world(...center,zoom)};map.setPointerCapture(e.pointerId);map.classList.add('dragging')});
+map.addEventListener('pointermove',e=>{if(!drag)return;center=unworld(drag.c[0]-(e.clientX-drag.x),drag.c[1]-(e.clientY-drag.y),zoom);renderMap()});
+['pointerup','pointercancel'].forEach(k=>map.addEventListener(k,()=>{drag=null;map.classList.remove('dragging')}));
+map.addEventListener('wheel',e=>{if(!e.ctrlKey)return;e.preventDefault();zoom=Math.max(3,Math.min(19,zoom+(e.deltaY<0?1:-1)));renderMap()},{passive:false});
+$('zoom-in').onclick=()=>{zoom=Math.min(19,zoom+1);renderMap()};$('zoom-out').onclick=()=>{zoom=Math.max(3,zoom-1);renderMap()};$('fit').onclick=fitCampus;
+new ResizeObserver(()=>renderMap()).observe(map);
+// QR codes and local survey management.
+function options(select,list,empty){select.replaceChildren();if(empty)select.add(new Option(empty,''));for(const [value,label] of list)select.add(new Option(label,value))}
+function refreshSelects(){const list=buildings.map(b=>[b.id,b.id+' · '+b.name]);options($('origin-select'),list,'เลือกอาคารที่อยู่ตอนนี้');options($('qr-select'),list);options($('admin-building'),list,'เพิ่มอาคารใหม่');options($('room-building'),list);options($('admin-room'),rooms.map(r=>[r.code,r.code+' · '+getB(r.building)?.name]),'เพิ่มห้องใหม่');if(origin?.id)$('origin-select').value=origin.id}
+function showDialog(el){if(!el.open)el.showModal()}
+function openQR(id){$('qr-select').value=getB(id)?id:buildings[0]?.id||'';updateQR();$('qr-status').textContent='';showDialog($('qr-dialog'))}
+function qrLink(id){let u=new URL(originUrl);u.searchParams.set('from',id);return u.href}
+function updateQR(){const id=$('qr-select').value,b=getB(id);if(!b)return;$('qr-id').textContent=id;$('qr-name').textContent=b.name;try{if(!['http:','https:'].includes(location.protocol))throw Error('กรุณาเปิดเว็บผ่าน HTTPS หรือ localhost');let png=window.VRU_QR.png(qrLink(id));$('qr-img').hidden=false;$('qr-download').hidden=false;$('qr-img').src=png;$('qr-download').href=png;$('qr-download').download='VRU-Smart-Way-'+id+'.png';$('qr-status').textContent='ลิงก์ QR ของเว็บไซต์นี้ · จุดเริ่มต้น '+id+(b.local?' · ข้อมูลอาคารอยู่ในเครื่องนี้เท่านั้น':'')}catch(e){$('qr-img').hidden=true;$('qr-download').hidden=true;$('qr-status').textContent=e.message}}
+async function copyText(str){try{await navigator.clipboard.writeText(str);toast('คัดลอกลิงก์แล้ว')}catch{const input=document.createElement('textarea');input.value=str;document.body.appendChild(input);input.select();const ok=document.execCommand('copy');input.remove();toast(ok?'คัดลอกลิงก์แล้ว':'คัดลอกอัตโนมัติไม่ได้ กรุณาคัดลอกลิงก์จากช่องทดลอง');}}
+function parseOrigin(s){let val=clean(s);try{const u=new URL(val);val=u.searchParams.get('from')||''}catch{}return getB(val.toUpperCase())}
+function openAdmin(){fillBuilding('');fillRoom('');$('admin-status').textContent='';showDialog($('admin-dialog'))}
+function fillBuilding(id){let b=getB(id);$('admin-id').value=b?.id||'';$('admin-id').readOnly=!!b;$('admin-name').value=b?.name||'';$('admin-cat').value=b?.category||'learn';$('admin-alias').value=b?.alias||'';$('admin-lat').value=b?.lat??'';$('admin-lng').value=b?.lng??'';$('admin-note').value=b?.note||'';$('admin-building').value=b?.id||''}
+function fillRoom(code){let r=getR(code);$('room-code').value=r?.code||'';$('room-code').readOnly=!!r;$('room-name').value=r?.name||'';$('room-floor').value=r?.floor||'';$('room-building').value=r?.building||buildings[0]?.id||'';$('room-source').value=r?.source||'';$('admin-room').value=r?.code||''}
+function adminMsg(t){$('admin-status').textContent=t;toast(t)}
+$('building-form').onsubmit=e=>{e.preventDefault();const id=clean($('admin-id').value).toUpperCase(),old=getB(id),lat=Number($('admin-lat').value),lng=Number($('admin-lng').value);
+ if(!/^B[A-Z0-9]{1,10}$/.test(id)||!validCoord(lat,lng)||!clean($('admin-name').value)){adminMsg('ตรวจสอบรหัสอาคาร ชื่อ และพิกัด');return}
+ if(old&&$('admin-building').value!==id){adminMsg('รหัสอาคารซ้ำ โปรดเลือกอาคารเดิมเพื่อแก้ไข');return}
+ let b={id,name:clean($('admin-name').value),category:$('admin-cat').value,alias:clean($('admin-alias').value),lat,lng,note:clean($('admin-note').value)||'ข้อมูลสำรวจที่เพิ่มในเครื่อง',source:'',local:true};let next=buildings.filter(x=>x.id!==id);next.push(b);next.sort((a,b)=>a.id.localeCompare(b.id,undefined,{numeric:true}));buildings=next;try{persist();fillBuilding(id);adminMsg('บันทึกอาคาร '+id+' ในเครื่องนี้แล้ว')}catch{adminMsg('ไม่สามารถบันทึกในเครื่องได้')}}
+$('room-form').onsubmit=e=>{e.preventDefault();let code=clean($('room-code').value).toUpperCase(),old=getR(code);if(old&&$('admin-room').value!==old.code){adminMsg('หมายเลขห้องซ้ำ เลือกห้องเดิมเพื่อแก้ไข');return}
+ if(!getB($('room-building').value)||!clean($('room-floor').value)||!clean($('room-name').value)){adminMsg('กรอกข้อมูลห้องให้ครบ');return}
+ rooms=rooms.filter(r=>norm(r.code)!==norm(code));rooms.push({code,floor:clean($('room-floor').value),name:clean($('room-name').value),building:$('room-building').value,source:validURL($('room-source').value),local:true});try{persist();fillRoom(code);adminMsg('บันทึกห้อง '+code+' ในเครื่องนี้แล้ว')}catch{adminMsg('ไม่สามารถบันทึกในเครื่องได้')}}
+$('admin-building').onchange=e=>fillBuilding(e.target.value);$('admin-room').onchange=e=>fillRoom(e.target.value);$('survey-gps').onclick=()=>requestGPS(true);
+$('export-data').onclick=()=>{const blob=new Blob([JSON.stringify({buildings,rooms},null,2)],{type:'application/json'}),url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download='VRU-Smart-Way-data.json';a.click();setTimeout(()=>URL.revokeObjectURL(url),3000);adminMsg('ส่งออกข้อมูลสำรวจแล้ว')};
+$('import-data').onchange=async e=>{try{const file=e.target.files[0];if(!file)return;const next=validateData(JSON.parse(await file.text()));if(!confirm('นำเข้าข้อมูลใหม่แทนข้อมูลในเครื่องนี้หรือไม่?'))return;buildings=next.buildings;rooms=next.rooms;persist();fillBuilding('');fillRoom('');adminMsg('นำเข้าข้อมูลแล้ว')}catch(error){adminMsg(error.message||'นำเข้าไม่สำเร็จ')}finally{e.target.value=''}};
+$('reset-data').onclick=()=>{if(confirm('คืนข้อมูลตั้งต้น และล้างข้อมูลที่แก้ในเครื่องนี้หรือไม่?')){buildings=structuredClone(window.VRU_DATA.buildings);rooms=structuredClone(window.VRU_DATA.rooms);persist();fillBuilding('');fillRoom('');adminMsg('คืนข้อมูลตั้งต้นแล้ว')}};
+// UI events
+qsa('[data-view]').forEach(b=>b.onclick=()=>chooseView(b.dataset.view));
+qsa('[data-tab]').forEach(b=>b.onclick=()=>{currentTab=b.dataset.tab;category='all';showAll=true;view='search';qsa('.nav-item').forEach(x=>x.classList.toggle('active',x.dataset.view==='search'));setTabStyles();renderResults();renderMap()});
+qsa('[data-cat]').forEach(b=>b.onclick=()=>{category=b.dataset.cat;showAll=true;setTabStyles();renderResults();renderMap()});
+$('search').oninput=()=>{view='search';qsa('.nav-item').forEach(x=>x.classList.toggle('active',x.dataset.view==='search'));showAll=false;category='all';setTabStyles();renderResults();renderMap()};
+$('search').onkeydown=e=>{if(e.key==='Enter'){const first=qs('.card-result');if(first)selectKey(first.dataset.key)}};
+$('clear-search').onclick=()=>{$('search').value='';$('search').focus();showAll=false;currentTab='all';category='all';setTabStyles();renderResults();renderMap()};
+qsa('[data-query]').forEach(b=>b.onclick=()=>{$('search').value=b.dataset.query;currentTab='all';category='all';view='search';setTabStyles();renderResults();renderMap();$('search').focus()});
+$('all-results').onclick=()=>{showAll=true;renderResults()};
+$('results').onclick=e=>{const fav=e.target.closest('[data-fav]'),go=e.target.closest('[data-go]'),card=e.target.closest('[data-key]');if(fav){toggleFav(fav.dataset.fav);return}if(go||card)selectKey((go?.dataset.go||card.dataset.key))};
+$('results').onkeydown=e=>{if((e.key==='Enter'||e.key===' ')&&e.target.classList.contains('card-result')){e.preventDefault();selectKey(e.target.dataset.key)}};
+['gps-hero','map-gps','origin-gps'].forEach(id=>$(id).onclick=()=>requestGPS());
+$('clear-origin').onclick=()=>{origin=null;userGPS=null;route=null;routeToken++;routeLoading=false;$('empty-nav').innerHTML='<div class="empty-route-icon">⌖</div><div><strong>พร้อมออกเดินทาง</strong><p>เลือกห้องเรียนหรืออาคารจากรายการเพื่อเริ่มนำทาง</p></div>';updateNavigation();renderMap();toast('ล้างจุดเริ่มต้นแล้ว')};
+$('origin-edit').onclick=()=>{$('origin-picker').hidden=!$('origin-picker').hidden};
+$('origin-select').onchange=e=>{const b=getB(e.target.value);if(b)chooseOrigin(b)};
+$('route-btn').onclick=getRoute;$('favorite-detail').onclick=()=>{if(selected)toggleFav(selected.key)};$('qr-detail').onclick=()=>openQR(selected?.b.id||'B12');
+$('qr-select').onchange=updateQR;$('qr-copy').onclick=()=>{const link=qrLink($('qr-select').value);$('qr-paste').value=link;copyText(link)};
+$('qr-use').onclick=()=>{const b=parseOrigin($('qr-paste').value);if(!b){$('qr-status').textContent='ไม่พบรหัสจุดเริ่มต้นในฐานข้อมูล';return}$('qr-dialog').close();chooseOrigin(b,true)};
+qsa('[data-close]').forEach(b=>b.onclick=()=>$(b.dataset.close).close());
+['qr-dialog','admin-dialog','about-dialog'].forEach(id=>$(id).addEventListener('close',()=>{if(view!=='saved')chooseView('search')}));
+$('about').onclick=()=>showDialog($('about-dialog'));
+refreshSelects();setTabStyles();renderResults();fitCampus();
+const params=new URLSearchParams(location.search),from=params.get('from'),to=params.get('to'),room=params.get('room');if(from&&getB(from.toUpperCase()))chooseOrigin(getB(from.toUpperCase()),true);
+if(room&&getR(room))selectKey('room:'+room,false);else if(to&&getB(to.toUpperCase()))selectKey('building:'+to.toUpperCase(),false);
+})();
+
+</script>
+</body></html>
