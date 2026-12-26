@@ -16,7 +16,7 @@ main{max-width:1560px;margin:auto;padding:0 clamp(16px,4vw,62px)}.intro{display:
 <section class="intro"><div class="intro-copy"><p class="eyebrow">มหาวิทยาลัยราชภัฏวไลยอลงกรณ์ · ปทุมธานี</p><h1>วันนี้เรียน <em>ที่ไหน?</em></h1><p>ค้นหาหมายเลขห้องหรือชื่ออาคาร แล้วเลือกจุดเริ่มต้นเพื่อดูเส้นทางเดินเท้า</p></div><button id="gps-hero" class="primary gps-btn"><span class="target-icon">◎</span><span>ใช้ตำแหน่งของฉัน<small>เปิด GPS บนอุปกรณ์</small></span></button></section>
 <section class="workspace" aria-label="ค้นหาและนำทาง">
 <div class="directory panel"><div id="origin-banner" class="origin-banner" hidden><span>◎</span><div><small>จุดเริ่มต้นของคุณ</small><strong id="origin-banner-name"></strong></div><button id="clear-origin" aria-label="ล้างจุดเริ่มต้น">×</button></div>
-<div class="search-box"><label for="search">ค้นหาปลายทาง</label><div class="input-wrap"><span class="search-icon">⌕</span><input id="search" autocomplete="off" placeholder="เช่น IT201, SLB302, ศูนย์อาหาร"><button id="clear-search" aria-label="ล้างการค้นหา" hidden>×</button></div><div class="search-suggestions" id="suggestions"><button data-query="IT201">IT201</button><button data-query="SLB302">SLB302</button><button data-query="ศูนย์อาหาร">ศูนย์อาหาร</button></div></div>
+<div class="search-box"><label for="search">ค้นหาปลายทาง</label><div class="input-wrap"><span class="search-icon">⌕</span><input id="search" autocomplete="off" placeholder="เช่น MS201, SLB302, ศูนย์อาหาร"><button id="clear-search" aria-label="ล้างการค้นหา" hidden>×</button></div><div class="search-suggestions" id="suggestions"><button data-query="MS201">MS201</button><button data-query="IT201">IT201</button><button data-query="SLB302">SLB302</button><button data-query="ศูนย์อาหาร">ศูนย์อาหาร</button></div></div>
 <div class="tabs" role="tablist" aria-label="ประเภทการค้นหา"><button class="tab active" data-tab="all" role="tab" aria-selected="true">ทั้งหมด</button><button class="tab" data-tab="room" role="tab" aria-selected="false">ห้องเรียน</button><button class="tab" data-tab="building" role="tab" aria-selected="false">อาคาร / สถานที่</button></div>
 <div class="category-scroll" id="categories"><button class="chip selected" data-cat="all">ทุกประเภท</button><button class="chip" data-cat="learn">อาคารเรียน</button><button class="chip" data-cat="food">อาหาร</button><button class="chip" data-cat="dorm">หอพัก</button><button class="chip" data-cat="office">สำนักงาน</button><button class="chip" data-cat="sport">กีฬา</button></div>
 <div class="results-header"><div><strong id="result-title">จุดหมายแนะนำ</strong><span id="result-count"></span></div><button class="subtle" id="all-results">ดูทั้งหมด</button></div>
@@ -42,7 +42,7 @@ main{max-width:1560px;margin:auto;padding:0 clamp(16px,4vw,62px)}.intro{display:
 <section class="admin-section"><h3>เพิ่มหรือแก้ไขอาคารและพิกัด</h3><form id="building-form"><label>เลือกอาคาร<select id="admin-building"></select></label><div class="form-grid"><label>รหัสอาคาร<input id="admin-id" required placeholder="B59"></label><label>ชื่อสถานที่<input id="admin-name" required></label><label>ประเภท<select id="admin-cat"><option value="learn">อาคารเรียน</option><option value="office">สำนักงาน</option><option value="food">อาหาร/บริการ</option><option value="dorm">หอพัก</option><option value="sport">กีฬา</option></select></label><label>คำค้นเพิ่มเติม<input id="admin-alias"></label><label>ละติจูด<input id="admin-lat" type="number" step="any" required></label><label>ลองจิจูด<input id="admin-lng" type="number" step="any" required></label></div><label>แหล่งข้อมูล / หมายเหตุ<input id="admin-note" placeholder="ที่มาและวันที่สำรวจ"></label><div class="row-buttons"><button type="button" id="survey-gps" class="secondary">◎ บันทึกพิกัดปัจจุบัน</button><button class="primary" type="submit">บันทึกอาคาร</button></div></form></section>
 <section class="admin-section"><h3>เพิ่มหรือแก้ไขห้องเรียน</h3><form id="room-form"><label>เลือกห้อง<select id="admin-room"></select></label><div class="form-grid"><label>หมายเลขห้อง<input id="room-code" required placeholder="เช่น IT201"></label><label>ชั้น<input id="room-floor" required placeholder="2"></label><label>ชื่อห้อง<input id="room-name" required></label><label>อาคาร<select id="room-building"></select></label></div><label>แหล่งอ้างอิง (URL ถ้ามี)<input type="url" id="room-source"></label><button class="primary" type="submit">บันทึกห้องเรียน</button></form></section>
 <div class="row-buttons"><button id="export-data" class="secondary">ส่งออก JSON</button><label class="secondary upload-btn">นำเข้า JSON<input type="file" id="import-data" accept=".json,application/json"></label><button id="reset-data" class="danger">คืนข้อมูลตั้งต้น</button></div><p id="admin-status" class="status-text" aria-live="polite"></p></dialog>
-<dialog id="about-dialog" class="modal"><div class="modal-header"><h2>เกี่ยวกับข้อมูลและความเป็นส่วนตัว</h2><button class="close" data-close="about-dialog" aria-label="ปิด">×</button></div><p>เว็บไซต์เป็นต้นแบบโครงการ VRU Smart Way ของนักศึกษา ไม่ใช่เว็บไซต์อย่างเป็นทางการของมหาวิทยาลัย</p><ul><li>พิกัดอ้างอิงจาก <a href="https://map.vru.ac.th/" target="_blank" rel="noopener">VRU Map</a> ทั้ง 58 จุด ยังไม่ได้ลงพื้นที่ยืนยันทางเข้าอาคาร</li><li>ข้อมูลห้องที่มีแหล่งอ้างอิงจาก <a href="https://cs.vru.ac.th/lab.php" target="_blank" rel="noopener">หลักสูตรวิทยาการคอมพิวเตอร์</a> และข่าวกิจกรรมของมหาวิทยาลัย ยังไม่ครบทุกห้อง</li><li>GPS ใช้เมื่อคุณอนุญาตเท่านั้น ไม่บันทึกพิกัดผู้ใช้ไว้ในระบบ เมื่อขอคำนวณเส้นทาง พิกัดเริ่มต้นและปลายทางจะส่งไปยังบริการ routing.openstreetmap.de การเปิด Google Maps จะส่งพิกัดตามลิงก์</li><li>เส้นทางเดินที่คำนวณจากแผนที่สาธารณะอาจไม่ครอบคลุมทางเดินภายในหรือเส้นทางที่ปิด ให้ตรวจสอบหน้างานก่อนเดิน และขึ้นชั้นตามป้ายภายในอาคาร</li></ul></dialog>
+<dialog id="about-dialog" class="modal"><div class="modal-header"><h2>เกี่ยวกับข้อมูลและความเป็นส่วนตัว</h2><button class="close" data-close="about-dialog" aria-label="ปิด">×</button></div><p>เว็บไซต์เป็นต้นแบบโครงการ VRU Smart Way ของนักศึกษา ไม่ใช่เว็บไซต์อย่างเป็นทางการของมหาวิทยาลัย</p><ul><li>พิกัดอ้างอิงจาก <a href="https://map.vru.ac.th/" target="_blank" rel="noopener">VRU Map</a> ทั้ง 58 จุด ยังไม่ได้ลงพื้นที่ยืนยันทางเข้าอาคาร</li><li>ข้อมูลห้องที่มีแหล่งอ้างอิงจาก <a href="https://cs.vru.ac.th/lab.php" target="_blank" rel="noopener">หลักสูตรวิทยาการคอมพิวเตอร์</a> และข่าวกิจกรรมของมหาวิทยาลัย ยังไม่ครบทุกห้อง</li><li>อาคารคณะวิทยาการจัดการ (MS): ชั้น 1 MS201–MS213 จากข้อมูลทีมโครงการ; ชั้น 2–5 MS301–MS613 เป็นข้อมูลทดลองตามรูปแบบที่เสนอ ต้องยืนยันหมายเลขกับสถานที่จริงก่อนใช้งาน</li><li>GPS ใช้เมื่อคุณอนุญาตเท่านั้น ไม่บันทึกพิกัดผู้ใช้ไว้ในระบบ เมื่อขอคำนวณเส้นทาง พิกัดเริ่มต้นและปลายทางจะส่งไปยังบริการ routing.openstreetmap.de การเปิด Google Maps จะส่งพิกัดตามลิงก์</li><li>เส้นทางเดินที่คำนวณจากแผนที่สาธารณะอาจไม่ครอบคลุมทางเดินภายในหรือเส้นทางที่ปิด ให้ตรวจสอบหน้างานก่อนเดิน และขึ้นชั้นตามป้ายภายในอาคาร</li></ul></dialog>
 <div id="toast" class="toast" hidden role="status"></div>
 
 <script>
@@ -324,7 +324,7 @@ window.VRU_DATA = {
       "category": "learn",
       "lat": 14.134647380297018,
       "lng": 100.61367544688822,
-      "alias": "FMS การจัดการ โลจิสติกส์",
+      "alias": "FMS การจัดการ โลจิสติกส์ MS ตึกการจัดการ อาคารการจัดการ",
       "source": "https://map.vru.ac.th/map.php?bd=28",
       "note": ""
     },
@@ -734,6 +734,526 @@ window.VRU_DATA = {
       "name": "ห้องประชุมเพชรบุรีวิทยาลงกรณ์ 2",
       "building": "B33",
       "source": "https://sci.vru.ac.th/home/activity/5318"
+    },
+    {
+      "code": "MS201",
+      "floor": "1",
+      "name": "ห้องเรียน MS201",
+      "building": "B28",
+      "source": "",
+      "projectStatus": "provided"
+    },
+    {
+      "code": "MS202",
+      "floor": "1",
+      "name": "ห้องเรียน MS202",
+      "building": "B28",
+      "source": "",
+      "projectStatus": "provided"
+    },
+    {
+      "code": "MS203",
+      "floor": "1",
+      "name": "ห้องเรียน MS203",
+      "building": "B28",
+      "source": "",
+      "projectStatus": "provided"
+    },
+    {
+      "code": "MS204",
+      "floor": "1",
+      "name": "ห้องเรียน MS204",
+      "building": "B28",
+      "source": "",
+      "projectStatus": "provided"
+    },
+    {
+      "code": "MS205",
+      "floor": "1",
+      "name": "ห้องเรียน MS205",
+      "building": "B28",
+      "source": "",
+      "projectStatus": "provided"
+    },
+    {
+      "code": "MS206",
+      "floor": "1",
+      "name": "ห้องเรียน MS206",
+      "building": "B28",
+      "source": "",
+      "projectStatus": "provided"
+    },
+    {
+      "code": "MS207",
+      "floor": "1",
+      "name": "ห้องเรียน MS207",
+      "building": "B28",
+      "source": "",
+      "projectStatus": "provided"
+    },
+    {
+      "code": "MS208",
+      "floor": "1",
+      "name": "ห้องเรียน MS208",
+      "building": "B28",
+      "source": "",
+      "projectStatus": "provided"
+    },
+    {
+      "code": "MS209",
+      "floor": "1",
+      "name": "ห้องเรียน MS209",
+      "building": "B28",
+      "source": "",
+      "projectStatus": "provided"
+    },
+    {
+      "code": "MS210",
+      "floor": "1",
+      "name": "ห้องเรียน MS210",
+      "building": "B28",
+      "source": "",
+      "projectStatus": "provided"
+    },
+    {
+      "code": "MS211",
+      "floor": "1",
+      "name": "ห้องเรียน MS211",
+      "building": "B28",
+      "source": "",
+      "projectStatus": "provided"
+    },
+    {
+      "code": "MS212",
+      "floor": "1",
+      "name": "ห้องเรียน MS212",
+      "building": "B28",
+      "source": "",
+      "projectStatus": "provided"
+    },
+    {
+      "code": "MS213",
+      "floor": "1",
+      "name": "ห้องเรียน MS213",
+      "building": "B28",
+      "source": "",
+      "projectStatus": "provided"
+    },
+    {
+      "code": "MS301",
+      "floor": "2",
+      "name": "ห้องเรียน MS301",
+      "building": "B28",
+      "source": "",
+      "projectStatus": "provisional"
+    },
+    {
+      "code": "MS302",
+      "floor": "2",
+      "name": "ห้องเรียน MS302",
+      "building": "B28",
+      "source": "",
+      "projectStatus": "provisional"
+    },
+    {
+      "code": "MS303",
+      "floor": "2",
+      "name": "ห้องเรียน MS303",
+      "building": "B28",
+      "source": "",
+      "projectStatus": "provisional"
+    },
+    {
+      "code": "MS304",
+      "floor": "2",
+      "name": "ห้องเรียน MS304",
+      "building": "B28",
+      "source": "",
+      "projectStatus": "provisional"
+    },
+    {
+      "code": "MS305",
+      "floor": "2",
+      "name": "ห้องเรียน MS305",
+      "building": "B28",
+      "source": "",
+      "projectStatus": "provisional"
+    },
+    {
+      "code": "MS306",
+      "floor": "2",
+      "name": "ห้องเรียน MS306",
+      "building": "B28",
+      "source": "",
+      "projectStatus": "provisional"
+    },
+    {
+      "code": "MS307",
+      "floor": "2",
+      "name": "ห้องเรียน MS307",
+      "building": "B28",
+      "source": "",
+      "projectStatus": "provisional"
+    },
+    {
+      "code": "MS308",
+      "floor": "2",
+      "name": "ห้องเรียน MS308",
+      "building": "B28",
+      "source": "",
+      "projectStatus": "provisional"
+    },
+    {
+      "code": "MS309",
+      "floor": "2",
+      "name": "ห้องเรียน MS309",
+      "building": "B28",
+      "source": "",
+      "projectStatus": "provisional"
+    },
+    {
+      "code": "MS310",
+      "floor": "2",
+      "name": "ห้องเรียน MS310",
+      "building": "B28",
+      "source": "",
+      "projectStatus": "provisional"
+    },
+    {
+      "code": "MS311",
+      "floor": "2",
+      "name": "ห้องเรียน MS311",
+      "building": "B28",
+      "source": "",
+      "projectStatus": "provisional"
+    },
+    {
+      "code": "MS312",
+      "floor": "2",
+      "name": "ห้องเรียน MS312",
+      "building": "B28",
+      "source": "",
+      "projectStatus": "provisional"
+    },
+    {
+      "code": "MS313",
+      "floor": "2",
+      "name": "ห้องเรียน MS313",
+      "building": "B28",
+      "source": "",
+      "projectStatus": "provisional"
+    },
+    {
+      "code": "MS401",
+      "floor": "3",
+      "name": "ห้องเรียน MS401",
+      "building": "B28",
+      "source": "",
+      "projectStatus": "provisional"
+    },
+    {
+      "code": "MS402",
+      "floor": "3",
+      "name": "ห้องเรียน MS402",
+      "building": "B28",
+      "source": "",
+      "projectStatus": "provisional"
+    },
+    {
+      "code": "MS403",
+      "floor": "3",
+      "name": "ห้องเรียน MS403",
+      "building": "B28",
+      "source": "",
+      "projectStatus": "provisional"
+    },
+    {
+      "code": "MS404",
+      "floor": "3",
+      "name": "ห้องเรียน MS404",
+      "building": "B28",
+      "source": "",
+      "projectStatus": "provisional"
+    },
+    {
+      "code": "MS405",
+      "floor": "3",
+      "name": "ห้องเรียน MS405",
+      "building": "B28",
+      "source": "",
+      "projectStatus": "provisional"
+    },
+    {
+      "code": "MS406",
+      "floor": "3",
+      "name": "ห้องเรียน MS406",
+      "building": "B28",
+      "source": "",
+      "projectStatus": "provisional"
+    },
+    {
+      "code": "MS407",
+      "floor": "3",
+      "name": "ห้องเรียน MS407",
+      "building": "B28",
+      "source": "",
+      "projectStatus": "provisional"
+    },
+    {
+      "code": "MS408",
+      "floor": "3",
+      "name": "ห้องเรียน MS408",
+      "building": "B28",
+      "source": "",
+      "projectStatus": "provisional"
+    },
+    {
+      "code": "MS409",
+      "floor": "3",
+      "name": "ห้องเรียน MS409",
+      "building": "B28",
+      "source": "",
+      "projectStatus": "provisional"
+    },
+    {
+      "code": "MS410",
+      "floor": "3",
+      "name": "ห้องเรียน MS410",
+      "building": "B28",
+      "source": "",
+      "projectStatus": "provisional"
+    },
+    {
+      "code": "MS411",
+      "floor": "3",
+      "name": "ห้องเรียน MS411",
+      "building": "B28",
+      "source": "",
+      "projectStatus": "provisional"
+    },
+    {
+      "code": "MS412",
+      "floor": "3",
+      "name": "ห้องเรียน MS412",
+      "building": "B28",
+      "source": "",
+      "projectStatus": "provisional"
+    },
+    {
+      "code": "MS413",
+      "floor": "3",
+      "name": "ห้องเรียน MS413",
+      "building": "B28",
+      "source": "",
+      "projectStatus": "provisional"
+    },
+    {
+      "code": "MS501",
+      "floor": "4",
+      "name": "ห้องเรียน MS501",
+      "building": "B28",
+      "source": "",
+      "projectStatus": "provisional"
+    },
+    {
+      "code": "MS502",
+      "floor": "4",
+      "name": "ห้องเรียน MS502",
+      "building": "B28",
+      "source": "",
+      "projectStatus": "provisional"
+    },
+    {
+      "code": "MS503",
+      "floor": "4",
+      "name": "ห้องเรียน MS503",
+      "building": "B28",
+      "source": "",
+      "projectStatus": "provisional"
+    },
+    {
+      "code": "MS504",
+      "floor": "4",
+      "name": "ห้องเรียน MS504",
+      "building": "B28",
+      "source": "",
+      "projectStatus": "provisional"
+    },
+    {
+      "code": "MS505",
+      "floor": "4",
+      "name": "ห้องเรียน MS505",
+      "building": "B28",
+      "source": "",
+      "projectStatus": "provisional"
+    },
+    {
+      "code": "MS506",
+      "floor": "4",
+      "name": "ห้องเรียน MS506",
+      "building": "B28",
+      "source": "",
+      "projectStatus": "provisional"
+    },
+    {
+      "code": "MS507",
+      "floor": "4",
+      "name": "ห้องเรียน MS507",
+      "building": "B28",
+      "source": "",
+      "projectStatus": "provisional"
+    },
+    {
+      "code": "MS508",
+      "floor": "4",
+      "name": "ห้องเรียน MS508",
+      "building": "B28",
+      "source": "",
+      "projectStatus": "provisional"
+    },
+    {
+      "code": "MS509",
+      "floor": "4",
+      "name": "ห้องเรียน MS509",
+      "building": "B28",
+      "source": "",
+      "projectStatus": "provisional"
+    },
+    {
+      "code": "MS510",
+      "floor": "4",
+      "name": "ห้องเรียน MS510",
+      "building": "B28",
+      "source": "",
+      "projectStatus": "provisional"
+    },
+    {
+      "code": "MS511",
+      "floor": "4",
+      "name": "ห้องเรียน MS511",
+      "building": "B28",
+      "source": "",
+      "projectStatus": "provisional"
+    },
+    {
+      "code": "MS512",
+      "floor": "4",
+      "name": "ห้องเรียน MS512",
+      "building": "B28",
+      "source": "",
+      "projectStatus": "provisional"
+    },
+    {
+      "code": "MS513",
+      "floor": "4",
+      "name": "ห้องเรียน MS513",
+      "building": "B28",
+      "source": "",
+      "projectStatus": "provisional"
+    },
+    {
+      "code": "MS601",
+      "floor": "5",
+      "name": "ห้องเรียน MS601",
+      "building": "B28",
+      "source": "",
+      "projectStatus": "provisional"
+    },
+    {
+      "code": "MS602",
+      "floor": "5",
+      "name": "ห้องเรียน MS602",
+      "building": "B28",
+      "source": "",
+      "projectStatus": "provisional"
+    },
+    {
+      "code": "MS603",
+      "floor": "5",
+      "name": "ห้องเรียน MS603",
+      "building": "B28",
+      "source": "",
+      "projectStatus": "provisional"
+    },
+    {
+      "code": "MS604",
+      "floor": "5",
+      "name": "ห้องเรียน MS604",
+      "building": "B28",
+      "source": "",
+      "projectStatus": "provisional"
+    },
+    {
+      "code": "MS605",
+      "floor": "5",
+      "name": "ห้องเรียน MS605",
+      "building": "B28",
+      "source": "",
+      "projectStatus": "provisional"
+    },
+    {
+      "code": "MS606",
+      "floor": "5",
+      "name": "ห้องเรียน MS606",
+      "building": "B28",
+      "source": "",
+      "projectStatus": "provisional"
+    },
+    {
+      "code": "MS607",
+      "floor": "5",
+      "name": "ห้องเรียน MS607",
+      "building": "B28",
+      "source": "",
+      "projectStatus": "provisional"
+    },
+    {
+      "code": "MS608",
+      "floor": "5",
+      "name": "ห้องเรียน MS608",
+      "building": "B28",
+      "source": "",
+      "projectStatus": "provisional"
+    },
+    {
+      "code": "MS609",
+      "floor": "5",
+      "name": "ห้องเรียน MS609",
+      "building": "B28",
+      "source": "",
+      "projectStatus": "provisional"
+    },
+    {
+      "code": "MS610",
+      "floor": "5",
+      "name": "ห้องเรียน MS610",
+      "building": "B28",
+      "source": "",
+      "projectStatus": "provisional"
+    },
+    {
+      "code": "MS611",
+      "floor": "5",
+      "name": "ห้องเรียน MS611",
+      "building": "B28",
+      "source": "",
+      "projectStatus": "provisional"
+    },
+    {
+      "code": "MS612",
+      "floor": "5",
+      "name": "ห้องเรียน MS612",
+      "building": "B28",
+      "source": "",
+      "projectStatus": "provisional"
+    },
+    {
+      "code": "MS613",
+      "floor": "5",
+      "name": "ห้องเรียน MS613",
+      "building": "B28",
+      "source": "",
+      "projectStatus": "provisional"
     }
   ]
 };
@@ -810,7 +1330,7 @@ const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&
 const cats={learn:['อาคารเรียน','▥'],food:['อาหาร / บริการ','◉'],dorm:['หอพัก','▣'],office:['สำนักงาน','▤'],sport:['กีฬา','○']};
 const originUrl=new URL('./',location.href).href;
 let data=structuredClone(window.VRU_DATA), favorites=[];
-try{const saved=JSON.parse(localStorage.getItem('vru-data-v1'));if(saved) data=validateData(saved);favorites=JSON.parse(localStorage.getItem('vru-favorites')||'[]');if(!Array.isArray(favorites))favorites=[];}catch(e){console.warn('Cannot read local data',e)}
+try{const saved=JSON.parse(localStorage.getItem('vru-data-v1'));if(saved){data=validateData(saved);const have=new Set(data.rooms.map(r=>norm(r.code)));for(const r of window.VRU_DATA.rooms){if(r.projectStatus&&data.buildings.some(b=>b.id===r.building)&&!have.has(norm(r.code))){data.rooms.push(structuredClone(r));have.add(norm(r.code));}}}favorites=JSON.parse(localStorage.getItem('vru-favorites')||'[]');if(!Array.isArray(favorites))favorites=[];}catch(e){console.warn('Cannot read local data',e)}
 let {buildings,rooms}=data;
 const getB=id=>buildings.find(b=>b.id===id);
 const getR=code=>rooms.find(r=>norm(r.code)===norm(code));
@@ -825,7 +1345,7 @@ function validateData(d){
  const seen=new Set(),bs=d.buildings.map(b=>{let id=clean(b.id).toUpperCase();let lat=Number(b.lat),lng=Number(b.lng);
  if(!/^B[A-Z0-9]{1,10}$/.test(id)||seen.has(id)||!clean(b.name)||!validCoord(lat,lng)||!cats[b.category])throw Error('ข้อมูลอาคารไม่ถูกต้อง: '+id);
  seen.add(id);return{id,name:clean(b.name).slice(0,250),category:b.category,lat,lng,alias:clean(b.alias).slice(0,300),source:validURL(b.source),note:clean(b.note).slice(0,500),local:!!b.local}});
- const rs=d.rooms.map(r=>{if(!clean(r.code)||!clean(r.floor)||!clean(r.name)||!seen.has(r.building))throw Error('ข้อมูลห้องไม่ถูกต้อง: '+r.code);return{code:clean(r.code).slice(0,100),floor:clean(r.floor).slice(0,30),name:clean(r.name).slice(0,250),building:r.building,source:validURL(r.source),local:!!r.local}});
+ const rs=d.rooms.map(r=>{if(!clean(r.code)||!clean(r.floor)||!clean(r.name)||!seen.has(r.building))throw Error('ข้อมูลห้องไม่ถูกต้อง: '+r.code);return{code:clean(r.code).slice(0,100),floor:clean(r.floor).slice(0,30),name:clean(r.name).slice(0,250),building:r.building,source:validURL(r.source),local:!!r.local,projectStatus:['provided','provisional'].includes(r.projectStatus)?r.projectStatus:''}});
  return{buildings:bs,rooms:rs};
 }
 function persist(){localStorage.setItem('vru-data-v1',JSON.stringify({buildings,rooms}));refreshSelects();renderResults();renderMap();if(selected&&!getB(selected.b.id)){selected=null;}else if(selected){selected.b=getB(selected.b.id);if(selected.r)selected.r=getR(selected.r.code)||null;route=null;routeToken++;}if(origin?.kind==='building'){const b=getB(origin.id);origin=b?{kind:'building',id:b.id,name:b.name,lat:b.lat,lng:b.lng}:null;}updateNavigation()}
@@ -839,7 +1359,7 @@ function resultCard(b,r){
  let icon=r?'▧':cats[b.category][1];
  let title=r?r.code+' · '+r.name:b.name;
  let subtitle=r?b.name+' · ชั้น '+r.floor:(cats[b.category][0]+' · '+b.id+(rooms.filter(x=>x.building===b.id).length?' · มีข้อมูลห้อง':''));
- return '<article class="card-result '+(active?'selected':'')+'" data-key="'+esc(key)+'" tabindex="0" role="button" aria-label="เลือก '+esc(title)+'"><div class="result-icon '+cat+'">'+icon+'</div><div class="result-data"><strong>'+esc(title)+'</strong><small>'+esc(subtitle)+'</small>'+(r?'<span class="room-tag">'+(r.local?'ข้อมูลสำรวจในเครื่อง':'อ้างอิงจากมหาวิทยาลัย')+'</span>':'')+'</div><button class="icon-button '+(favorites.includes(key)?'saved':'')+'" data-fav="'+esc(key)+'" aria-label="'+(favorites.includes(key)?'นำออกจากรายการที่บันทึก':'บันทึกสถานที่')+'">'+(favorites.includes(key)?'♥':'♡')+'</button><button class="dir-button" data-go="'+esc(key)+'">นำทาง</button></article>';
+ return '<article class="card-result '+(active?'selected':'')+'" data-key="'+esc(key)+'" tabindex="0" role="button" aria-label="เลือก '+esc(title)+'"><div class="result-icon '+cat+'">'+icon+'</div><div class="result-data"><strong>'+esc(title)+'</strong><small>'+esc(subtitle)+'</small>'+(r?'<span class="room-tag">'+(r.local?'ข้อมูลสำรวจในเครื่อง':r.projectStatus==='provided'?'ข้อมูลจากทีมโครงการ':r.projectStatus==='provisional'?'ข้อมูลทดลอง · รอยืนยัน':'อ้างอิงจากมหาวิทยาลัย')+'</span>':'')+'</div><button class="icon-button '+(favorites.includes(key)?'saved':'')+'" data-fav="'+esc(key)+'" aria-label="'+(favorites.includes(key)?'นำออกจากรายการที่บันทึก':'บันทึกสถานที่')+'">'+(favorites.includes(key)?'♥':'♡')+'</button><button class="dir-button" data-go="'+esc(key)+'">นำทาง</button></article>';
 }
 function searchMatches(q){const t=norm(q),tokens=clean(q).split(/\s+/).map(norm).filter(Boolean);const match=s=>{let n=norm(s);return !t||n.includes(t)||tokens.every(k=>n.includes(k));};let bs=buildings.filter(b=>match([b.id,b.name,b.alias,cats[b.category][0]].join(' '))&&(category==='all'||b.category===category));let rs=rooms.filter(r=>{let b=getB(r.building);return b&&match([r.code,r.name,'ชั้น '+r.floor,b.name,b.alias].join(' '))&&(category==='all'||b.category===category)});if(t){const score=(label)=>norm(label)===t?0:norm(label).startsWith(t)?1:2;rs.sort((a,b)=>score(a.code)-score(b.code));bs.sort((a,b)=>score(a.name)-score(b.name));}return{bs,rs}}
 function renderResults(){
@@ -847,7 +1367,7 @@ function renderResults(){
  let bs=currentTab==='room'?[]:result.bs,rs=currentTab==='building'?[]:result.rs;
  if(view==='saved'){bs=bs.filter(b=>favorites.includes(keyFor(b,null)));rs=rs.filter(r=>favorites.includes(keyFor(getB(r.building),r)))}
  let total=bs.length+rs.length;let suggested=empty&&category==='all'&&currentTab==='all'&&!showAll&&view==='search';
- let items=suggested?[...['IT201','SLB302'].map(getR).filter(Boolean).map(r=>[getB(r.building),r]),...['B02','B10','B12','B31','B29'].map(getB).filter(Boolean).map(b=>[b,null])]:[...rs.map(r=>[getB(r.building),r]),...bs.map(b=>[b,null])];
+ let items=suggested?[...['MS201','IT201','SLB302'].map(getR).filter(Boolean).map(r=>[getB(r.building),r]),...['B02','B10','B12','B31','B29'].map(getB).filter(Boolean).map(b=>[b,null])]:[...rs.map(r=>[getB(r.building),r]),...bs.map(b=>[b,null])];
  $('result-title').textContent=view==='saved'?'สถานที่ที่บันทึก':suggested?'จุดหมายแนะนำ':empty?'รายการจุดหมาย':'ผลการค้นหา';
  $('result-count').textContent=suggested?'':total+' รายการ';$('all-results').hidden=!suggested;
  $('clear-search').hidden=empty;$('suggestions').hidden=!empty;
@@ -864,7 +1384,7 @@ function updateNavigation(){
  $('dest-name').textContent=b.name;
  $('room-detail').textContent=r?'ห้อง '+r.code+' • ชั้น '+r.floor+' · '+r.name:'จุดหมายระดับอาคาร';$('favorite-detail').classList.toggle('saved',favorites.includes(selected.key));$('favorite-detail').textContent=favorites.includes(selected.key)?'♥':'♡';
  $('origin-picker').hidden=!!origin;$('origin-select').value=origin?.kind==='building'?origin.id:'';
- const source=validURL(r?.source||b.source);$('source-link').hidden=!source;$('source-link').href=source||'#';$('location-note').textContent=b.note||'ตรวจสอบทางเข้าอาคาร ณ พื้นที่จริง';
+ const source=validURL(r?.source||b.source);$('source-link').hidden=!source;$('source-link').href=source||'#';$('source-link').textContent=r?.projectStatus?'พิกัดอาคารจาก VRU Map':'ข้อมูลตำแหน่งอ้างอิง';$('location-note').textContent=r?.projectStatus==='provisional'?'หมายเลขห้องทดลองจากรูปแบบที่เสนอ · โปรดตรวจสอบชั้นและป้ายห้องจริง':r?.projectStatus==='provided'?'หมายเลขห้องจากทีมโครงการ · โปรดตรวจสอบทางเข้าจริง':b.note||'ตรวจสอบทางเข้าอาคาร ณ พื้นที่จริง';
  let url='https://www.google.com/maps/dir/?api=1&travelmode=walking&destination='+encodeURIComponent(b.lat+','+b.lng);if(origin)url+='&origin='+encodeURIComponent(origin.lat+','+origin.lng);$('google-dir').href=url;
  $('route-btn').disabled=routeLoading;$('route-btn').textContent=routeLoading?'กำลังคำนวณเส้นทาง…':'ดูเส้นทางเดินเท้า';
  let summary=$('route-summary');summary.hidden=!origin;
