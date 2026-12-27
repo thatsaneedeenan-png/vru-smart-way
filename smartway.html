@@ -299,6 +299,21 @@ footer{max-width:100%;margin-top:15px}
 @media(max-width:800px){.map-top{left:9px;top:9px;gap:5px}.map-switch button{min-width:42px;min-height:35px}.map-legend{max-width:95%;font-size:10px}.map-panel.route-active .map-area,.map-panel.map-open .map-area{height:clamp(320px,50vh,440px)}}
 
 .intro .intro-copy>p.project-label{font-size:12px;font-weight:700;letter-spacing:0.025em;color:#624b91;margin:0 0 7px;line-height:1.45}
+
+/* Walking control remains next to the map on both phone and desktop. */
+.map-stage{display:flex;flex-direction:column;min-width:0;order:2}
+.map-panel:not(.route-active) .map-stage{order:1}
+.walk-toolbar{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:12px 14px;background:#f8f4fd;border-bottom:1px solid #e6dcf2;min-width:0}
+.walk-copy{min-width:0;flex:1}
+.walk-project{display:block;font-size:12px;line-height:1.4;color:#594185;font-weight:800}
+#walk-status{font-size:12px;line-height:1.5;color:#55456d;overflow-wrap:anywhere;margin-top:3px}
+#walk-start{background:#65498c;color:#fff;border:1px solid #65498c;border-radius:12px;min-height:46px;padding:10px 13px;font-size:15px;white-space:nowrap;font-weight:800;flex-shrink:0}
+#walk-start[aria-pressed="true"]{background:#fff0e4;border-color:#eac4ac;color:#824624}
+.map-stage .map-area{flex:none}
+.map-panel .mark.origin,.map-panel .mark.origin.reference-pin{background:#273e68}
+@media(min-width:801px){.map-panel.route-active .map-stage{grid-area:map;align-self:stretch}.map-panel.route-active .map-stage .map-area{flex:1 1 auto;height:auto;min-height:540px}}
+@media(max-width:800px){.walk-toolbar{padding:10px 11px;gap:7px}.walk-project{font-size:11px}.walk-copy{min-width:0}#walk-start{font-size:14px;padding:8px 9px;min-height:45px}.map-stage .map-area{flex:none}.map-panel.route-active .map-stage .map-area,.map-panel.map-open .map-stage .map-area{height:clamp(320px,50vh,440px);min-height:320px}}
+
 </style></head>
 <body data-screen="search">
 <header class="topbar"><a class="brand" href="./" aria-label="หน้าหลัก VRU Smart Way"><div class="brandmark"><span>↗</span></div><div><strong>VRU <b>Smart Way</b></strong><small>ค้นหาห้องเรียนและอาคาร</small></div></a><nav aria-label="เมนูหลัก"><button class="nav-item active" data-view="search" aria-current="page"><b aria-hidden="true">⌕</b><span>ค้นหา</span></button><button class="nav-item" data-view="map"><b aria-hidden="true">⌖</b><span>แผนที่</span></button><button class="nav-item" data-view="saved"><b aria-hidden="true">♡</b><span>ที่บันทึก</span></button><button class="nav-item" data-view="qr"><b aria-hidden="true">▦</b><span>จุด QR</span></button></nav><div class="pilot">โครงการนักศึกษา</div></header>
@@ -320,7 +335,7 @@ footer{max-width:100%;margin-top:15px}
 </div>
 <div class="map-panel panel">
 <div class="map-heading"><div><button id="back-search" class="back-search" hidden>‹ กลับไปค้นหา</button><h2 id="map-title">แผนที่เส้นทาง Smart Way</h2><p id="map-caption">แตะหมุดเพื่อดูสถานที่</p><p id="route-preview" class="route-preview" hidden role="status"></p></div><div class="map-head-actions"><button id="gps-hero" class="small-btn">◎ ใช้ GPS<small id="gps-hint" class="sr-only">GPS สำหรับจุดเริ่มต้น</small></button><button id="fit" class="small-btn">⊡ ภาพรวม</button></div></div>
-<div class="map-area" id="map-area" data-mode="3d" aria-label="แผนที่โต้ตอบของมหาวิทยาลัย"><div id="map-tiles" aria-hidden="true"></div><canvas id="route-layer" aria-hidden="true"></canvas><div id="map-markers"></div><div class="map-top"><span class="map-pill"><i></i> <span id="map-mode-label">มุมมอง 3D</span> <span class="map-north" title="ทิศเหนืออยู่ด้านบน">↑ N</span></span><div class="map-switch" role="group" aria-label="มุมมองแผนที่"><button type="button" id="mode-2d" aria-pressed="false">2D</button><button type="button" id="mode-3d" aria-pressed="true">3D</button></div><button type="button" id="gps-follow" aria-pressed="false"><span aria-hidden="true">◎</span> ติดตาม GPS</button><span id="gps-live-status" role="status" hidden></span></div><div class="map-controls"><button id="zoom-in" aria-label="ซูมเข้า">+</button><button id="zoom-out" aria-label="ซูมออก">−</button><button id="map-gps" aria-label="ตำแหน่งปัจจุบัน">◎</button></div><div class="map-legend"><span><i style="--dot:#e78324"></i>จุดอาคาร</span><span><i style="--dot:#273e68"></i>จุดเริ่มต้น</span><span><i style="--dot:#236ecc"></i>GPS ของคุณ</span></div><div class="map-bottom"><span id="scale-info"></span><span>© <a target="_blank" rel="noopener" href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors</span></div><div id="map-fallback" class="map-fallback" hidden>โหลดแผนที่ OpenStreetMap ไม่ได้ · แสดงหมุดตามข้อมูลพิกัดที่มี</div></div>
+<div class="map-stage"><div class="walk-toolbar"><div class="walk-copy"><strong class="walk-project">VRU Smart Way · โครงการนักศึกษา</strong><div id="walk-status" role="status">เลือกจุดหมายเพื่อเริ่มเดินทาง</div></div><button id="walk-start" type="button" class="primary" aria-pressed="false" hidden>▶ เริ่มเดินทาง</button></div><div class="map-area" id="map-area" data-mode="3d" aria-label="แผนที่โต้ตอบของมหาวิทยาลัย"><div id="map-tiles" aria-hidden="true"></div><canvas id="route-layer" aria-hidden="true"></canvas><div id="map-markers"></div><div class="map-top"><span class="map-pill"><i></i> <span id="map-mode-label">มุมมอง 3D</span> <span class="map-north" title="ทิศเหนืออยู่ด้านบน">↑ N</span></span><div class="map-switch" role="group" aria-label="มุมมองแผนที่"><button type="button" id="mode-2d" aria-pressed="false">2D</button><button type="button" id="mode-3d" aria-pressed="true">3D</button></div><button type="button" id="gps-follow" aria-pressed="false"><span aria-hidden="true">◎</span> ติดตาม GPS</button><span id="gps-live-status" role="status" hidden></span></div><div class="map-controls"><button id="zoom-in" aria-label="ซูมเข้า">+</button><button id="zoom-out" aria-label="ซูมออก">−</button><button id="map-gps" aria-label="ตำแหน่งปัจจุบัน">◎</button></div><div class="map-legend"><span><i style="--dot:#e78324"></i>จุดอาคาร</span><span><i style="--dot:#273e68"></i>จุดเริ่มต้น</span><span><i style="--dot:#236ecc"></i>GPS ของคุณ</span></div><div class="map-bottom"><span id="scale-info"></span><span>© <a target="_blank" rel="noopener" href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors</span></div><div id="map-fallback" class="map-fallback" hidden>โหลดแผนที่ OpenStreetMap ไม่ได้ · แสดงหมุดตามข้อมูลพิกัดที่มี</div></div></div>
 <div id="navigation" class="navigation">
 <div class="empty-nav" id="empty-nav"><div class="empty-route-icon">⌖</div><div><strong>พร้อมออกเดินทาง</strong><p>เลือกห้องเรียนหรืออาคารจากรายการเพื่อเริ่มนำทาง</p></div></div>
 <div id="route-panel" hidden>
@@ -2425,15 +2440,17 @@ function renderResults(){
 }
 function selectKey(key,scroll=true){
  let [type,...rest]=key.split(':'),value=rest.join(':');let r=type==='room'?getR(value):null;let b=r?getB(r.building):getB(value);if(!b)return;
- navigationRequested=false;selected={b,r,key:keyFor(b,r)};route=null;routeToken++;routeLoading=false;
+ if(walkingActive&&selected?.key===key){if(scroll)goTo(qs('.map-panel'));return}if(walkingActive)stopLiveGPS('หยุดเดินทาง · เลือกจุดหมายใหม่');
+ navigationRequested=false;walkMessage='';selected={b,r,key:keyFor(b,r)};route=null;routeToken++;routeLoading=false;
  setScreen('map');qs('.map-panel').classList.add('map-open');activateNav('map');
  renderResults();updateNavigation();
  if(positioned(b)){if(origin)fitJourney();else{center=latLng(b);zoom=Math.max(zoom,17);renderMap()}}else renderMap();
  if(scroll){$('search').blur();goTo(qs('.map-panel'))}
 }
-function chooseOrigin(b,fromQR=false){if(!b)return;const p=pointOf(b);if(!p){toast('จุด '+b.id+' ยังไม่มีพิกัด · ใช้ตำแหน่งของฉันแทน');return}stopLiveGPS();userGPS=null;paintGPSStatus();gpsRequestVersion++;origin={kind:'building',id:b.id,name:b.name,...p,fromQR};route=null;routeToken++;routeLoading=false;$('origin-select').value=b.id;updateNavigation();if(selected)fitJourney();else{center=latLng(b);zoom=Math.max(zoom,17);renderMap();$('empty-nav').innerHTML='<div class="empty-route-icon">◎</div><div><strong>จุดเริ่มต้น: '+esc(b.name)+'</strong><p>'+(fromQR?'ระบุจาก QR แล้ว':'ค้นหาห้องเรียนหรืออาคารที่ต้องการไป')+'</p></div>';}toast('จุดเริ่มต้น: '+b.name);if(selected&&navigationRequested)getRoute()}
+function chooseOrigin(b,fromQR=false){if(!b)return;const p=pointOf(b);if(!p){toast('จุด '+b.id+' ยังไม่มีพิกัด · ใช้ตำแหน่งของฉันแทน');return}stopLiveGPS();walkingActive=false;walkMessage='';userGPS=null;paintGPSStatus();gpsRequestVersion++;origin={kind:'building',id:b.id,name:b.name,...p,fromQR};route=null;routeToken++;routeLoading=false;$('origin-select').value=b.id;updateNavigation();if(selected)fitJourney();else{center=latLng(b);zoom=Math.max(zoom,17);renderMap();$('empty-nav').innerHTML='<div class="empty-route-icon">◎</div><div><strong>จุดเริ่มต้น: '+esc(b.name)+'</strong><p>'+(fromQR?'ระบุจาก QR แล้ว':'ค้นหาห้องเรียนหรืออาคารที่ต้องการไป')+'</p></div>';}toast('จุดเริ่มต้น: '+b.name);if(selected&&navigationRequested)getRoute()}
 
 function updateNavigation(){
+ paintWalking();
  $('origin-banner').hidden=!origin;$('origin-banner-name').textContent=origin?origin.name+(origin.fromQR?' · จาก QR':''):'';document.querySelector('.map-panel').classList.toggle('route-active',!!selected);
  $('back-search').hidden=!selected&&!qs('.map-panel').classList.contains('map-open');
  $('gps-hint').textContent=origin?.kind==='gps'?'รับตำแหน่ง GPS แล้ว':origin?.fromQR?'มีจุดเริ่มต้นจาก QR แล้ว':'GPS สำหรับจุดเริ่มต้น';
@@ -2455,14 +2472,14 @@ function updateNavigation(){
  $('reference-warning').textContent='เส้นทางโดยประมาณจากข้อมูลต้นแบบ โปรดเทียบป้ายอาคารและทางเข้าจริง';
  if(!ready){$('route-preview').textContent='ยังไม่มีข้อมูลเส้นทาง';$('route-summary').hidden=true;$('route-message').textContent='ยังนำทางไม่ได้ · ต้องบันทึกพิกัดที่ทางเข้าอาคารจริงก่อน';$('origin-picker').hidden=true;return}
  let url='https://www.google.com/maps/dir/?api=1&travelmode=walking&destination='+encodeURIComponent(p.lat+','+p.lng);if(origin)url+='&origin='+encodeURIComponent(origin.lat+','+origin.lng);$('google-dir').href=url;
- $('route-btn').disabled=routeLoading;$('route-btn').textContent=routeLoading?'กำลังคำนวณเส้นทาง…':route?'คำนวณเส้นทางอีกครั้ง':'นำทาง';
+ $('route-btn').disabled=routeLoading;$('route-btn').textContent=routeLoading?'กำลังคำนวณเส้นทาง…':walkingActive?'คำนวณเส้นทางใหม่':route?'คำนวณเส้นทางอีกครั้ง':'นำทาง';
 
  let summary=$('route-summary');summary.hidden=!origin;
  let distance=origin?haversine(origin,b):0;
  if(route){summary.innerHTML='<strong>เส้นทางเดิน '+formatM(route.distance)+'</strong><span>ประมาณ '+Math.max(1,Math.round(route.duration/60))+' นาที</span>'}
  else if(origin){summary.innerHTML='<strong>ระยะเส้นตรง '+formatM(distance)+'</strong><span>ยังไม่ใช่ระยะเดินจริง</span>'}
  $('route-message').classList.remove('error');
- $('route-message').textContent=route?'เส้นทางสีฟ้าจากข้อมูล OpenStreetMap · ระยะทางคำนวณจากจุดเริ่มต้นเดิม หากเดินออกนอกเส้นทางให้กดคำนวณใหม่':origin?'การคำนวณจะส่งพิกัดเริ่มต้นและปลายทางให้บริการแผนที่ภายนอก':'เลือกจุดเริ่มต้น หรือใช้ GPS ก่อนคำนวณเส้นทาง';
+ $('route-message').textContent=route?'เส้นทางจาก OpenStreetMap · กดเริ่มเดินทางเพื่อให้ติดตาม GPS และคำนวณใหม่เมื่อจำเป็น':origin?'การคำนวณจะส่งพิกัดเริ่มต้นและปลายทางให้บริการแผนที่ภายนอก':'เลือกจุดเริ่มต้น หรือใช้ GPS ก่อนคำนวณเส้นทาง';
  if(r)$('route-message').textContent+=' · ชั้น '+r.floor+' ตามข้อมูลห้องเรียน โปรดเทียบป้ายจริงเมื่อถึงอาคาร';
 }
 function formatM(m){return m>=1000?(m/1000).toFixed(2)+' กม.':Math.round(m)+' ม.'}
@@ -2471,9 +2488,94 @@ function navigateNow(key){
  if(key)selectKey(key);
  if(!selected||!positioned(selected.b))return;
  navigationRequested=true;
- if(origin?.kind==='gps'){if(userGPS&&gpsWatchId!==null&&Date.now()-(userGPS.timestamp||0)<35000){origin={...userGPS};getRoute();return}requestGPS();return}
- if(origin){getRoute();return}
- requestGPS();
+ if(walkingActive){
+  if(userGPS&&gpsWatchId!==null&&goodFix(userGPS))requestWalkRoute('กำลังคำนวณเส้นทางใหม่จาก GPS…');
+  else{walkMessage='รอ GPS ที่แม่นยำก่อนคำนวณเส้นทาง';paintWalking()}
+  return;
+ }
+ // A QR/building start remains useful for route previews without GPS permission.
+ if(origin?.kind==='building'){getRoute();return}
+ beginWalking();
+}
+let walkingActive=false,walkingFollow=false,walkingKey='',walkMessage='',walkRemaining=null,offRouteSince=0,offRouteFixes=0,nearSince=0,nearFixes=0,lastWalkRequest=0,routeAbort=null;
+const WALK_COOLDOWN=45000;
+function paintWalking(){
+ const b=$('walk-start'),status=$('walk-status');const can=!!selected&&positioned(selected.b);
+ b.hidden=!can;b.setAttribute('aria-pressed',String(walkingActive));b.textContent=walkingActive?'■ หยุดเดินทาง':'▶ เริ่มเดินทาง';
+ if(!can){status.textContent='เลือกจุดหมายเพื่อเริ่มเดินทาง';return}
+ if(walkingActive){status.textContent=walkMessage||(walkRemaining!==null?'เหลือประมาณ '+formatM(walkRemaining):'กำลังติดตาม GPS…')}
+ else status.textContent=walkMessage||'ใช้ GPS และส่งพิกัดให้บริการเส้นทางเมื่อเริ่มเดินทาง';
+}
+function goodFix(p,limit=50){return !!p&&validCoord(p.lat,p.lng)&&Number.isFinite(p.accuracy)&&p.accuracy>=0&&p.accuracy<=limit&&Number.isFinite(p.timestamp)&&Date.now()-p.timestamp<25000}
+function clearWalkCounters(){offRouteSince=0;offRouteFixes=0;nearSince=0;nearFixes=0;walkRemaining=null}
+function beginWalking(){
+ if(!selected||!positioned(selected.b))return;
+ if(walkingActive){stopLiveGPS('หยุดเดินทางแล้ว');updateNavigation();return}
+ if(!navigator.geolocation){walkMessage='อุปกรณ์ไม่รองรับ GPS · เลือกจุดเริ่มต้นจากอาคารได้';paintWalking();return}
+ walkingActive=true;walkingFollow=true;walkingKey=selected.key;navigationRequested=true;clearWalkCounters();lastWalkRequest=0;
+ walkMessage='ขออนุญาต GPS · พิกัดจะส่งให้บริการคำนวณเส้นทาง';paintWalking();
+ if(gpsWatchId!==null&&goodFix(userGPS)){
+   requestWalkRoute('กำลังคำนวณเส้นทางจาก GPS…');
+ }else requestGPS();
+}
+function requestWalkRoute(message){
+ if(!walkingActive||!selected||selected.key!==walkingKey||!goodFix(userGPS))return;
+ origin={...userGPS};route=null;routeToken++;routeLoading=false;clearWalkCounters();lastWalkRequest=Date.now();
+ walkMessage=message;paintWalking();renderMap();getRoute();
+}
+// Compute nearest point and distance along the real returned polyline.
+// Local equirectangular projection is appropriate for campus-scale distances.
+function routeProgress(fix,points){
+ if(!fix||!points||points.length<2)return null;
+ const m=111194.9266,lonScale=m*Math.cos(fix.lat*Math.PI/180);
+ let nearest=Infinity,along=0,total=0;
+ for(let i=1;i<points.length;i++){
+  const a=points[i-1],b=points[i];
+  const ax=(a[1]-fix.lng)*lonScale,ay=(a[0]-fix.lat)*m,bx=(b[1]-fix.lng)*lonScale,by=(b[0]-fix.lat)*m;
+  const dx=bx-ax,dy=by-ay,seg=Math.hypot(dx,dy);
+  if(seg<.001)continue;
+  const t=Math.max(0,Math.min(1,-(ax*dx+ay*dy)/(seg*seg)));
+  const d=Math.hypot(ax+t*dx,ay+t*dy);
+  if(d<nearest){nearest=d;along=total+t*seg}
+  total+=seg;
+ }
+ return total>0&&Number.isFinite(nearest)?{off:nearest,fraction:Math.max(0,Math.min(1,(total-along)/total))}:null;
+}
+function handleWalkingFix(){
+ if(!walkingActive||!selected||walkingKey!==selected.key)return;
+ if(!goodFix(userGPS)){
+  offRouteFixes=nearFixes=0;offRouteSince=nearSince=0;
+  walkMessage='รอ GPS ที่แม่นยำขึ้น (ไม่เกิน ±50 ม.)';paintWalking();return
+ }
+ if(routeLoading)return;
+ if(!route){
+  if(lastWalkRequest===0||Date.now()-lastWalkRequest>=WALK_COOLDOWN)requestWalkRoute('กำลังคำนวณเส้นทางจาก GPS…');
+  return;
+ }
+ const now=Date.now(),destDistance=haversine(userGPS,selected.b);
+ // Do not imply the student reached an indoor room or an unverified entrance.
+ if(goodFix(userGPS,18)&&destDistance<20){
+  if(!nearSince)nearSince=now;
+  nearFixes++;
+  if(nearFixes>=2&&now-nearSince>=3000){stopLiveGPS('ใกล้บริเวณจุดหมายแล้ว · ตรวจสอบป้ายอาคารและชั้นเรียน');updateNavigation();return;}
+ }else{nearSince=0;nearFixes=0;}
+ const prog=routeProgress(userGPS,route.points);if(!prog)return;
+ const threshold=Math.max(35,userGPS.accuracy*1.8);
+ if(goodFix(userGPS,35)&&prog.off>threshold){
+  if(!offRouteSince)offRouteSince=now;
+  offRouteFixes++;walkRemaining=null;
+  walkMessage='ตรวจพบว่าอยู่นอกเส้นทาง · กำลังตรวจสอบ GPS';
+  if(offRouteFixes>=2&&now-offRouteSince>=4000&&now-lastWalkRequest>=WALK_COOLDOWN){
+   requestWalkRoute('ออกนอกเส้นทาง · กำลังคำนวณเส้นทางใหม่…');return;
+  }
+ }else if(prog.off<=threshold){
+  offRouteSince=0;offRouteFixes=0;walkRemaining=route.distance*prog.fraction;
+  const minutes=Math.max(1,Math.round(route.duration*prog.fraction/60));
+  walkMessage='เหลือโดยประมาณ '+formatM(walkRemaining)+' · '+minutes+' นาที';
+ }else{
+  offRouteSince=0;offRouteFixes=0;walkRemaining=null;walkMessage='พิกัดยังคลาดเคลื่อน · รอสัญญาณ GPS ที่ดีขึ้น';
+ }
+ paintWalking();
 }
 let pendingSurvey=null,surveySeq=0;
 let gpsWatchId=null,gpsWatchVersion=0,gpsPending=false;
@@ -2484,11 +2586,13 @@ function paintGPSStatus(message=''){
  const label=$('gps-live-status');
  label.hidden=!message;label.textContent=message;
 }
-function stopLiveGPS(message=''){
+function stopLiveGPS(message='',keepWalking=false){
+ const ended=walkingActive&&!keepWalking;
+ if(ended){walkingActive=false;walkingFollow=false;walkingKey='';walkMessage=message||'หยุดเดินทางแล้ว';clearWalkCounters();navigationRequested=false;if(routeLoading){routeToken++;routeLoading=false;routeAbort?.abort()}}
  gpsWatchVersion++;if(gpsPending){gpsRequestVersion++;gpsPending=false}
  if(gpsWatchId!==null){navigator.geolocation?.clearWatch(gpsWatchId);gpsWatchId=null}
  paintGPSStatus(message||(userGPS?'GPS ตำแหน่งล่าสุด':''));
- scheduleMap();
+ paintWalking();if(ended)updateNavigation();scheduleMap();
 }
 function gpsPoint(p,previous){
  const {latitude,longitude,accuracy,heading}=p.coords;
@@ -2503,7 +2607,7 @@ function gpsPoint(p,previous){
  return{kind:'gps',name:'ตำแหน่งของฉัน',lat:latitude,lng:longitude,accuracy,heading:direction,timestamp:p.timestamp||Date.now()};
 }
 function startLiveGPS(){
- stopLiveGPS();const ver=++gpsWatchVersion;
+ stopLiveGPS('',true);const ver=++gpsWatchVersion;
  if(!navigator.geolocation||document.body.dataset.screen!=='map')return;
  gpsWatchId=navigator.geolocation.watchPosition(p=>{
   if(ver!==gpsWatchVersion)return;
@@ -2512,10 +2616,10 @@ function startLiveGPS(){
   // Keep the user's marker visible when they move off the map, without changing the original route.
   if(map.clientWidth&&map.clientHeight){
    const xy=screen(userGPS.lat,userGPS.lng);
-   if(!xy||xy[0]<25||xy[0]>map.clientWidth-25||xy[1]<35||xy[1]>map.clientHeight-30){center=latLng(userGPS);zoom=Math.max(zoom,17)}
+   if(walkingActive&&walkingFollow){center=latLng(userGPS);zoom=Math.max(zoom,17)}else if(!walkingActive&&(!xy||xy[0]<25||xy[0]>map.clientWidth-25||xy[1]<35||xy[1]>map.clientHeight-30)){center=latLng(userGPS);zoom=Math.max(zoom,17)}
   }
-  scheduleMap();
- },()=>{if(ver===gpsWatchVersion)stopLiveGPS('GPS ติดตามไม่ได้ · ใช้ตำแหน่งล่าสุด')},{enableHighAccuracy:true,maximumAge:5000,timeout:20000});
+  handleWalkingFix();scheduleMap();
+ },()=>{if(ver===gpsWatchVersion){stopLiveGPS('GPS ติดตามไม่ได้ · กดเริ่มเดินทางใหม่');updateNavigation()}},{enableHighAccuracy:true,maximumAge:5000,timeout:20000});
  paintGPSStatus('กำลังติดตาม GPS…');
 }
 window.addEventListener('pagehide',()=>stopLiveGPS());
@@ -2523,28 +2627,28 @@ document.addEventListener('visibilitychange',()=>{if(document.hidden&&gpsWatchId
 
 function requestGPS(survey=false){
  const ticket=survey?++surveySeq:0;if(survey){pendingSurvey=null;$('survey-confirm').checked=false;$('survey-reading').textContent='กำลังขอ GPS…'}
- if(!navigator.geolocation){toast('อุปกรณ์นี้ไม่รองรับ GPS — เลือกอาคารเริ่มต้นแทนได้');if(!survey&&selected){$('origin-picker').hidden=false;$('route-message').textContent='กรุณาเลือกจุดเริ่มต้นจากรายการอาคาร';}return}
- if(!survey){stopLiveGPS();gpsPending=true;paintGPSStatus('กำลังขอ GPS…')};
+ if(!navigator.geolocation){if(!survey)stopLiveGPS('อุปกรณ์ไม่รองรับ GPS');toast('อุปกรณ์นี้ไม่รองรับ GPS — เลือกอาคารเริ่มต้นแทนได้');if(!survey&&selected){$('origin-picker').hidden=false;$('route-message').textContent='กรุณาเลือกจุดเริ่มต้นจากรายการอาคาร';}return}
+ if(!survey){stopLiveGPS('',walkingActive);gpsPending=true;paintGPSStatus('กำลังขอ GPS…')};
  const gpsVersion=survey?null:++gpsRequestVersion;
  if(!survey&&selected&&!origin){$('origin-picker').hidden=false;$('route-message').textContent='กำลังค้นหาตำแหน่ง GPS · อนุญาตตำแหน่งหรือเลือกจุดเริ่มต้นจากรายการ';$('route-preview').textContent='กำลังค้นหาตำแหน่ง GPS…';}
  toast('กำลังขอตำแหน่งจากอุปกรณ์…');navigator.geolocation.getCurrentPosition(p=>{
   if(!survey&&gpsVersion!==gpsRequestVersion)return;
   const {latitude,longitude,accuracy}=p.coords;
   if(survey){if(ticket!==surveySeq)return;const ok=validCoord(latitude,longitude)&&Number.isFinite(accuracy)&&accuracy>=0&&accuracy<=50;pendingSurvey=ok?{lat:latitude,lng:longitude,accuracy,recordedAt:new Date().toISOString()}:null;$('admin-lat').value=latitude.toFixed(7);$('admin-lng').value=longitude.toFixed(7);$('survey-reading').textContent='GPS ±'+Math.round(accuracy)+' เมตร · '+(ok?'ตรวจสอบว่าคุณยืนที่ทางเข้าอาคารจริง':'ความแม่นยำไม่ถึงเกณฑ์ 50 เมตร ให้ย้ายไปที่โล่งแล้วลองใหม่');return}
-  gpsPending=false;userGPS=gpsPoint(p,userGPS);origin={...userGPS};route=null;routeToken++;routeLoading=false;updateNavigation();if(selected)fitJourney();else{center=latLng(userGPS);zoom=16;renderMap();$('empty-nav').innerHTML='<div class="empty-route-icon">◎</div><div><strong>พบตำแหน่งของคุณแล้ว</strong><p>เลือกจุดหมายที่ต้องการเดินทาง</p></div>';}toast('ได้รับตำแหน่ง GPS แล้ว');startLiveGPS();if(selected&&navigationRequested)getRoute();
+  gpsPending=false;userGPS=gpsPoint(p,userGPS);origin={...userGPS};route=null;routeToken++;routeLoading=false;updateNavigation();if(selected)fitJourney();else{center=latLng(userGPS);zoom=16;renderMap();$('empty-nav').innerHTML='<div class="empty-route-icon">◎</div><div><strong>พบตำแหน่งของคุณแล้ว</strong><p>เลือกจุดหมายที่ต้องการเดินทาง</p></div>';}toast('ได้รับตำแหน่ง GPS แล้ว');startLiveGPS();if(walkingActive){handleWalkingFix()}else if(selected&&navigationRequested)getRoute();
  },err=>{if(survey){if(ticket!==surveySeq)return;pendingSurvey=null;$('survey-reading').textContent='รับ GPS ไม่สำเร็จ กรุณาอนุญาตตำแหน่งและลองใหม่';return}if(!survey&&gpsVersion!==gpsRequestVersion)return;gpsPending=false;stopLiveGPS('GPS ไม่พร้อม · เลือกจุดเริ่มต้นได้');toast(err.code===1?'ยังไม่ได้อนุญาต GPS — เลือกอาคารเริ่มต้นแทนได้':err.code===3?'ค้นหาตำแหน่งไม่ทัน — ลองอีกครั้งหรือเลือกอาคาร':'รับตำแหน่งไม่ได้ — เลือกอาคารเริ่มต้นแทนได้');if(!survey&&selected){$('origin-picker').hidden=false;$('route-message').textContent='ยังไม่ได้ตำแหน่ง GPS · เลือกอาคารเริ่มต้นเพื่อเริ่มนำทางได้ทันที หรือกดใช้ GPS อีกครั้ง';$('route-preview').textContent='เลือกจุดเริ่มต้นด้านล่าง';}},{enableHighAccuracy:true,timeout:13000,maximumAge:survey?0:10000});
 }
 async function getRoute(){
  if(!selected||!positioned(selected.b))return;if(!origin){$('origin-picker').hidden=false;$('origin-select').focus();toast('กรุณาเลือกจุดเริ่มต้นก่อน');return;}
- if(haversine(origin,selected.b)<10){route=null;updateNavigation();$('route-preview').textContent=routeProvisional()?'ใกล้บริเวณจุดหมาย':'ถึงบริเวณจุดหมายแล้ว';$('route-message').textContent='จุดเริ่มต้นและปลายทางอยู่ใกล้กันมาก ตรวจสอบป้ายและทางเข้าอาคาร';return;}
- const token=++routeToken;routeLoading=true;updateNavigation();
- const ctrl=new AbortController(),timer=setTimeout(()=>ctrl.abort(),12000);
+ if(haversine(origin,selected.b)<10){route=null;if(walkingActive)stopLiveGPS('ใกล้บริเวณจุดหมายแล้ว · ตรวจสอบป้ายอาคารและชั้นเรียน');updateNavigation();$('route-preview').textContent=routeProvisional()?'ใกล้บริเวณจุดหมาย':'ถึงบริเวณจุดหมายแล้ว';$('route-message').textContent='จุดเริ่มต้นและปลายทางอยู่ใกล้กันมาก ตรวจสอบป้ายและทางเข้าอาคาร';return;}
+ const token=++routeToken;routeAbort?.abort();routeLoading=true;updateNavigation();
+ const ctrl=new AbortController();routeAbort=ctrl;const timer=setTimeout(()=>ctrl.abort(),12000);
  try{const b=pointOf(selected.b);const path=[origin.lng+','+origin.lat,b.lng+','+b.lat].join(';');
  const endpoint='https://routing.openstreetmap.de/routed-foot/route/v1/driving/'+path+'?overview=full&geometries=geojson&steps=false';
  const res=await fetch(endpoint,{signal:ctrl.signal});if(!res.ok)throw Error('Route service error');const json=await res.json();let r=json.routes?.[0];
- if(!r||!r.geometry?.coordinates?.length||!Number.isFinite(r.distance)||!Number.isFinite(r.duration))throw Error('No route');
- if(token!==routeToken)return;route={distance:r.distance,duration:r.duration,points:r.geometry.coordinates.map(([lng,lat])=>[lat,lng])};routeLoading=false;updateNavigation();fitJourney();
- }catch(e){if(token!==routeToken)return;routeLoading=false;route=null;updateNavigation();$('route-message').classList.add('error');$('route-message').textContent='ยังคำนวณเส้นทางเดินไม่ได้ ให้เปิด Google Maps ด้านล่างแทน (ไม่มีการแสดงเส้นทางสมมติ)';$('route-preview').textContent='คำนวณไม่ได้ · ใช้ Google Maps แทน';renderMap();}finally{clearTimeout(timer)}
+ if(!r||!Array.isArray(r.geometry?.coordinates)||r.geometry.coordinates.length<2||!r.geometry.coordinates.every(c=>Array.isArray(c)&&validCoord(c[1],c[0]))||!Number.isFinite(r.distance)||!Number.isFinite(r.duration))throw Error('No route');
+ if(token!==routeToken)return;route={distance:r.distance,duration:r.duration,points:r.geometry.coordinates.map(([lng,lat])=>[lat,lng])};routeLoading=false;if(walkingActive)walkMessage='เริ่มเดินทางแล้ว · เดินตามเส้นทางสีฟ้า';updateNavigation();fitJourney();if(walkingActive){if(walkingFollow&&userGPS){center=latLng(userGPS);zoom=Math.max(zoom,17);renderMap()}handleWalkingFix()}
+ }catch(e){if(token!==routeToken)return;routeLoading=false;route=null;if(walkingActive)stopLiveGPS('คำนวณเส้นทางไม่สำเร็จ · กดเริ่มเดินทางเพื่อลองใหม่');updateNavigation();$('route-message').classList.add('error');$('route-message').textContent='ยังคำนวณเส้นทางเดินไม่ได้ ลองใหม่ได้โดยไม่ต้องเปิด Google Maps (ไม่มีการแสดงเส้นทางสมมติ)';$('route-preview').textContent='คำนวณไม่ได้ · ลองใหม่';renderMap();}finally{clearTimeout(timer);if(routeAbort===ctrl)routeAbort=null}
 }
 // Interactive geographic map, Web Mercator tiles. No made-up roads.
 let center=[14.1338,100.6123],zoom=17,map=$('map-area'),tiles=$('map-tiles'),markers=$('map-markers'),canvas=$('route-layer'),tileKey='',tileFailures=0,drag=null;
@@ -2618,17 +2722,18 @@ function renderMap(){
  let meterPerPx=Math.cos(center[0]*Math.PI/180)*2*Math.PI*6378137/(256*2**zoom);$('scale-info').textContent=view3D?'มุมเอียง · ทิศเหนือด้านบน':'≈ '+formatM(meterPerPx*100)+' / 100 px';
 }
 function scheduleMap(){if(!mapFrame)mapFrame=requestAnimationFrame(()=>{mapFrame=0;renderMap()})}
-map.addEventListener('pointerdown',e=>{if(e.target.closest('button')||e.target.closest('a'))return;const rect=map.getBoundingClientRect();drag={x:e.clientX-rect.left,y:e.clientY-rect.top,c:world(...center,zoom)};map.setPointerCapture(e.pointerId);map.classList.add('dragging')});
+map.addEventListener('pointerdown',e=>{if(e.target.closest('button')||e.target.closest('a'))return;if(walkingActive)walkingFollow=false;const rect=map.getBoundingClientRect();drag={x:e.clientX-rect.left,y:e.clientY-rect.top,c:world(...center,zoom)};map.setPointerCapture(e.pointerId);map.classList.add('dragging')});
 map.addEventListener('pointermove',e=>{if(!drag)return;const rect=map.getBoundingClientRect(),w=map.clientWidth,h=map.clientHeight,a=unprojectOffset(drag.x,drag.y,w,h),b=unprojectOffset(e.clientX-rect.left,e.clientY-rect.top,w,h);center=unworld(drag.c[0]-(b[0]-a[0]),drag.c[1]-(b[1]-a[1]),zoom);scheduleMap()});
 ['pointerup','pointercancel'].forEach(k=>map.addEventListener(k,()=>{drag=null;map.classList.remove('dragging')}));
 map.addEventListener('wheel',e=>{if(!e.ctrlKey)return;e.preventDefault();zoom=Math.max(3,Math.min(19,zoom+(e.deltaY<0?1:-1)));renderMap()},{passive:false});
-$('zoom-in').onclick=()=>{zoom=Math.min(19,zoom+1);renderMap()};$('zoom-out').onclick=()=>{zoom=Math.max(3,zoom-1);renderMap()};$('fit').onclick=()=>selected?fitJourney():fitCampus();
+$('zoom-in').onclick=()=>{zoom=Math.min(19,zoom+1);renderMap()};$('zoom-out').onclick=()=>{zoom=Math.max(3,zoom-1);renderMap()};$('fit').onclick=()=>{if(walkingActive)walkingFollow=false;selected?fitJourney():fitCampus()};
 function setMapMode(is3D){
  view3D=is3D;map.dataset.mode=is3D?'3d':'2d';$('mode-2d').setAttribute('aria-pressed',String(!is3D));$('mode-3d').setAttribute('aria-pressed',String(is3D));$('map-mode-label').textContent=is3D?'มุมมอง 3D':'มุมมอง 2D';
- if(selected)fitJourney();else if(origin){center=latLng(origin);renderMap()}else fitCampus();
+ if(walkingActive&&walkingFollow&&userGPS){center=latLng(userGPS);renderMap()}else if(selected)fitJourney();else if(origin){center=latLng(origin);renderMap()}else fitCampus();
 }
 $('mode-2d').onclick=()=>setMapMode(false);$('mode-3d').onclick=()=>setMapMode(true);
-$('gps-follow').onclick=()=>{if(gpsWatchId!==null||gpsPending){stopLiveGPS('GPS หยุดติดตาม');return}requestGPS()};
+$('gps-follow').onclick=()=>{if(gpsWatchId!==null||gpsPending){stopLiveGPS('GPS หยุดติดตาม');updateNavigation();return}requestGPS()};
+$('walk-start').onclick=beginWalking;
 if('ResizeObserver' in window)new ResizeObserver(scheduleMap).observe(map);else window.addEventListener('resize',scheduleMap);
 // QR codes and local survey management.
 function options(select,list,empty){select.replaceChildren();if(empty)select.add(new Option(empty,''));for(const [value,label] of list)select.add(new Option(label,value))}
@@ -2690,8 +2795,9 @@ $('load-more').onclick=()=>{visibleLimit+=6;renderResults()};
 $('back-search').onclick=()=>{setScreen('search');view='search';activateNav('search');renderResults();goTo(qs('.intro'))};
 $('results').onclick=e=>{const fav=e.target.closest('[data-fav]'),go=e.target.closest('[data-go]'),card=e.target.closest('[data-key]');if(fav){toggleFav(fav.dataset.fav);return}if(go){navigateNow(go.dataset.go);return}if(card)selectKey(card.dataset.key)};
 $('results').onkeydown=e=>{if((e.key==='Enter'||e.key===' ')&&e.target.classList.contains('card-result')){e.preventDefault();selectKey(e.target.dataset.key)}};
-['gps-hero','map-gps','origin-gps'].forEach(id=>$(id).onclick=()=>requestGPS());
-$('clear-origin').onclick=()=>{stopLiveGPS();navigationRequested=false;gpsRequestVersion++;origin=null;userGPS=null;paintGPSStatus();route=null;routeToken++;routeLoading=false;$('empty-nav').innerHTML='<div class="empty-route-icon">⌖</div><div><strong>พร้อมออกเดินทาง</strong><p>เลือกห้องเรียนหรืออาคารจากรายการเพื่อเริ่มนำทาง</p></div>';updateNavigation();renderMap();toast('ล้างจุดเริ่มต้นแล้ว')};
+['gps-hero','origin-gps'].forEach(id=>$(id).onclick=()=>requestGPS());
+$('map-gps').onclick=()=>{if(gpsWatchId!==null&&userGPS){if(walkingActive)walkingFollow=true;center=latLng(userGPS);zoom=Math.max(zoom,17);renderMap()}else requestGPS()};
+$('clear-origin').onclick=()=>{stopLiveGPS();walkMessage='';navigationRequested=false;gpsRequestVersion++;origin=null;userGPS=null;paintGPSStatus();route=null;routeToken++;routeLoading=false;$('empty-nav').innerHTML='<div class="empty-route-icon">⌖</div><div><strong>พร้อมออกเดินทาง</strong><p>เลือกห้องเรียนหรืออาคารจากรายการเพื่อเริ่มนำทาง</p></div>';updateNavigation();renderMap();toast('ล้างจุดเริ่มต้นแล้ว')};
 $('origin-edit').onclick=()=>{$('origin-picker').hidden=!$('origin-picker').hidden};
 $('origin-select').onchange=e=>{const b=getB(e.target.value);if(b)chooseOrigin(b)};
 $('route-btn').onclick=()=>navigateNow();$('favorite-detail').onclick=()=>{if(selected)toggleFav(selected.key)};$('qr-detail').onclick=()=>openQR(selected?.b.id||'B12');
