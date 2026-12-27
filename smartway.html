@@ -314,7 +314,12 @@ footer{max-width:100%;margin-top:15px}
 @media(min-width:801px){.map-panel.route-active .map-stage{grid-area:map;align-self:stretch}.map-panel.route-active .map-stage .map-area{flex:1 1 auto;height:auto;min-height:540px}}
 @media(max-width:800px){.walk-toolbar{padding:10px 11px;gap:7px}.walk-project{font-size:11px}.walk-copy{min-width:0}#walk-start{font-size:14px;padding:8px 9px;min-height:45px}.map-stage .map-area{flex:none}.map-panel.route-active .map-stage .map-area,.map-panel.map-open .map-stage .map-area{height:clamp(320px,50vh,440px);min-height:320px}}
 
-</style></head>
+</style><style>
+/* Full-width primary action and two evenly sized secondary actions. */
+.route-actions .primary{flex:1 1 100%;min-width:0}
+.route-actions .secondary{flex:1 1 0;min-width:0;white-space:normal}
+</style>
+</head>
 <body data-screen="search">
 <header class="topbar"><a class="brand" href="./" aria-label="หน้าหลัก VRU Smart Way"><div class="brandmark"><span>↗</span></div><div><strong>VRU <b>Smart Way</b></strong><small>ค้นหาห้องเรียนและอาคาร</small></div></a><nav aria-label="เมนูหลัก"><button class="nav-item active" data-view="search" aria-current="page"><b aria-hidden="true">⌕</b><span>ค้นหา</span></button><button class="nav-item" data-view="map"><b aria-hidden="true">⌖</b><span>แผนที่</span></button><button class="nav-item" data-view="saved"><b aria-hidden="true">♡</b><span>ที่บันทึก</span></button><button class="nav-item" data-view="qr"><b aria-hidden="true">▦</b><span>จุด QR</span></button></nav><div class="pilot">โครงการนักศึกษา</div></header>
 <main>
@@ -342,7 +347,7 @@ footer{max-width:100%;margin-top:15px}
 <div class="journey"><div class="journey-label"><span class="loc-dot"></span><div><span>จุดเริ่มต้น</span><strong id="origin-name">ยังไม่ได้เลือก</strong></div><button id="origin-edit" class="subtle">เปลี่ยน</button></div><div class="journey-label destination"><span class="dest-dot"></span><div><span>จุดหมายปลายทาง</span><strong id="dest-name"></strong><small id="room-detail"></small></div><button id="favorite-detail" class="icon-button" aria-label="บันทึกสถานที่">♡</button></div></div>
 <div id="origin-picker" hidden><div class="origin-form"><label for="origin-select">เลือกจุดเริ่มต้น</label><select id="origin-select"><option value="">เลือกอาคารที่อยู่ตอนนี้</option></select><button id="origin-gps" class="secondary">◎ ใช้ GPS แทน</button></div></div>
 <div id="route-summary" class="route-summary" hidden></div>
-<div id="route-message" class="route-message" aria-live="polite"></div><div id="reference-warning" class="muted-tip" role="status" hidden></div><div class="route-actions"><button id="route-btn" class="primary">เริ่มนำทาง</button><a id="google-dir" class="secondary" href="#" target="_blank" rel="noopener">Google Maps</a><button id="qr-detail" class="secondary compact">▦ QR จุดนี้</button><button id="survey-selected" class="secondary" hidden>บันทึกพิกัดจุดนี้</button></div><div class="source-line"><a id="source-link" href="#" target="_blank" rel="noopener">ข้อมูลตำแหน่งอ้างอิง</a><span id="location-note"></span><button class="subtle" type="button" id="route-about">แหล่งข้อมูลและข้อจำกัด</button></div>
+<div id="route-message" class="route-message" aria-live="polite"></div><div id="reference-warning" class="muted-tip" role="status" hidden></div><div class="route-actions"><button id="route-btn" class="primary">เริ่มนำทาง</button><button id="qr-detail" class="secondary compact">▦ QR จุดนี้</button><button id="survey-selected" class="secondary" hidden>บันทึกพิกัดจุดนี้</button></div><div class="source-line"><a id="source-link" href="#" target="_blank" rel="noopener">ข้อมูลตำแหน่งอ้างอิง</a><span id="location-note"></span><button class="subtle" type="button" id="route-about">แหล่งข้อมูลและข้อจำกัด</button></div>
 </div></div>
 </div></section>
 <footer><div><strong>VRU Smart Way</strong> · โครงการวิศวกรสังคม (ต้นแบบ)</div><div><button id="about">แหล่งข้อมูลและข้อจำกัด</button><span>·</span><button class="admin-link" data-view="admin" id="survey-open">สำหรับทีมสำรวจ</button></div></footer>
@@ -2467,11 +2472,10 @@ function updateNavigation(){
  $('origin-picker').hidden=!!origin;$('origin-select').value=origin?.kind==='building'?origin.id:'';
  const p=pointOf(b),ready=!!p,confirmed=surveyed(b);const source=validURL(r?.source);$('source-link').hidden=!source;$('source-link').href=source||'#';$('source-link').textContent='แหล่งข้อมูลห้องเรียน';
  $('location-note').textContent=confirmed?'GPS จากทีม '+b.survey.team+' · '+new Date(b.survey.recordedAt).toLocaleDateString('th-TH')+' · แม่นยำ ±'+Math.round(b.survey.accuracy)+' ม. · '+b.survey.entrance:ready?'':'ยังไม่มีพิกัด';
- $('route-btn').hidden=!ready;$('google-dir').hidden=!ready;$('qr-detail').hidden=!ready;$('survey-selected').hidden=confirmed;
+ $('route-btn').hidden=!ready;$('qr-detail').hidden=!ready;$('survey-selected').hidden=confirmed;
  $('reference-warning').hidden=!routeProvisional();
  $('reference-warning').textContent='เส้นทางโดยประมาณจากข้อมูลต้นแบบ โปรดเทียบป้ายอาคารและทางเข้าจริง';
  if(!ready){$('route-preview').textContent='ยังไม่มีข้อมูลเส้นทาง';$('route-summary').hidden=true;$('route-message').textContent='ยังนำทางไม่ได้ · ต้องบันทึกพิกัดที่ทางเข้าอาคารจริงก่อน';$('origin-picker').hidden=true;return}
- let url='https://www.google.com/maps/dir/?api=1&travelmode=walking&destination='+encodeURIComponent(p.lat+','+p.lng);if(origin)url+='&origin='+encodeURIComponent(origin.lat+','+origin.lng);$('google-dir').href=url;
  $('route-btn').disabled=routeLoading;$('route-btn').textContent=routeLoading?'กำลังคำนวณเส้นทาง…':walkingActive?'คำนวณเส้นทางใหม่':route?'คำนวณเส้นทางอีกครั้ง':'นำทาง';
 
  let summary=$('route-summary');summary.hidden=!origin;
@@ -2648,7 +2652,7 @@ async function getRoute(){
  const res=await fetch(endpoint,{signal:ctrl.signal});if(!res.ok)throw Error('Route service error');const json=await res.json();let r=json.routes?.[0];
  if(!r||!Array.isArray(r.geometry?.coordinates)||r.geometry.coordinates.length<2||!r.geometry.coordinates.every(c=>Array.isArray(c)&&validCoord(c[1],c[0]))||!Number.isFinite(r.distance)||!Number.isFinite(r.duration))throw Error('No route');
  if(token!==routeToken)return;route={distance:r.distance,duration:r.duration,points:r.geometry.coordinates.map(([lng,lat])=>[lat,lng])};routeLoading=false;if(walkingActive)walkMessage='เริ่มเดินทางแล้ว · เดินตามเส้นทางสีฟ้า';updateNavigation();fitJourney();if(walkingActive){if(walkingFollow&&userGPS){center=latLng(userGPS);zoom=Math.max(zoom,17);renderMap()}handleWalkingFix()}
- }catch(e){if(token!==routeToken)return;routeLoading=false;route=null;if(walkingActive)stopLiveGPS('คำนวณเส้นทางไม่สำเร็จ · กดเริ่มเดินทางเพื่อลองใหม่');updateNavigation();$('route-message').classList.add('error');$('route-message').textContent='ยังคำนวณเส้นทางเดินไม่ได้ ลองใหม่ได้โดยไม่ต้องเปิด Google Maps (ไม่มีการแสดงเส้นทางสมมติ)';$('route-preview').textContent='คำนวณไม่ได้ · ลองใหม่';renderMap();}finally{clearTimeout(timer);if(routeAbort===ctrl)routeAbort=null}
+ }catch(e){if(token!==routeToken)return;routeLoading=false;route=null;if(walkingActive)stopLiveGPS('คำนวณเส้นทางไม่สำเร็จ · กดเริ่มเดินทางเพื่อลองใหม่');updateNavigation();$('route-message').classList.add('error');$('route-message').textContent='ยังคำนวณเส้นทางเดินไม่ได้ กรุณาลองใหม่ (ไม่มีการแสดงเส้นทางสมมติ)';$('route-preview').textContent='คำนวณไม่ได้ · ลองใหม่';renderMap();}finally{clearTimeout(timer);if(routeAbort===ctrl)routeAbort=null}
 }
 // Interactive geographic map, Web Mercator tiles. No made-up roads.
 let center=[14.1338,100.6123],zoom=17,map=$('map-area'),tiles=$('map-tiles'),markers=$('map-markers'),canvas=$('route-layer'),tileKey='',tileFailures=0,drag=null;
