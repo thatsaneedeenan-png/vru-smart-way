@@ -829,7 +829,7 @@ window.VRU_DATA = {
       "lng": null,
       "alias": " FIT ตึกเทคโนโลยีอุตสาหกรรม อาคารเทคโนโลยีอุตสาหกรรม",
       "source": "",
-      "note": "อาคาร 4 ชั้น มีห้องเรียนเฉพาะชั้น 2–4 ชั้นละ 8 ห้อง รวม 24 ห้อง",
+      "note": "มีห้องเรียนชั้น 2–5 ชั้นละ 8 ห้อง รวม 32 ห้อง",
       "survey": null,
       "local": false
     },
@@ -2595,6 +2595,78 @@ window.VRU_DATA = {
       "source": "",
       "projectStatus": "provided",
       "fieldChecked": false
+    },
+    {
+      "code": "9501",
+      "floor": "5",
+      "name": "ห้องเรียน 9501",
+      "building": "B39",
+      "source": "",
+      "projectStatus": "provided",
+      "fieldChecked": false
+    },
+    {
+      "code": "9502",
+      "floor": "5",
+      "name": "ห้องเรียน 9502",
+      "building": "B39",
+      "source": "",
+      "projectStatus": "provided",
+      "fieldChecked": false
+    },
+    {
+      "code": "9503",
+      "floor": "5",
+      "name": "ห้องเรียน 9503",
+      "building": "B39",
+      "source": "",
+      "projectStatus": "provided",
+      "fieldChecked": false
+    },
+    {
+      "code": "9504",
+      "floor": "5",
+      "name": "ห้องเรียน 9504",
+      "building": "B39",
+      "source": "",
+      "projectStatus": "provided",
+      "fieldChecked": false
+    },
+    {
+      "code": "9505",
+      "floor": "5",
+      "name": "ห้องเรียน 9505",
+      "building": "B39",
+      "source": "",
+      "projectStatus": "provided",
+      "fieldChecked": false
+    },
+    {
+      "code": "9506",
+      "floor": "5",
+      "name": "ห้องเรียน 9506",
+      "building": "B39",
+      "source": "",
+      "projectStatus": "provided",
+      "fieldChecked": false
+    },
+    {
+      "code": "9507",
+      "floor": "5",
+      "name": "ห้องเรียน 9507",
+      "building": "B39",
+      "source": "",
+      "projectStatus": "provided",
+      "fieldChecked": false
+    },
+    {
+      "code": "9508",
+      "floor": "5",
+      "name": "ห้องเรียน 9508",
+      "building": "B39",
+      "source": "",
+      "projectStatus": "provided",
+      "fieldChecked": false
     }
   ],
   "schema": "vru-field-1"
@@ -2738,7 +2810,7 @@ function setTabStyles(){qsa('.tab').forEach(b=>{const on=b.dataset.tab===current
 function toggleFav(key){const i=favorites.indexOf(key);if(i<0)favorites.push(key);else favorites.splice(i,1);try{localStorage.setItem('vru-favorites',JSON.stringify(favorites))}catch{};renderResults();updateNavigation();toast(i<0?'บันทึกสถานที่แล้ว':'นำออกจากรายการที่บันทึกแล้ว')}
 const keyFor=(b,r)=>r?'room:'+r.code:'building:'+b.id;
 function buildingClassroomSummary(b){
- const ranges={B28:'ชั้น 2–4',B16:'ชั้น 1–4',B39:'ชั้น 2–4'};
+ const ranges={B28:'ชั้น 2–4',B16:'ชั้น 1–4',B39:'ชั้น 2–5'};
  return ranges[b.id]?'ห้องเรียน'+ranges[b.id]+' · '+rooms.filter(x=>x.building===b.id).length+' ห้อง':null;
 }
 function resultCard(b,r){
@@ -2791,7 +2863,7 @@ function updateNavigation(){
  let b=selected.b,r=selected.r;
  $('origin-name').textContent=origin?(origin.name+(origin.fromQR?' · จาก QR':'')+(origin.kind==='gps'&&origin.accuracy?' (±'+Math.round(origin.accuracy)+' ม.)':'')):'ยังไม่ได้เลือก';
  $('dest-name').textContent=b.name;
- $('room-detail').textContent=r?'ห้อง '+r.code+' • ชั้น '+r.floor+(r.name==='ห้องเรียน '+r.code?'':' · '+r.name):buildingClassroomSummary(b)?'อาคาร 4 ชั้น · '+buildingClassroomSummary(b):'จุดหมายระดับอาคาร';$('favorite-detail').classList.toggle('saved',favorites.includes(selected.key));$('favorite-detail').textContent=favorites.includes(selected.key)?'♥':'♡';
+ $('room-detail').textContent=r?'ห้อง '+r.code+' • ชั้น '+r.floor+(r.name==='ห้องเรียน '+r.code?'':' · '+r.name):buildingClassroomSummary(b)?(b.id==='B39'?'':'อาคาร 4 ชั้น · ')+buildingClassroomSummary(b):'จุดหมายระดับอาคาร';$('favorite-detail').classList.toggle('saved',favorites.includes(selected.key));$('favorite-detail').textContent=favorites.includes(selected.key)?'♥':'♡';
  $('origin-picker').hidden=!!origin;$('origin-select').value=origin?.kind==='building'?origin.id:'';
  const p=pointOf(b),ready=!!p,confirmed=surveyed(b);const source=validURL(r?.source);$('source-link').hidden=!source;$('source-link').href=source||'#';$('source-link').textContent='แหล่งข้อมูลห้องเรียน';
  $('location-note').textContent=confirmed?'GPS จากทีม '+b.survey.team+' · '+new Date(b.survey.recordedAt).toLocaleDateString('th-TH')+' · แม่นยำ ±'+Math.round(b.survey.accuracy)+' ม. · '+b.survey.entrance:ready?'':'ยังไม่มีพิกัด';
