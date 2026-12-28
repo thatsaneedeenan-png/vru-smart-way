@@ -330,6 +330,25 @@ footer{max-width:100%;margin-top:15px}
 .transport-info{font-size:12px;line-height:1.6;color:#615870;margin:0}
 .transport-info.car-caution{background:#fff0dc;border:1px solid #ead2b4;padding:8px 10px;border-radius:9px;color:#734e22}
 </style>
+<link rel="manifest" href="./manifest.json">
+<link rel="apple-touch-icon" href="./icon-192.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="VRU Smart Way">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<style id="vru-pwa-style">
+.vru-install-row{display:flex;align-items:center;gap:9px;flex-wrap:wrap;margin-top:14px}
+.vru-install-button{display:inline-flex;align-items:center;gap:8px;min-height:44px;border:1px solid #c9b7e8;padding:9px 14px;background:#fff;color:#594185;border-radius:12px;font-weight:750;font-size:14px;box-shadow:0 2px 7px #5a43800d}
+.vru-install-button svg{width:19px;height:19px;flex-shrink:0;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.vru-install-note{font-size:12px;color:#665779}
+.vru-install-dialog p{margin:0 0 12px}
+.vru-install-dialog ol{margin:0 0 16px;padding-left:1.5em}
+.vru-install-dialog li{padding:3px 0}
+.vru-install-dialog .install-hint{color:#55456d;background:#f1e9fc;border-radius:12px;padding:12px;font-size:13px}
+.vru-install-dialog .primary{width:100%;min-height:44px}
+.vru-offline{background:#fff0dc;color:#694919;border:1px solid #ead2b4;border-radius:12px;padding:10px 13px;font-size:13px;margin:12px 0}
+@media(display-mode:standalone){.vru-install-row{display:none!important}}
+@media(max-width:800px){.vru-install-row{margin-top:11px}.vru-install-button{font-size:13px}.vru-install-note{font-size:11px}}
+</style>
 </head>
 <body data-screen="search">
 <header class="topbar"><a class="brand" href="./" aria-label="หน้าหลัก VRU Smart Way"><div class="brandmark"><span>↗</span></div><div><strong>VRU <b>Smart Way</b></strong><small>ค้นหาห้องเรียนและอาคาร</small></div></a><nav aria-label="เมนูหลัก"><button class="nav-item active" data-view="search" aria-current="page"><b aria-hidden="true">⌕</b><span>ค้นหา</span></button><button class="nav-item" data-view="map"><b aria-hidden="true">⌖</b><span>แผนที่</span></button><button class="nav-item" data-view="saved"><b aria-hidden="true">♡</b><span>ที่บันทึก</span></button><button class="nav-item" data-view="qr"><b aria-hidden="true">▦</b><span>จุด QR</span></button></nav><div class="pilot">โครงการนักศึกษา</div></header>
@@ -340,7 +359,12 @@ footer{max-width:100%;margin-top:15px}
 <div class="search-box"><label for="search" class="sr-only">ค้นหาห้องเรียนหรืออาคาร</label>
 <div class="search-entry"><div class="input-wrap"><span class="search-icon" aria-hidden="true">⌕</span><input id="search" type="search" autocomplete="off" autocapitalize="characters" spellcheck="false" enterkeyhint="search" placeholder="เช่น MS201 หรือ 15-501" aria-describedby="search-helper"><span class="sr-only" id="search-helper">ค้นหาหมายเลขห้องหรือชื่ออาคารได้ทั้งภาษาไทยและรหัสห้อง</span><button id="clear-search" aria-label="ล้างการค้นหา" hidden>×</button></div><button id="search-submit" class="primary" type="button">ค้นหา</button></div>
 <div id="suggestions" class="suggestion-wrap"><small>ตัวอย่างเลขห้อง</small><div class="search-suggestions"><button data-query="MS201">MS201</button><button data-query="15-501">15-501</button><button data-query="SLB302">SLB302</button></div></div>
+</div>
+<div class="vru-install-row" id="vru-install-row">
+<button type="button" class="vru-install-button" id="vru-install-button" aria-haspopup="dialog"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="2" width="14" height="20" rx="3"/><path d="M12 6v9m-4-4 4 4 4-4M10 19h4"/></svg>ติดตั้งแอป VRU Smart Way</button>
+<span class="vru-install-note">เพิ่มไว้บนหน้าจอมือถือ</span>
 </div></div></section>
+<div id="vru-offline" class="vru-offline" role="status" hidden>ขณะนี้ไม่มีอินเทอร์เน็ต ยังเปิดดูข้อมูลห้องเรียนที่บันทึกไว้ได้ แต่แผนที่และการคำนวณเส้นทางออนไลน์อาจใช้งานไม่ได้</div>
 <section class="workspace" aria-label="ค้นหาและนำทาง">
 <div class="directory panel"><div class="directory-title"><h2 class="sr-only">เลือกจุดหมาย</h2></div><div id="origin-banner" class="origin-banner" hidden><span>◎</span><div><small>จุดเริ่มต้นของคุณ</small><strong id="origin-banner-name"></strong></div><button id="clear-origin" aria-label="ล้างจุดเริ่มต้น">×</button></div>
 <div class="tabs" role="tablist" aria-label="ประเภทการค้นหา"><button class="tab active" data-tab="all" role="tab" aria-selected="true">ทั้งหมด</button><button class="tab" data-tab="room" role="tab" aria-selected="false">ห้องเรียน</button><button class="tab" data-tab="building" role="tab" aria-selected="false">อาคาร / สถานที่</button></div>
@@ -3263,5 +3287,69 @@ const params=new URLSearchParams(location.search),from=params.get('from'),to=par
 if(room&&getR(room))selectKey('room:'+room,false);else if(to&&getB(to.toUpperCase()))selectKey('building:'+to.toUpperCase(),false);
 })();
 
+</script>
+<dialog id="vru-install-dialog" class="modal vru-install-dialog" aria-labelledby="vru-install-title">
+<div class="modal-header"><h2 id="vru-install-title">ติดตั้ง VRU Smart Way</h2><button type="button" class="close" id="vru-install-close" aria-label="ปิด">×</button></div>
+<p>เปิดใช้จากหน้าจอหลักได้เลย ไม่ต้องสแกน QR Code ทุกครั้ง</p>
+<div id="vru-install-ios" hidden><strong>iPhone / iPad (Safari)</strong><ol><li>เปิดหน้านี้ใน Safari</li><li>แตะปุ่มแชร์</li><li>เลือก “เพิ่มไปยังหน้าจอโฮม”</li><li>เปิดเป็นเว็บแอปหากมีตัวเลือก แล้วกดเพิ่ม</li></ol></div>
+<div id="vru-install-android" hidden><strong>Android (Chrome)</strong><ol><li>เปิดหน้านี้ใน Chrome</li><li>แตะเมนูจุดสามจุด</li><li>เลือก “ติดตั้งแอป” หรือ “เพิ่มลงหน้าจอหลัก”</li><li>ยืนยันการติดตั้ง</li></ol></div>
+<div id="vru-install-desktop" hidden><strong>บนคอมพิวเตอร์</strong><p>ใน Chrome หรือ Edge ให้มองหาปุ่มติดตั้งแอปที่แถบที่อยู่ หรือเลือกติดตั้งจากเมนูเบราว์เซอร์</p></div>
+<p class="install-hint">หากเปิดจาก LINE หรือกล้องสแกน QR แล้วไม่พบเมนูติดตั้ง ให้เปิดลิงก์นี้ผ่าน Safari หรือ Chrome ก่อนใช้งาน ระบบแผนที่และการคำนวณเส้นทางยังต้องใช้อินเทอร์เน็ต และ GPS ต้องได้รับอนุญาต</p>
+<button class="primary" type="button" id="vru-install-done">เข้าใจแล้ว</button>
+</dialog>
+<script id="vru-pwa-script">
+(() => {
+  'use strict';
+  const row=document.getElementById('vru-install-row');
+  const button=document.getElementById('vru-install-button');
+  const modal=document.getElementById('vru-install-dialog');
+  const displayMode=window.matchMedia('(display-mode: standalone)');
+  const isStandalone=()=>displayMode.matches||navigator.standalone===true;
+  let installPrompt=null;
+  const syncInstall=()=>{row.hidden=isStandalone();};
+  syncInstall();
+  if(displayMode.addEventListener)displayMode.addEventListener('change',syncInstall);
+  else if(displayMode.addListener)displayMode.addListener(syncInstall);
+  window.addEventListener('beforeinstallprompt',event=>{
+    event.preventDefault();
+    installPrompt=event;
+  });
+  window.addEventListener('appinstalled',()=>{
+    installPrompt=null;
+    row.hidden=true;
+    if(modal.open)modal.close();
+  });
+  function showInstructions(){
+    const ios=/iPad|iPhone|iPod/.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
+    const android=/Android/i.test(navigator.userAgent);
+    document.getElementById('vru-install-ios').hidden=android;
+    document.getElementById('vru-install-android').hidden=ios;
+    document.getElementById('vru-install-desktop').hidden=ios||android;
+    if(!modal.open)modal.showModal();
+  }
+  button.addEventListener('click',async()=>{
+    if(isStandalone())return;
+    if(!installPrompt){showInstructions();return;}
+    const prompt=installPrompt;
+    installPrompt=null;
+    try{
+      await prompt.prompt();
+      const choice=await prompt.userChoice;
+      if(choice.outcome==='accepted')row.hidden=true;
+    }catch(error){showInstructions();}
+  });
+  for(const id of ['vru-install-close','vru-install-done']){
+    document.getElementById(id).addEventListener('click',()=>modal.close());
+  }
+  const offline=document.getElementById('vru-offline');
+  const updateOnline=()=>{offline.hidden=navigator.onLine;};
+  window.addEventListener('online',updateOnline);
+  window.addEventListener('offline',updateOnline);
+  updateOnline();
+  if('serviceWorker' in navigator&&window.isSecureContext&&location.protocol!=='file:'){
+    navigator.serviceWorker.register('./sw.js',{scope:'./',updateViaCache:'none'})
+      .catch(error=>console.warn('VRU Smart Way PWA:',error));
+  }
+})();
 </script>
 </body></html>
