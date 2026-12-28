@@ -349,6 +349,26 @@ footer{max-width:100%;margin-top:15px}
 @media(display-mode:standalone){.vru-install-row{display:none!important}}
 @media(max-width:800px){.vru-install-row{margin-top:11px}.vru-install-button{font-size:13px}.vru-install-note{font-size:11px}}
 </style>
+
+<style id="vru-building-map-style">
+#map-gl{position:absolute;inset:0;z-index:0;opacity:0;pointer-events:none;background:#eae9e6}
+#map-area[data-renderer="gl"] #map-gl{opacity:1;pointer-events:auto}
+#map-area[data-renderer="gl"] #map-tiles{visibility:hidden}
+#map-area[data-renderer="gl"]{cursor:default}
+#map-area[data-renderer="gl"] .mark:not(.selected):not(.origin):not(.gps):not(.cluster){width:13px;height:13px;border-width:2px;box-shadow:0 1px 4px #2c28594d}
+#map-area[data-renderer="gl"] .mark.cluster{background:#8754bd;color:#fff;width:29px;height:29px;border:2px solid #fff;font-size:11px;font-weight:800;box-shadow:0 2px 6px #41315b50}
+#map-area[data-renderer="gl"] .mark.cluster:focus-visible{outline:3px solid #3d4d86;outline-offset:2px}
+#map-3d-control{display:flex;gap:4px;padding:3px;background:#fff;border:1px solid #ded2ef;border-radius:10px;box-shadow:0 2px 8px #32264e20}
+#map-3d-control button{min-height:34px;min-width:35px;background:#f4effb;color:#65498c;border:0;border-radius:7px;font-size:16px;font-weight:800;padding:5px;cursor:pointer}
+#map-3d-control[hidden],#map-3d-notice[hidden],#map-gl-credit[hidden],#map-raster-credit[hidden]{display:none!important}
+#map-3d-notice{position:absolute;z-index:11;left:10px;right:10px;bottom:66px;display:flex;align-items:center;gap:8px;background:#fffef7;color:#5c477f;border:1px solid #ded2ef;border-radius:10px;padding:8px 10px;box-shadow:0 2px 10px #30234820;font-size:11px;line-height:1.45;pointer-events:none}
+#map-3d-notice strong{font-weight:800}
+#map-3d-notice button{pointer-events:auto;border:0;background:#e7ddfa;color:#4b3276;border-radius:7px;padding:5px 8px;font-weight:700;white-space:nowrap;margin-left:auto}
+#map-area[data-renderer="gl"] .map-bottom{font-size:10px;gap:5px;flex-wrap:wrap}
+#map-gl-credit a{color:#31597e}
+#map-area[data-renderer="gl"] .map-legend{font-size:10px}
+#map-area .map-top .map-north{white-space:nowrap}
+</style>
 </head>
 <body data-screen="search">
 <header class="topbar"><a class="brand" href="./" aria-label="หน้าหลัก VRU Smart Way"><div class="brandmark"><span>↗</span></div><div><strong>VRU <b>Smart Way</b></strong><small>ค้นหาห้องเรียนและอาคาร</small></div></a><nav aria-label="เมนูหลัก"><button class="nav-item active" data-view="search" aria-current="page"><b aria-hidden="true">⌕</b><span>ค้นหา</span></button><button class="nav-item" data-view="map"><b aria-hidden="true">⌖</b><span>แผนที่</span></button><button class="nav-item" data-view="saved"><b aria-hidden="true">♡</b><span>ที่บันทึก</span></button><button class="nav-item" data-view="qr"><b aria-hidden="true">▦</b><span>จุด QR</span></button></nav><div class="pilot">โครงการนักศึกษา</div></header>
@@ -375,7 +395,7 @@ footer{max-width:100%;margin-top:15px}
 </div>
 <div class="map-panel panel">
 <div class="map-heading"><div><button id="back-search" class="back-search" hidden>‹ กลับไปค้นหา</button><h2 id="map-title">แผนที่เส้นทาง Smart Way</h2><p id="map-caption">แตะหมุดเพื่อดูสถานที่</p><p id="route-preview" class="route-preview" hidden role="status"></p></div><div class="map-head-actions"><button id="gps-hero" class="small-btn">◎ ใช้ GPS<small id="gps-hint" class="sr-only">GPS สำหรับจุดเริ่มต้น</small></button><button id="fit" class="small-btn">⊡ ภาพรวม</button></div></div>
-<div class="map-stage"><div class="walk-toolbar"><div class="walk-copy"><strong class="walk-project">VRU Smart Way · โครงการนักศึกษา</strong><div id="walk-status" role="status">เลือกจุดหมายเพื่อเริ่มเดินทาง</div></div><button id="walk-start" type="button" class="primary" aria-pressed="false" hidden>▶ เริ่มเดินทาง</button></div><div class="map-area" id="map-area" data-mode="3d" aria-label="แผนที่โต้ตอบของมหาวิทยาลัย"><div id="map-tiles" aria-hidden="true"></div><canvas id="route-layer" aria-hidden="true"></canvas><div id="map-markers"></div><div class="map-top"><span class="map-pill"><i></i> <span id="map-mode-label">มุมมอง 3D</span> <span class="map-north" title="ทิศเหนืออยู่ด้านบน">↑ N</span></span><div class="map-switch" role="group" aria-label="มุมมองแผนที่"><button type="button" id="mode-2d" aria-pressed="false">2D</button><button type="button" id="mode-3d" aria-pressed="true">3D</button></div><button type="button" id="gps-follow" aria-pressed="false"><span aria-hidden="true">◎</span> ติดตาม GPS</button><span id="gps-live-status" role="status" hidden></span></div><div class="map-controls"><button id="zoom-in" aria-label="ซูมเข้า">+</button><button id="zoom-out" aria-label="ซูมออก">−</button><button id="map-gps" aria-label="ตำแหน่งปัจจุบัน">◎</button></div><div class="map-legend"><span><i style="--dot:#e78324"></i>จุดอาคาร</span><span><i style="--dot:#273e68"></i>จุดเริ่มต้น</span><span><i style="--dot:#236ecc"></i>GPS ของคุณ</span></div><div class="map-bottom"><span id="scale-info"></span><span>© <a target="_blank" rel="noopener" href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors</span></div><div id="map-fallback" class="map-fallback" hidden>โหลดแผนที่ OpenStreetMap ไม่ได้ · แสดงหมุดตามข้อมูลพิกัดที่มี</div></div></div>
+<div class="map-stage"><div class="walk-toolbar"><div class="walk-copy"><strong class="walk-project">VRU Smart Way · โครงการนักศึกษา</strong><div id="walk-status" role="status">เลือกจุดหมายเพื่อเริ่มเดินทาง</div></div><button id="walk-start" type="button" class="primary" aria-pressed="false" hidden>▶ เริ่มเดินทาง</button></div><div class="map-area" id="map-area" data-mode="3d" aria-label="แผนที่โต้ตอบของมหาวิทยาลัย"><div id="map-gl" aria-label="แผนที่อาคารสามมิติ"></div><div id="map-tiles" aria-hidden="true"></div><canvas id="route-layer" aria-hidden="true"></canvas><div id="map-markers"></div><div class="map-top"><span class="map-pill"><i></i> <span id="map-mode-label">กำลังโหลด 3D</span> <span class="map-north" id="map-north" title="ทิศของแผนที่">↑ N</span></span><div class="map-switch" role="group" aria-label="มุมมองแผนที่"><button type="button" id="mode-2d" aria-pressed="false">2D</button><button type="button" id="mode-3d" aria-pressed="true">3D</button></div><button type="button" id="gps-follow" aria-pressed="false"><span aria-hidden="true">◎</span> ติดตาม GPS</button><span id="gps-live-status" role="status" hidden></span><div id="map-3d-control" role="group" aria-label="หมุนมุมมองสามมิติ" hidden><button type="button" id="rotate-left" aria-label="หมุนซ้าย 30 องศา">↶</button><button type="button" id="rotate-right" aria-label="หมุนขวา 30 องศา">↷</button><button type="button" id="reset-bearing" aria-label="ปรับทิศเหนือ">N</button></div></div><div class="map-controls"><button id="zoom-in" aria-label="ซูมเข้า">+</button><button id="zoom-out" aria-label="ซูมออก">−</button><button id="map-gps" aria-label="ตำแหน่งปัจจุบัน">◎</button></div><div class="map-legend"><span><i style="--dot:#e78324"></i>จุดอาคาร</span><span><i style="--dot:#273e68"></i>จุดเริ่มต้น</span><span><i style="--dot:#236ecc"></i>GPS ของคุณ</span></div><div class="map-bottom"><span id="scale-info"></span><span id="map-raster-credit">© <a target="_blank" rel="noopener" href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors</span><span id="map-gl-credit" hidden><a href="https://openfreemap.org/" target="_blank" rel="noopener">OpenFreeMap</a> · © <a href="https://openmaptiles.org/" target="_blank" rel="noopener">OpenMapTiles</a> · © <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a></span></div><div id="map-3d-notice" role="status" hidden><span id="map-3d-message"></span><button type="button" id="map-3d-retry" hidden>ลองอีกครั้ง</button></div><div id="map-fallback" class="map-fallback" hidden>โหลดแผนที่ OpenStreetMap ไม่ได้ · แสดงหมุดตามข้อมูลพิกัดที่มี</div></div></div>
 <div id="navigation" class="navigation">
 <div class="empty-nav" id="empty-nav"><div class="empty-route-icon">⌖</div><div><strong>พร้อมออกเดินทาง</strong><p>เลือกห้องเรียนหรืออาคารจากรายการเพื่อเริ่มนำทาง</p></div></div>
 <div id="route-panel" hidden>
@@ -400,7 +420,7 @@ footer{max-width:100%;margin-top:15px}
 <section class="admin-section"><h3>เพิ่มหรือแก้ไขอาคารและพิกัด</h3><form id="building-form"><label>เลือกอาคาร<select id="admin-building"></select></label><div class="form-grid"><label>รหัสอาคาร<input id="admin-id" required placeholder="B59"></label><label>ชื่อสถานที่<input id="admin-name" required></label><label>ประเภท<select id="admin-cat"><option value="learn">อาคารเรียน</option><option value="office">สำนักงาน</option><option value="food">อาหาร/บริการ</option><option value="dorm">หอพัก</option><option value="sport">กีฬา</option></select></label><label>คำค้นเพิ่มเติม<input id="admin-alias"></label><label>ละติจูด<input id="admin-lat" type="number" step="any" readonly></label><label>ลองจิจูด<input id="admin-lng" type="number" step="any" readonly></label></div><div class="form-grid"><label>รหัสทีมสำรวจ<input id="survey-team" required placeholder="เช่น ทีม 1"></label><label>จุดสังเกตทางเข้า<input id="survey-entrance" required placeholder="เช่น ประตูหน้า ป้ายอาคาร"></label></div><label>หมายเหตุ (ถ้ามี)<input id="admin-note" placeholder="เช่น ทางเข้าที่ใช้จริง"></label><p id="survey-reading" class="muted-tip" aria-live="polite"></p><label class="check-label"><input type="checkbox" id="survey-confirm" required> ยืนอยู่ที่ทางเข้าอาคารจริงและตรวจสอบชื่ออาคารแล้ว</label><div class="row-buttons"><button type="button" id="survey-gps" class="secondary">◎ บันทึกพิกัดปัจจุบัน</button><button class="primary" type="submit">บันทึกอาคาร</button></div></form></section>
 <section class="admin-section"><h3>เพิ่มหรือแก้ไขห้องเรียน</h3><form id="room-form"><label>เลือกห้อง<select id="admin-room"></select></label><div class="form-grid"><label>หมายเลขห้อง<input id="room-code" required placeholder="เช่น IT201"></label><label>ชั้น<input id="room-floor" required placeholder="2"></label><label>ชื่อห้อง<input id="room-name" required></label><label>อาคาร<select id="room-building"></select></label></div><label>แหล่งอ้างอิง (URL ถ้ามี)<input type="url" id="room-source"></label><label class="check-label"><input type="checkbox" id="room-checked"> ตรวจสอบเลขห้องและชั้นจากป้ายจริงแล้ว</label><button class="primary" type="submit">บันทึกห้องเรียน</button></form></section>
 <div class="row-buttons"><button id="export-data" class="secondary">ส่งออก JSON</button><label class="secondary upload-btn">รวมข้อมูล JSON<input type="file" id="import-data" accept=".json,application/json"></label><button id="reset-data" class="danger">คืนข้อมูลตั้งต้น</button></div><button class="primary" id="publish-data">ดาวน์โหลดเว็บไซต์พร้อมชุดข้อมูลที่รวมแล้ว</button><p id="admin-status" class="status-text" aria-live="polite"></p></dialog>
-<dialog id="about-dialog" class="modal"><div class="modal-header"><h2>แหล่งข้อมูลและการใช้งาน</h2><button class="close" data-close="about-dialog" aria-label="ปิด">×</button></div><p>VRU Smart Way เป็นเว็บไซต์ต้นแบบโครงการนักศึกษา ออกแบบเพื่อค้นหาห้องตามเลขในตารางเรียน ไม่ใช่เว็บไซต์ทางการของมหาวิทยาลัย</p><ul><li>แผนที่พื้นหลังจาก OpenStreetMap ไม่ฝังหน้าหรือเรียกบริการ VRU Map</li><li><strong>พิกัดสีส้ม:</strong> ใช้พิกัดอ้างอิง 58 จุดจากต้นแบบเดิมที่อ้างอิง VRU Map เพื่อทดลองนำทาง ยังไม่ได้สำรวจและยืนยันทางเข้าจริง</li><li><strong>พิกัดสีน้ำเงิน:</strong> ทีมโครงการลงพื้นที่บันทึก GPS ที่ทางเข้าอาคาร พร้อมความแม่นยำ วันเวลา รหัสทีมและจุดสังเกต แล้วจึงแทนที่ค่าอ้างอิงเดิม</li><li>รายการห้องเรียนและจุดติดต่อจากต้นแบบเดิมและข้อมูลทีมโครงการ ต้องยืนยันหมายเลขห้อง ชั้นและชื่อกับป้ายจริง</li><li>การคำนวณเส้นทางเดินเท้าและรถยนต์ใช้บริการ OSRM จากข้อมูล OpenStreetMap โดยโหมดรถยนต์ใช้ข้อจำกัด One Way ที่มีอยู่ในข้อมูลเท่านั้น โปรดปฏิบัติตามป้ายและเจ้าหน้าที่จราจรจริงเสมอ ถนนหรือทางเข้าที่ยังไม่ได้สำรวจอาจคลาดเคลื่อน เส้นทางรถสิ้นสุดบนถนนใกล้อาคาร ไม่ใช่ห้องเรียนหรือที่จอดที่ยืนยันแล้ว จอดรถก่อนใช้งาน GPS ของผู้ใช้จะใช้เมื่อได้รับอนุญาตเท่านั้น และพิกัดเริ่มต้นและปลายทางจะส่งไปยังบริการคำนวณเส้นทางภายนอก <a href="https://routing.openstreetmap.de/about.html" target="_blank" rel="noopener">ข้อมูลบริการ</a> · <a href="https://www.openstreetmap.org/fixthemap" target="_blank" rel="noopener">แจ้งแก้ไขแผนที่</a></li><li>ข้อมูลสำรวจอยู่ในเครื่องจนกว่าจะส่งออก JSON รวมข้อมูลและอัปโหลดไฟล์เว็บไซต์ที่ปรับปรุงแล้ว ไม่มีฐานข้อมูลกลางหรือระบบยืนยันตัวตน</li></ul></dialog>
+<dialog id="about-dialog" class="modal"><div class="modal-header"><h2>แหล่งข้อมูลและการใช้งาน</h2><button class="close" data-close="about-dialog" aria-label="ปิด">×</button></div><p>VRU Smart Way เป็นเว็บไซต์ต้นแบบโครงการนักศึกษา ออกแบบเพื่อค้นหาห้องตามเลขในตารางเรียน ไม่ใช่เว็บไซต์ทางการของมหาวิทยาลัย</p><ul><li>แผนที่พื้นหลัง 2D จาก OpenStreetMap และแผนที่อาคาร 3D จาก OpenFreeMap (ข้อมูล OpenStreetMap/OpenMapTiles) ใช้ MapLibre GL JS ไม่ฝังหรือเรียกหน้า VRU Map</li><li>มุมมอง 3D แสดงรูปทรงและความสูงจากข้อมูลแผนที่สาธารณะ ซึ่งบางอาคารไม่มีข้อมูลหรือใช้ความสูงโดยประมาณ ไม่ใช่โมเดลสำรวจจริงหรือระบบนำทางภายในอาคาร</li><li><strong>พิกัดสีส้ม:</strong> ใช้พิกัดอ้างอิง 58 จุดจากต้นแบบเดิมที่อ้างอิง VRU Map เพื่อทดลองนำทาง ยังไม่ได้สำรวจและยืนยันทางเข้าจริง</li><li><strong>พิกัดสีน้ำเงิน:</strong> ทีมโครงการลงพื้นที่บันทึก GPS ที่ทางเข้าอาคาร พร้อมความแม่นยำ วันเวลา รหัสทีมและจุดสังเกต แล้วจึงแทนที่ค่าอ้างอิงเดิม</li><li>รายการห้องเรียนและจุดติดต่อจากต้นแบบเดิมและข้อมูลทีมโครงการ ต้องยืนยันหมายเลขห้อง ชั้นและชื่อกับป้ายจริง</li><li>การคำนวณเส้นทางเดินเท้าและรถยนต์ใช้บริการ OSRM จากข้อมูล OpenStreetMap โดยโหมดรถยนต์ใช้ข้อจำกัด One Way ที่มีอยู่ในข้อมูลเท่านั้น โปรดปฏิบัติตามป้ายและเจ้าหน้าที่จราจรจริงเสมอ ถนนหรือทางเข้าที่ยังไม่ได้สำรวจอาจคลาดเคลื่อน เส้นทางรถสิ้นสุดบนถนนใกล้อาคาร ไม่ใช่ห้องเรียนหรือที่จอดที่ยืนยันแล้ว จอดรถก่อนใช้งาน GPS ของผู้ใช้จะใช้เมื่อได้รับอนุญาตเท่านั้น และพิกัดเริ่มต้นและปลายทางจะส่งไปยังบริการคำนวณเส้นทางภายนอก <a href="https://routing.openstreetmap.de/about.html" target="_blank" rel="noopener">ข้อมูลบริการ</a> · <a href="https://www.openstreetmap.org/fixthemap" target="_blank" rel="noopener">แจ้งแก้ไขแผนที่</a></li><li>ข้อมูลสำรวจอยู่ในเครื่องจนกว่าจะส่งออก JSON รวมข้อมูลและอัปโหลดไฟล์เว็บไซต์ที่ปรับปรุงแล้ว ไม่มีฐานข้อมูลกลางหรือระบบยืนยันตัวตน</li></ul></dialog>
 <div id="toast" class="toast" hidden role="status"></div>
 
 <script>window.VRU_REFERENCE = {"B01":{"lat":14.133397466678472,"lng":100.61679130159952},"B02":{"lat":14.133258274921008,"lng":100.61551223111131},"B03":{"lat":14.134597163624013,"lng":100.61752594803764},"B04":{"lat":14.135184989880104,"lng":100.61737037993734},"B05":{"lat":14.13455554757654,"lng":100.6166944632823},"B06":{"lat":14.134541,"lng":100.616322},"B07":{"lat":14.134567736643172,"lng":100.61600741342808},"B08":{"lat":14.134505312521508,"lng":100.61547901826519},"B09":{"lat":14.133818792425027,"lng":100.6148105409193},"B10":{"lat":14.133328429376652,"lng":100.61480465093804},"B11":{"lat":14.132844719756545,"lng":100.61482930683772},"B12":{"lat":14.132213834959948,"lng":100.61647890342068},"B13":{"lat":14.132235487115697,"lng":100.61536091285976},"B14":{"lat":14.132322209978879,"lng":100.61462061769859},"B15":{"lat":14.132352830734915,"lng":100.6138774436595},"B16":{"lat":14.132731353004175,"lng":100.61421765570827},"B17":{"lat":14.132905621659678,"lng":100.61365975624697},"B18":{"lat":14.13303184399615,"lng":100.61422111393182},"B19":{"lat":14.133654787984478,"lng":100.61430292130588},"B20":{"lat":14.133880972219217,"lng":100.61403042780074},"B21":{"lat":14.13402480330685,"lng":100.61424892238539},"B22":{"lat":14.134176367150264,"lng":100.61441159718562},"B23":{"lat":14.134564555728428,"lng":100.61505910670776},"B24":{"lat":14.13453702902237,"lng":100.6147432372975},"B25":{"lat":14.134578410756676,"lng":100.61444546980744},"B26":{"lat":14.134540707399877,"lng":100.61423589460838},"B27":{"lat":14.134491968905001,"lng":100.61395045507717},"B28":{"lat":14.134647380297018,"lng":100.61367544688822},"B29":{"lat":14.13498930905594,"lng":100.61272203836192},"B30":{"lat":14.134275109546135,"lng":100.6132697475678},"B31":{"lat":14.133368279054636,"lng":100.61338494276046},"B32":{"lat":14.132952032602624,"lng":100.61270939782261},"B33":{"lat":14.132277084801787,"lng":100.6132256512606},"B34":{"lat":14.132277084801787,"lng":100.6132256512606},"B35":{"lat":14.13268427658007,"lng":100.61171183987307},"B36":{"lat":14.133853740679143,"lng":100.61182218385396},"B37":{"lat":14.134512529366155,"lng":100.61086611402999},"B38":{"lat":14.134114462973214,"lng":100.61082213256215},"B39":{"lat":14.134076187321346,"lng":100.61027969445136},"B40":{"lat":14.13348101829283,"lng":100.6105210833729},"B41":{"lat":14.133264497823934,"lng":100.61085919178126},"B42":{"lat":14.132553071974634,"lng":100.61028185575779},"B43":{"lat":14.133085094992731,"lng":100.6091877879836},"B44":{"lat":14.133094374452943,"lng":100.60859131371602},"B45":{"lat":14.133465552550982,"lng":100.60891347361456},"B46":{"lat":14.133477925143824,"lng":100.60836484487648},"B47":{"lat":14.13364186193544,"lng":100.6085849343121},"B48":{"lat":14.133827450613612,"lng":100.60862959013961},"B49":{"lat":14.133091281300693,"lng":100.6078736307483},"B50":{"lat":14.13328305672956,"lng":100.60780664700702},"B51":{"lat":14.133515042919427,"lng":100.60782259551685},"B52":{"lat":14.13374084258376,"lng":100.6078640616424},"B53":{"lat":14.134442577559449,"lng":100.6089976513036},"B54":{"lat":14.134961957934609,"lng":100.60912740906352},"B55":{"lat":14.13473171730134,"lng":100.60841512172158},"B56":{"lat":14.134953926288528,"lng":100.60812247653459},"B57":{"lat":14.133376639674356,"lng":100.60701347010095},"B58":{"lat":14.135277,"lng":100.615063}};</script>
@@ -3129,8 +3149,102 @@ let center=[14.1338,100.6123],zoom=17,map=$('map-area'),tiles=$('map-tiles'),mar
 function world(lat,lng,z){const n=256*2**z,cl=Math.max(-85.051128,Math.min(85.051128,lat)),rad=cl*Math.PI/180;return[(lng+180)/360*n,(1-Math.asinh(Math.tan(rad))/Math.PI)/2*n]}
 function unworld(x,y,z){const n=256*2**z;return[Math.atan(Math.sinh(Math.PI*(1-2*y/n)))*180/Math.PI,x/n*360-180]}
 let view3D=true;
-const PITCH=49*Math.PI/180,MAP_SCALE=1.10;
-function camera(h){return {pitch:view3D?PITCH:0,scale:view3D?MAP_SCALE:1,distance:Math.max(850,h*2.05)}}
+const MAPLIBRE_VERSION='4.7.1',GL_STYLE='https://tiles.openfreemap.org/styles/bright',GL_SOURCE='https://tiles.openfreemap.org/planet';
+let glMap=null,glReady=false,glLoading=false,glAttempt=0,glRuntime=null,glDrawFrame=0,glTimeout=null;
+function glActive(){return view3D&&glReady&&!!glMap}
+function camera(h){return {pitch:0,scale:1,distance:Math.max(850,h*2.05)}}
+function notice3D(message='',retry=false){
+ $('map-3d-message').textContent=message;$('map-3d-notice').hidden=!message;$('map-3d-retry').hidden=!retry;
+}
+function ui3D(){
+ map.dataset.mode=view3D?'3d':'2d';
+ $('mode-2d').setAttribute('aria-pressed',String(!view3D));$('mode-3d').setAttribute('aria-pressed',String(view3D));
+ $('map-mode-label').textContent=glActive()?'อาคาร 3D':view3D?'กำลังโหลด 3D':'มุมมอง 2D';
+ map.dataset.renderer=glActive()?'gl':view3D?'loading':'raster';
+ $('map-3d-control').hidden=!glActive();$('map-gl-credit').hidden=!glActive();$('map-raster-credit').hidden=glActive();
+ if(!glActive())$('map-north').textContent='↑ N';
+}
+function loadMapLibre(){
+ if(window.maplibregl)return Promise.resolve(window.maplibregl);
+ if(glRuntime)return glRuntime;
+ glRuntime=new Promise((resolve,reject)=>{
+   const base='https://unpkg.com/maplibre-gl@'+MAPLIBRE_VERSION+'/dist/maplibre-gl';
+   let link=document.getElementById('vru-maplibre-css');
+   if(!link){link=document.createElement('link');link.id='vru-maplibre-css';link.rel='stylesheet';link.href=base+'.css';document.head.appendChild(link)}
+   const tag=document.createElement('script');tag.src=base+'.js';tag.async=true;
+   let settled=false;const finish=(err)=>{if(settled)return;settled=true;clearTimeout(timer);if(err){tag.remove();reject(err)}else resolve(window.maplibregl)};
+   const timer=setTimeout(()=>finish(new Error('timeout')),12000);
+   tag.onload=()=>finish(window.maplibregl?null:new Error('runtime'));
+   tag.onerror=()=>finish(new Error('network'));document.head.appendChild(tag);
+ }).catch(error=>{glRuntime=null;throw error});
+ return glRuntime;
+}
+function glFail(attempt,error){
+ if(attempt!==glAttempt)return;
+ clearTimeout(glTimeout);glLoading=false;glReady=false;view3D=false;
+ if(glMap){try{glMap.remove()}catch{}glMap=null}
+ $('map-gl').replaceChildren();ui3D();notice3D('3D ยังโหลดไม่ได้ แสดงแผนที่ 2D แทน (ตรวจอินเทอร์เน็ตหรือการรองรับ WebGL)',true);renderMap();
+ console.warn('VRU Smart Way 3D:',error);
+}
+function scheduleGlOverlay(){
+ if(!glDrawFrame)glDrawFrame=requestAnimationFrame(()=>{glDrawFrame=0;if(glActive()&&map.clientWidth&&map.clientHeight)renderOverlay(map.clientWidth,map.clientHeight)});
+}
+function syncGlPosition(){
+ if(!glMap)return;const c=glMap.getCenter();center=[c.lat,c.lng];zoom=Math.max(3,Math.min(19,Math.round(glMap.getZoom()+1)));
+ const b=Math.round(((glMap.getBearing()%360)+360)%360);$('map-north').textContent=b===0?'↑ N':'N '+b+'°';
+}
+function syncGlCamera(){
+ if(!glActive())return;
+ const target=[...center],targetLegacy=zoom;
+ glMap.resize();const c=glMap.getCenter();const z=glMap.getZoom();
+ const targetZoom=Math.max(2,Math.min(18,targetLegacy-1));
+ if(Math.abs(c.lat-target[0])>0.0000001||Math.abs(c.lng-target[1])>0.0000001||Math.abs(Math.round(z+1)-targetLegacy)>=1){
+   glMap.jumpTo({center:[target[1],target[0]],zoom:targetZoom});
+ }
+}
+async function startGl(){
+ if(!view3D||glLoading||glReady||document.body.dataset.screen!=='map'||!map.clientWidth||!map.clientHeight)return;
+ const attempt=++glAttempt;glLoading=true;ui3D();notice3D('กำลังโหลดอาคาร 3D จากแผนที่สาธารณะ…');
+ try{
+  const runtime=await loadMapLibre();
+  if(attempt!==glAttempt)return;if(!view3D){glLoading=false;return}
+  glMap=new runtime.Map({container:'map-gl',style:GL_STYLE,center:[center[1],center[0]],zoom:Math.max(2,Math.min(18,zoom-1)),pitch:58,bearing:-24,minZoom:2,maxZoom:18,maxPitch:70,attributionControl:false,antialias:true,dragRotate:true,touchPitch:true,keyboard:true,renderWorldCopies:false});
+  glTimeout=setTimeout(()=>glFail(attempt,new Error('style timeout')),22000);
+  glMap.on('error',e=>{if(attempt!==glAttempt)return;if(!glReady&&!glMap?.isStyleLoaded())console.warn('3D map loading:',e.error)});
+  glMap.on('load',()=>{
+   if(attempt!==glAttempt||!glMap)return;
+   try{
+    const st=glMap.getStyle(),label=st.layers.find(x=>x.type==='symbol'&&x.layout?.['text-field'])?.id;
+    // Avoid drawing a second extrusion if the provider style already contains one.
+    for(const l of st.layers.filter(x=>x.type==='fill-extrusion'&&x['source-layer']==='building'))glMap.setLayoutProperty(l.id,'visibility','none');
+    glMap.addSource('vru-building-vector',{type:'vector',url:GL_SOURCE,attribution:'OpenFreeMap · © OpenMapTiles · © OpenStreetMap'});
+    const height=['max',0,['to-number',['get','render_height'],0]];
+    const base=['min',height,['max',0,['to-number',['get','render_min_height'],0]]];
+    glMap.addLayer({id:'vru-buildings-3d',type:'fill-extrusion',source:'vru-building-vector','source-layer':'building',minzoom:14,filter:['!=',['get','hide_3d'],true],paint:{'fill-extrusion-color':['interpolate',['linear'],height,0,'#e2dded',12,'#c1afd9',30,'#a890c5',60,'#8769af'],'fill-extrusion-height':height,'fill-extrusion-base':base,'fill-extrusion-opacity':0.94}},label);
+    clearTimeout(glTimeout);glLoading=false;glReady=true;
+    glMap.getCanvas().addEventListener('webglcontextlost',()=>glFail(attempt,new Error('WebGL context lost')),{once:true});
+    if(view3D){ui3D();notice3D();syncGlCamera();renderMap()}
+   }catch(error){glFail(attempt,error)}
+  });
+  glMap.on('movestart',e=>{if(e.originalEvent&&walkingActive)walkingFollow=false});
+  glMap.on('move',()=>{if(glActive()){syncGlPosition();scheduleGlOverlay()}});
+  glMap.on('resize',()=>{if(glActive())scheduleGlOverlay()});
+  glMap.on('idle',()=>{
+    if(!glActive())return;
+    if(glMap.getZoom()<15){$('scale-info').textContent='ซูมเข้าเพื่อเห็นอาคาร 3D';return}
+    try{const buildings3d=glMap.queryRenderedFeatures({layers:['vru-buildings-3d']});if(!buildings3d.length)$('scale-info').textContent='บริเวณนี้ยังไม่มีรูปทรงอาคาร 3D';}catch{}
+  });
+ }catch(error){glFail(attempt,error)}
+}
+function stopGlPending(){
+ if(!glLoading)return;++glAttempt;clearTimeout(glTimeout);glLoading=false;
+ if(glMap){try{glMap.remove()}catch{}glMap=null}glReady=false;$('map-gl').replaceChildren();
+}
+function rotateGl(deg){if(glActive()){if(walkingActive)walkingFollow=false;glMap.easeTo({bearing:glMap.getBearing()+deg,duration:250})}}
+$('rotate-left').onclick=()=>rotateGl(-30);$('rotate-right').onclick=()=>rotateGl(30);
+$('reset-bearing').onclick=()=>{if(glActive())glMap.easeTo({bearing:0,duration:250})};
+$('map-3d-retry').onclick=()=>setMapMode(true);
+
 function projectOffset(dx,dy,w,h,cam=camera(h)){
  const si=Math.sin(cam.pitch),co=Math.cos(cam.pitch),s=cam.scale;
  const den=1-dy*s*si/cam.distance;if(den<.06)return null;
@@ -3141,7 +3255,7 @@ function unprojectOffset(x,y,w,h,cam=camera(h)){
  const dy=sy/(cam.scale*(co+sy*si/cam.distance));
  return[sx*(1-dy*cam.scale*si/cam.distance)/cam.scale,dy];
 }
-function screen(lat,lng){const [cx,cy]=world(...center,zoom),[x,y]=world(lat,lng,zoom);return projectOffset(x-cx,y-cy,map.clientWidth,map.clientHeight)}
+function screen(lat,lng){if(glActive()){const p=glMap.project([lng,lat]);return Number.isFinite(p.x)&&Number.isFinite(p.y)?[p.x,p.y]:null}const [cx,cy]=world(...center,zoom),[x,y]=world(lat,lng,zoom);return projectOffset(x-cx,y-cy,map.clientWidth,map.clientHeight)}
 function fitPoints(points){
  if(!points.length)return;const lats=points.map(p=>p[0]),lngs=points.map(p=>p[1]);center=[(Math.min(...lats)+Math.max(...lats))/2,(Math.min(...lngs)+Math.max(...lngs))/2];
  const w=map.clientWidth||700,h=map.clientHeight||350,marginX=Math.min(48,w*.14),marginY=Math.min(65,h*.19);
@@ -3156,20 +3270,26 @@ function addMark(b,extra,text,label){
  const p=pointOf(b);if(!p)return;let xy=screen(p.lat,p.lng);if(!xy)return;let [x,y]=xy,w=map.clientWidth,h=map.clientHeight;if(x< -20||x>w+20||y< -20||y>h+20)return;
  let el=document.createElement('button');el.className='mark '+(b.category||'')+' '+extra+' '+(p.reference?'reference-pin':b.kind==='gps'?'':'verified-pin');el.style.left=x+'px';el.style.top=y+'px';el.textContent=text||'';
  if(b.kind==='gps'&&gpsWatchId!==null&&Number.isFinite(b.heading)){
-  const rad=b.heading*Math.PI/180,c=world(b.lat,b.lng,zoom),o=world(...center,zoom);
-  const target=projectOffset(c[0]-o[0]+Math.sin(rad)*15,c[1]-o[1]-Math.cos(rad)*15,w,h);
+  const rad=b.heading*Math.PI/180;
+  const target=screen(b.lat+Math.cos(rad)*0.00015,b.lng+Math.sin(rad)*0.00015/Math.max(.01,Math.cos(b.lat*Math.PI/180)));
   if(target){const a=document.createElement('span');a.className='gps-arrow';a.style.transform='rotate('+Math.atan2(target[0]-x,y-target[1])*180/Math.PI+'deg)';a.setAttribute('aria-hidden','true');el.classList.add('has-heading');el.appendChild(a)}
  }
  el.title=b.name;el.setAttribute('aria-label',el.title);if(b.id)el.addEventListener('click',e=>{e.stopPropagation();selectKey(keyFor(b,null),false)});else el.addEventListener('click',()=>toast(b.name));markers.appendChild(el);if(label){let l=document.createElement('div');l.className='mark-label';l.style.left=x+'px';l.style.top=(y-16)+'px';l.textContent=label;markers.appendChild(l)}
 }
 function renderMap(){
- const w=map.clientWidth,h=map.clientHeight;if(!w||!h)return;const [cx,cy]=world(...center,zoom),left=cx-w/2,top=cy-h/2,cam=camera(h);
- tiles.style.transform=view3D?'perspective('+cam.distance+'px) rotateX('+(cam.pitch*180/Math.PI)+'deg) scale('+cam.scale+')':'none';
+ const w=map.clientWidth,h=map.clientHeight;if(!w||!h)return;
+ if(view3D&&!glReady)startGl();
+ if(glActive()){syncGlCamera();$('map-fallback').hidden=true;renderOverlay(w,h);return}
+ const [cx,cy]=world(...center,zoom),left=cx-w/2,top=cy-h/2,cam=camera(h);
+ tiles.style.transform='none';
  const corners=[[0,0],[w,0],[0,h],[w,h]].map(p=>unprojectOffset(...p,w,h,cam));
  let x0=Math.floor((cx+Math.min(...corners.map(p=>p[0])))/256),x1=Math.floor((cx+Math.max(...corners.map(p=>p[0])))/256),y0=Math.floor((cy+Math.min(...corners.map(p=>p[1])))/256),y1=Math.floor((cy+Math.max(...corners.map(p=>p[1])))/256);
  let key=[zoom,x0,x1,y0,y1].join(':');if(key!==tileKey){tileKey=key;tileFailures=0;$('map-fallback').hidden=true;tiles.replaceChildren();let max=2**zoom;for(let y=y0;y<=y1;y++)for(let x=x0;x<=x1;x++){if(y<0||y>=max)continue;let img=new Image();img.className='tile';img.alt='';img.draggable=false;img.dataset.tx=x;img.dataset.ty=y;img.src='https://tile.openstreetmap.org/'+zoom+'/'+((x%max+max)%max)+'/'+y+'.png';img.onerror=()=>{img.style.visibility='hidden';if(tileKey===key&&++tileFailures>=2)$('map-fallback').hidden=false};tiles.appendChild(img)}}
  qsa('.tile',tiles).forEach(img=>{img.style.left=Math.round(+img.dataset.tx*256-left)+'px';img.style.top=Math.round(+img.dataset.ty*256-top)+'px'});
- const dpr=Math.min(2,devicePixelRatio||1);canvas.width=w*dpr;canvas.height=h*dpr;canvas.style.width=w+'px';canvas.style.height=h+'px';const ctx=canvas.getContext('2d');ctx.scale(dpr,dpr);
+ renderOverlay(w,h);
+}
+function renderOverlay(w,h){
+ const dpr=Math.min(2,devicePixelRatio||1);canvas.width=Math.round(w*dpr);canvas.height=Math.round(h*dpr);canvas.style.width=w+'px';canvas.style.height=h+'px';const ctx=canvas.getContext('2d');ctx.scale(dpr,dpr);
  if(route&&route.points.length){
   ctx.lineCap='round';ctx.lineJoin='round';const projected=route.points.map(p=>screen(...p));
   const draw=(stroke,line)=>{ctx.beginPath();let started=false;for(const a of projected){if(!a){started=false;continue}started?ctx.lineTo(...a):ctx.moveTo(...a);started=true}ctx.strokeStyle=stroke;ctx.lineWidth=line;ctx.stroke()};
@@ -3189,20 +3309,32 @@ function renderMap(){
  const matched=searchMatches($('search').value),filtered=matched.bs;
  const visibleIds=new Set((document.body.dataset.screen==='map'&&!selected?buildings:filtered).map(b=>b.id));if(currentTab==='room'||clean($('search').value)){matched.rs.forEach(r=>visibleIds.add(r.building));}
  let list=buildings.filter(b=>positioned(b)&&(visibleIds.has(b.id)||selected?.b.id===b.id||origin?.id===b.id));
- for(const b of list){if(selected?.b.id===b.id||origin?.id===b.id)continue;addMark(b,'','','')}
+ const ordinary=list.filter(b=>selected?.b.id!==b.id&&origin?.id!==b.id);
+ // Group crowded markers in 3D overview. Selecting a group zooms in; actual point locations remain unchanged.
+ if(glActive()&&glMap.getZoom()<17.25){
+  const groups=new Map(),cell=32;
+  for(const b of ordinary){const p=pointOf(b),xy=screen(p.lat,p.lng);if(!xy||xy[0]<-20||xy[0]>w+20||xy[1]<-20||xy[1]>h+20)continue;
+   const k=Math.round(xy[0]/cell)+':'+Math.round(xy[1]/cell);if(!groups.has(k))groups.set(k,[]);groups.get(k).push(b)}
+  for(const group of groups.values()){
+   if(group.length===1){addMark(group[0],'','','');continue}
+   const ps=group.map(pointOf),lat=ps.reduce((a,p)=>a+p.lat,0)/ps.length,lng=ps.reduce((a,p)=>a+p.lng,0)/ps.length,xy=screen(lat,lng);if(!xy)continue;
+   const el=document.createElement('button');el.className='mark cluster';el.style.left=xy[0]+'px';el.style.top=xy[1]+'px';el.textContent=group.length;el.title='ซูมดู '+group.length+' จุด';el.setAttribute('aria-label',el.title);
+   el.onclick=e=>{e.stopPropagation();if(walkingActive)walkingFollow=false;glMap.easeTo({center:[lng,lat],zoom:Math.min(18,glMap.getZoom()+1.3),duration:300})};markers.appendChild(el)
+  }
+ }else for(const b of ordinary)addMark(b,'','','');
  if(origin?.kind==='building'){const b=getB(origin.id);if(positioned(b))addMark(b,'origin','A','เริ่มต้น')}
  if(selected&&positioned(selected.b))addMark(selected.b,'selected','B','ปลายทาง');
  if(userGPS)addMark(userGPS,'gps','',gpsWatchId!==null?'ตำแหน่ง GPS สด':'ตำแหน่งล่าสุด');
- let meterPerPx=Math.cos(center[0]*Math.PI/180)*2*Math.PI*6378137/(256*2**zoom);$('scale-info').textContent=view3D?'มุมเอียง · ทิศเหนือด้านบน':'≈ '+formatM(meterPerPx*100)+' / 100 px';
+ let meterPerPx=Math.cos(center[0]*Math.PI/180)*2*Math.PI*6378137/(256*2**zoom);$('scale-info').textContent=glActive()?(glMap.getZoom()<15?'ซูมเข้าเพื่อเห็นอาคาร 3D':'อาคารจากข้อมูลแผนที่ · หมุนด้วย ↶ ↷'):'≈ '+formatM(meterPerPx*100)+' / 100 px';
 }
 function scheduleMap(){if(!mapFrame)mapFrame=requestAnimationFrame(()=>{mapFrame=0;renderMap()})}
-map.addEventListener('pointerdown',e=>{if(e.target.closest('button')||e.target.closest('a'))return;if(walkingActive)walkingFollow=false;const rect=map.getBoundingClientRect();drag={x:e.clientX-rect.left,y:e.clientY-rect.top,c:world(...center,zoom)};map.setPointerCapture(e.pointerId);map.classList.add('dragging')});
+map.addEventListener('pointerdown',e=>{if(glActive()||e.target.closest('button')||e.target.closest('a'))return;if(walkingActive)walkingFollow=false;const rect=map.getBoundingClientRect();drag={x:e.clientX-rect.left,y:e.clientY-rect.top,c:world(...center,zoom)};map.setPointerCapture(e.pointerId);map.classList.add('dragging')});
 map.addEventListener('pointermove',e=>{if(!drag)return;const rect=map.getBoundingClientRect(),w=map.clientWidth,h=map.clientHeight,a=unprojectOffset(drag.x,drag.y,w,h),b=unprojectOffset(e.clientX-rect.left,e.clientY-rect.top,w,h);center=unworld(drag.c[0]-(b[0]-a[0]),drag.c[1]-(b[1]-a[1]),zoom);scheduleMap()});
 ['pointerup','pointercancel'].forEach(k=>map.addEventListener(k,()=>{drag=null;map.classList.remove('dragging')}));
-map.addEventListener('wheel',e=>{if(!e.ctrlKey)return;e.preventDefault();zoom=Math.max(3,Math.min(19,zoom+(e.deltaY<0?1:-1)));renderMap()},{passive:false});
-$('zoom-in').onclick=()=>{zoom=Math.min(19,zoom+1);renderMap()};$('zoom-out').onclick=()=>{zoom=Math.max(3,zoom-1);renderMap()};$('fit').onclick=()=>{if(walkingActive)walkingFollow=false;selected?fitJourney():fitCampus()};
+map.addEventListener('wheel',e=>{if(glActive()||!e.ctrlKey)return;e.preventDefault();zoom=Math.max(3,Math.min(19,zoom+(e.deltaY<0?1:-1)));renderMap()},{passive:false});
+$('zoom-in').onclick=()=>{if(glActive()){if(walkingActive)walkingFollow=false;glMap.zoomIn({duration:200});return}zoom=Math.min(19,zoom+1);renderMap()};$('zoom-out').onclick=()=>{if(glActive()){if(walkingActive)walkingFollow=false;glMap.zoomOut({duration:200});return}zoom=Math.max(3,zoom-1);renderMap()};$('fit').onclick=()=>{if(walkingActive)walkingFollow=false;selected?fitJourney():fitCampus()};
 function setMapMode(is3D){
- view3D=is3D;map.dataset.mode=is3D?'3d':'2d';$('mode-2d').setAttribute('aria-pressed',String(!is3D));$('mode-3d').setAttribute('aria-pressed',String(is3D));$('map-mode-label').textContent=is3D?'มุมมอง 3D':'มุมมอง 2D';
+ if(!is3D&&glActive())syncGlPosition();view3D=is3D;if(!is3D)stopGlPending();ui3D();notice3D();
  if(walkingActive&&walkingFollow&&userGPS){center=latLng(userGPS);renderMap()}else if(selected)fitJourney();else if(origin){center=latLng(origin);renderMap()}else fitCampus();
 }
 $('mode-2d').onclick=()=>setMapMode(false);$('mode-3d').onclick=()=>setMapMode(true);
@@ -3282,7 +3414,7 @@ $('qr-use').onclick=()=>{const b=parseOrigin($('qr-paste').value);if(!b){$('qr-s
 qsa('[data-close]').forEach(b=>b.onclick=()=>$(b.dataset.close).close());
 
 $('about').onclick=$('route-about').onclick=()=>showDialog($('about-dialog'));
-qs('.brand').href=originUrl;refreshSelects();setTabStyles();renderResults();updateNavigation();fitCampus();
+qs('.brand').href=originUrl;ui3D();refreshSelects();setTabStyles();renderResults();updateNavigation();fitCampus();
 const params=new URLSearchParams(location.search),from=params.get('from'),to=params.get('to'),room=params.get('room');if(from&&getB(from.toUpperCase()))chooseOrigin(getB(from.toUpperCase()),true);
 if(room&&getR(room))selectKey('room:'+room,false);else if(to&&getB(to.toUpperCase()))selectKey('building:'+to.toUpperCase(),false);
 })();
