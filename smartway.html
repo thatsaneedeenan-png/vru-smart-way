@@ -380,7 +380,22 @@ footer{max-width:100%;margin-top:15px}
 #map-area[data-renderer="gl"] #map-3d-notice{bottom:83px}
 #map-area[data-renderer="gl"] .map-north{font-size:11px}
 #map-area[data-renderer="gl"] .map-top{gap:5px}
-</style></head>
+</style>
+<style id="vru-poi-symbol-style">
+#map-area[data-renderer] .mark.poi-symbol:not(.selected):not(.origin):not(.gps):not(.cluster){width:32px;height:32px;border:2px solid #fff;border-radius:10px;display:grid;place-items:center;box-shadow:0 2px 7px #39304d40;z-index:3;color:var(--poi-fg);background:var(--poi-bg);padding:0;cursor:pointer}
+#map-area .mark.poi-shop{--poi-bg:#ffe9cb;--poi-fg:#8f5627}
+#map-area .mark.poi-bank{--poi-bg:#dceeff;--poi-fg:#305f8c}
+#map-area .mark.poi-sport{--poi-bg:#ddf1df;--poi-fg:#36704b}
+#map-area .mark.poi-symbol svg{width:20px;height:20px;pointer-events:none;display:block}
+#map-area .mark.poi-symbol:focus-visible{outline:3px solid #64509a;outline-offset:2px}
+#map-area .poi-leader{position:absolute;height:1.5px;background:#756885;transform-origin:0 50%;pointer-events:none;z-index:2}
+#map-area .map-legend .legend-model{display:none}
+#map-area[data-models-visible="true"] .map-legend .legend-model{display:flex}
+#map-area[data-models-visible="true"] .map-legend .legend-ordinary{display:none}
+#map-area .legend-model i{border-radius:2px;transform:rotate(-8deg)}
+#map-area .legend-poi svg{height:13px;width:13px;color:#7457a4}
+</style>
+</head>
 <body data-screen="search">
 <header class="topbar"><a class="brand" href="./" aria-label="หน้าหลัก VRU Smart Way"><div class="brandmark"><span>↗</span></div><div><strong>VRU <b>Smart Way</b></strong><small>ค้นหาห้องเรียนและอาคาร</small></div></a><nav aria-label="เมนูหลัก"><button class="nav-item active" data-view="search" aria-current="page"><b aria-hidden="true">⌕</b><span>ค้นหา</span></button><button class="nav-item" data-view="map"><b aria-hidden="true">⌖</b><span>แผนที่</span></button><button class="nav-item" data-view="saved"><b aria-hidden="true">♡</b><span>ที่บันทึก</span></button><button class="nav-item" data-view="qr"><b aria-hidden="true">▦</b><span>จุด QR</span></button></nav><div class="pilot">โครงการนักศึกษา</div></header>
 <main>
@@ -406,7 +421,7 @@ footer{max-width:100%;margin-top:15px}
 </div>
 <div class="map-panel panel">
 <div class="map-heading"><div><button id="back-search" class="back-search" hidden>‹ กลับไปค้นหา</button><h2 id="map-title">แผนที่เส้นทาง Smart Way</h2><p id="map-caption">แตะหมุดเพื่อดูสถานที่</p><p id="route-preview" class="route-preview" hidden role="status"></p></div><div class="map-head-actions"><button id="gps-hero" class="small-btn">◎ ใช้ GPS<small id="gps-hint" class="sr-only">GPS สำหรับจุดเริ่มต้น</small></button><button id="fit" class="small-btn">⊡ ภาพรวม</button></div></div>
-<div class="map-stage"><div class="walk-toolbar"><div class="walk-copy"><strong class="walk-project">VRU Smart Way · โครงการนักศึกษา</strong><div id="walk-status" role="status">เลือกจุดหมายเพื่อเริ่มเดินทาง</div></div><button id="walk-start" type="button" class="primary" aria-pressed="false" hidden>▶ เริ่มเดินทาง</button></div><div class="map-area" id="map-area" data-mode="3d" aria-label="แผนที่โต้ตอบของมหาวิทยาลัย"><div id="map-gl" aria-label="แผนที่อาคารสามมิติ"></div><div id="map-tiles" aria-hidden="true"></div><canvas id="route-layer" aria-hidden="true"></canvas><div id="map-markers"></div><div class="map-top"><span class="map-pill"><i></i> <span id="map-mode-label">กำลังโหลด 3D</span> <span class="map-north" id="map-north" title="ทิศของแผนที่">↑ N</span></span><div class="map-switch" role="group" aria-label="มุมมองแผนที่"><button type="button" id="mode-2d" aria-pressed="false">2D</button><button type="button" id="mode-3d" aria-pressed="true">3D</button></div><button type="button" id="gps-follow" aria-pressed="false"><span aria-hidden="true">◎</span> ติดตาม GPS</button><span id="gps-live-status" role="status" hidden></span><div id="map-3d-control" role="group" aria-label="หมุนมุมมองสามมิติ" hidden><button type="button" id="rotate-left" aria-label="หมุนซ้าย 30 องศา">↶</button><button type="button" id="rotate-right" aria-label="หมุนขวา 30 องศา">↷</button><button type="button" id="reset-bearing" aria-label="ปรับทิศเหนือ">N</button></div></div><div class="map-controls"><button id="zoom-in" aria-label="ซูมเข้า">+</button><button id="zoom-out" aria-label="ซูมออก">−</button><button id="map-gps" aria-label="ตำแหน่งปัจจุบัน">◎</button></div><div class="map-legend"><span><i style="--dot:#e78324"></i>จุดอาคาร</span><span><i style="--dot:#273e68"></i>จุดเริ่มต้น</span><span><i style="--dot:#236ecc"></i>GPS ของคุณ</span></div><div class="map-bottom"><span id="scale-info"></span><span id="map-raster-credit">© <a target="_blank" rel="noopener" href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors</span><span id="map-gl-credit" hidden><a href="https://openfreemap.org/" target="_blank" rel="noopener">OpenFreeMap</a> · © <a href="https://openmaptiles.org/" target="_blank" rel="noopener">OpenMapTiles</a> · © <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a></span></div><div id="map-3d-notice" role="status" hidden><span id="map-3d-message"></span><button type="button" id="map-3d-retry" hidden>ลองอีกครั้ง</button></div><div id="map-fallback" class="map-fallback" hidden>โหลดแผนที่ OpenStreetMap ไม่ได้ · แสดงหมุดตามข้อมูลพิกัดที่มี</div></div></div>
+<div class="map-stage"><div class="walk-toolbar"><div class="walk-copy"><strong class="walk-project">VRU Smart Way · โครงการนักศึกษา</strong><div id="walk-status" role="status">เลือกจุดหมายเพื่อเริ่มเดินทาง</div></div><button id="walk-start" type="button" class="primary" aria-pressed="false" hidden>▶ เริ่มเดินทาง</button></div><div class="map-area" id="map-area" data-mode="3d" aria-label="แผนที่โต้ตอบของมหาวิทยาลัย"><div id="map-gl" aria-label="แผนที่อาคารสามมิติ"></div><div id="map-tiles" aria-hidden="true"></div><canvas id="route-layer" aria-hidden="true"></canvas><div id="map-markers"></div><div class="map-top"><span class="map-pill"><i></i> <span id="map-mode-label">กำลังโหลด 3D</span> <span class="map-north" id="map-north" title="ทิศของแผนที่">↑ N</span></span><div class="map-switch" role="group" aria-label="มุมมองแผนที่"><button type="button" id="mode-2d" aria-pressed="false">2D</button><button type="button" id="mode-3d" aria-pressed="true">3D</button></div><button type="button" id="gps-follow" aria-pressed="false"><span aria-hidden="true">◎</span> ติดตาม GPS</button><span id="gps-live-status" role="status" hidden></span><div id="map-3d-control" role="group" aria-label="หมุนมุมมองสามมิติ" hidden><button type="button" id="rotate-left" aria-label="หมุนซ้าย 30 องศา">↶</button><button type="button" id="rotate-right" aria-label="หมุนขวา 30 องศา">↷</button><button type="button" id="reset-bearing" aria-label="ปรับทิศเหนือ">N</button></div></div><div class="map-controls"><button id="zoom-in" aria-label="ซูมเข้า">+</button><button id="zoom-out" aria-label="ซูมออก">−</button><button id="map-gps" aria-label="ตำแหน่งปัจจุบัน">◎</button></div><div class="map-legend"><span class="legend-ordinary"><i style="--dot:#e78324"></i>จุดอาคาร</span><span class="legend-model"><i style="--dot:#a594c9"></i>อาคารจำลอง</span><span class="legend-poi"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M12 3 21 12 12 21 3 12Z"/><circle cx="12" cy="12" r="2"/></svg>สถานที่</span><span><i style="--dot:#273e68"></i>จุดเริ่มต้น</span><span><i style="--dot:#236ecc"></i>GPS ของคุณ</span></div><div class="map-bottom"><span id="scale-info"></span><span id="map-raster-credit">© <a target="_blank" rel="noopener" href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors</span><span id="map-gl-credit" hidden><a href="https://openfreemap.org/" target="_blank" rel="noopener">OpenFreeMap</a> · © <a href="https://openmaptiles.org/" target="_blank" rel="noopener">OpenMapTiles</a> · © <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a></span></div><div id="map-3d-notice" role="status" hidden><span id="map-3d-message"></span><button type="button" id="map-3d-retry" hidden>ลองอีกครั้ง</button></div><div id="map-fallback" class="map-fallback" hidden>โหลดแผนที่ OpenStreetMap ไม่ได้ · แสดงหมุดตามข้อมูลพิกัดที่มี</div></div></div>
 <div id="navigation" class="navigation">
 <div class="empty-nav" id="empty-nav"><div class="empty-route-icon">⌖</div><div><strong>พร้อมออกเดินทาง</strong><p>เลือกห้องเรียนหรืออาคารจากรายการเพื่อเริ่มนำทาง</p></div></div>
 <div id="route-panel" hidden>
@@ -3163,10 +3178,18 @@ let view3D=true;
 const MAPLIBRE_VERSION='4.7.1',GL_STYLE='https://tiles.openfreemap.org/styles/bright';
 let glMap=null,glReady=false,glLoading=false,glAttempt=0,glRuntime=null,glDrawFrame=0,glTimeout=null,modelSignature='';
 function glActive(){return view3D&&glReady&&!!glMap}
+const POI_SYMBOLS=Object.freeze({
+ B21:{type:'shop',shape:'<path d="M3 10h18l-2 10H5L3 10ZM7 10l5-7 5 7M9 14v3m6-3v3"/>'},
+ B22:{type:'bank',shape:'<path d="M3 8l9-5 9 5H3ZM5 10v8m4-8v8m6-8v8m4-8v8M3 20h18"/>'},
+ B57:{type:'sport',shape:'<path d="M8 3h8v5a4 4 0 0 1-8 0V3ZM8 5H3v2a5 5 0 0 0 5 5m8-7h5v2a5 5 0 0 1-5 5M12 12v5m-4 4h8m-6-4h4v4"/>'}
+});
+const NON_MODEL_POINTS=new Set(Object.keys(POI_SYMBOLS));
+function placeIcon(symbol){return '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">'+symbol.shape+'</svg>'}
+
 // Schematic 3D symbols anchored to point locations, NOT surveyed footprints or height.
-const NON_MODEL_POINTS=new Set(['B21','B22','B57']); // shops/tenant locations and outdoor stadium remain ordinary pins
 function model3DData(){
- const points=buildings.filter(b=>positioned(b)&&!NON_MODEL_POINTS.has(b.id)).map(b=>({b,p:pointOf(b)})).filter(x=>x.p);
+ const exclude=NON_MODEL_POINTS; // special places have POI symbols instead of schematic buildings
+ const points=buildings.filter(b=>positioned(b)&&!exclude.has(b.id)).map(b=>({b,p:pointOf(b)})).filter(x=>x.p);
  const highFloor={};
  for(const r of rooms){const f=Number(r.floor);if(Number.isFinite(f)&&f>0)highFloor[r.building]=Math.max(highFloor[r.building]||0,f)}
  const models=points.map(({b,p})=>{
@@ -3309,9 +3332,20 @@ function fitPoints(points){
 }
 function fitCampus(){const points=buildings.filter(positioned).map(latLng);if(points.length)fitPoints(points);else{center=[14.1338,100.6123];zoom=16;renderMap()}}
 function fitJourney(){if(!selected||!positioned(selected.b)){if(origin){center=latLng(origin);zoom=17;renderMap()}else fitCampus();return}let pts=[latLng(selected.b)];if(origin)pts.push(latLng(origin));if(route)pts.push(...route.points);fitPoints(pts);if(zoom>18)zoom=18;renderMap()}
-function addMark(b,extra,text,label){
+function addMark(b,extra,text,label,markerXY=null){
  const p=pointOf(b);if(!p)return;let xy=screen(p.lat,p.lng);if(!xy)return;let [x,y]=xy,w=map.clientWidth,h=map.clientHeight;if(x< -20||x>w+20||y< -20||y>h+20)return;
  let el=document.createElement('button');el.className='mark '+(b.category||'')+' '+extra+' '+(p.reference?'reference-pin':b.kind==='gps'?'':'verified-pin');el.style.left=x+'px';el.style.top=y+'px';el.textContent=text||'';
+ const symbol=!extra&&POI_SYMBOLS[b.id];
+ if(symbol){
+  el.classList.add('poi-symbol','poi-'+symbol.type);el.innerHTML=placeIcon(symbol);
+  if(markerXY){
+   const [mx,my]=markerXY,dx=mx-x,dy=my-y,d=Math.hypot(dx,dy);
+   el.style.left=mx+'px';el.style.top=my+'px';
+   if(d>1){
+    const leader=document.createElement('span');leader.className='poi-leader';leader.style.left=x+'px';leader.style.top=y+'px';leader.style.width=d+'px';leader.style.transform='rotate('+Math.atan2(dy,dx)+'rad)';leader.setAttribute('aria-hidden','true');markers.appendChild(leader);
+   }
+  }
+ }
  if(b.kind==='gps'&&gpsWatchId!==null&&Number.isFinite(b.heading)){
   const rad=b.heading*Math.PI/180;
   const target=screen(b.lat+Math.cos(rad)*0.00015,b.lng+Math.sin(rad)*0.00015/Math.max(.01,Math.cos(b.lat*Math.PI/180)));
@@ -3353,11 +3387,23 @@ function renderOverlay(w,h){
  const visibleIds=new Set((document.body.dataset.screen==='map'&&!selected?buildings:filtered).map(b=>b.id));if(currentTab==='room'||clean($('search').value)){matched.rs.forEach(r=>visibleIds.add(r.building));}
  let list=buildings.filter(b=>positioned(b)&&(visibleIds.has(b.id)||selected?.b.id===b.id||origin?.id===b.id));
  const ordinary=list.filter(b=>selected?.b.id!==b.id&&origin?.id!==b.id);
- // In 3D the building models are directly clickable. Suppress numbered clusters and
- // redundant dots when models are visible. Individual pins stay available for 2D,
- // unmodeled locations, and distant overview zoom levels.
+ // No numbered clusters or duplicate pins over 3D buildings.
  const modelsVisible=glActive()&&glMap.getZoom()>=13.5;
- for(const b of ordinary){if(!modelsVisible||NON_MODEL_POINTS.has(b.id))addMark(b,'','','')}
+ map.dataset.modelsVisible=String(modelsVisible);
+ const poiMarkers=[];
+ for(const b of ordinary){
+  if(POI_SYMBOLS[b.id]){const p=pointOf(b),xy=p&&screen(p.lat,p.lng);if(xy&&xy[0]>=-20&&xy[0]<=w+20&&xy[1]>=-20&&xy[1]<=h+20)poiMarkers.push({b,x:xy[0],y:xy[1]});}
+  else if(!modelsVisible)addMark(b,'','','');
+ }
+ // Prevent overlapping icons; leader lines preserve the original coordinates.
+ const display=poiMarkers.map(p=>({...p,px:p.x,py:p.y}));
+ for(let pass=0;pass<3;pass++)for(let i=0;i<display.length;i++)for(let j=i+1;j<display.length;j++){
+  const a=display[i],b=display[j],dx=b.px-a.px,dy=b.py-a.py,d=Math.hypot(dx,dy);
+  if(d>=36)continue;
+  const ux=d>.01?dx/d:1,uy=d>.01?dy/d:0,shift=(36-d)/2;
+  a.px-=ux*shift;a.py-=uy*shift;b.px+=ux*shift;b.py+=uy*shift;
+ }
+ for(const p of display)addMark(p.b,'','','',[p.px,p.py]);
  if(origin?.kind==='building'){const b=getB(origin.id);if(positioned(b))addMark(b,'origin','A','เริ่มต้น')}
  if(selected&&positioned(selected.b))addMark(selected.b,'selected','B','ปลายทาง');
  if(userGPS)addMark(userGPS,'gps','',gpsWatchId!==null?'ตำแหน่ง GPS สด':'ตำแหน่งล่าสุด');
