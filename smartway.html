@@ -3164,9 +3164,9 @@ const MAPLIBRE_VERSION='4.7.1',GL_STYLE='https://tiles.openfreemap.org/styles/br
 let glMap=null,glReady=false,glLoading=false,glAttempt=0,glRuntime=null,glDrawFrame=0,glTimeout=null,modelSignature='';
 function glActive(){return view3D&&glReady&&!!glMap}
 // Schematic 3D symbols anchored to point locations, NOT surveyed footprints or height.
+const NON_MODEL_POINTS=new Set(['B21','B22','B57']); // shops/tenant locations and outdoor stadium remain ordinary pins
 function model3DData(){
- const exclude=new Set(['B21','B22','B57']); // shops/tenant locations and outdoor stadium remain ordinary pins
- const points=buildings.filter(b=>positioned(b)&&!exclude.has(b.id)).map(b=>({b,p:pointOf(b)})).filter(x=>x.p);
+ const points=buildings.filter(b=>positioned(b)&&!NON_MODEL_POINTS.has(b.id)).map(b=>({b,p:pointOf(b)})).filter(x=>x.p);
  const highFloor={};
  for(const r of rooms){const f=Number(r.floor);if(Number.isFinite(f)&&f>0)highFloor[r.building]=Math.max(highFloor[r.building]||0,f)}
  const models=points.map(({b,p})=>{
@@ -3353,18 +3353,11 @@ function renderOverlay(w,h){
  const visibleIds=new Set((document.body.dataset.screen==='map'&&!selected?buildings:filtered).map(b=>b.id));if(currentTab==='room'||clean($('search').value)){matched.rs.forEach(r=>visibleIds.add(r.building));}
  let list=buildings.filter(b=>positioned(b)&&(visibleIds.has(b.id)||selected?.b.id===b.id||origin?.id===b.id));
  const ordinary=list.filter(b=>selected?.b.id!==b.id&&origin?.id!==b.id);
- // Group crowded markers in 3D overview. Selecting a group zooms in; actual point locations remain unchanged.
- if(glActive()&&glMap.getZoom()<15.1){
-  const groups=new Map(),cell=32;
-  for(const b of ordinary){const p=pointOf(b),xy=screen(p.lat,p.lng);if(!xy||xy[0]<-20||xy[0]>w+20||xy[1]<-20||xy[1]>h+20)continue;
-   const k=Math.round(xy[0]/cell)+':'+Math.round(xy[1]/cell);if(!groups.has(k))groups.set(k,[]);groups.get(k).push(b)}
-  for(const group of groups.values()){
-   if(group.length===1){addMark(group[0],'','','');continue}
-   const ps=group.map(pointOf),lat=ps.reduce((a,p)=>a+p.lat,0)/ps.length,lng=ps.reduce((a,p)=>a+p.lng,0)/ps.length,xy=screen(lat,lng);if(!xy)continue;
-   const el=document.createElement('button');el.className='mark cluster';el.style.left=xy[0]+'px';el.style.top=xy[1]+'px';el.textContent=group.length;el.title='ซูมดู '+group.length+' จุด';el.setAttribute('aria-label',el.title);
-   el.onclick=e=>{e.stopPropagation();if(walkingActive)walkingFollow=false;glMap.easeTo({center:[lng,lat],zoom:Math.min(18,glMap.getZoom()+1.3),duration:300})};markers.appendChild(el)
-  }
- }else for(const b of ordinary)addMark(b,'','','');
+ // In 3D the building models are directly clickable. Suppress numbered clusters and
+ // redundant dots when models are visible. Individual pins stay available for 2D,
+ // unmodeled locations, and distant overview zoom levels.
+ const modelsVisible=glActive()&&glMap.getZoom()>=13.5;
+ for(const b of ordinary){if(!modelsVisible||NON_MODEL_POINTS.has(b.id))addMark(b,'','','')}
  if(origin?.kind==='building'){const b=getB(origin.id);if(positioned(b))addMark(b,'origin','A','เริ่มต้น')}
  if(selected&&positioned(selected.b))addMark(selected.b,'selected','B','ปลายทาง');
  if(userGPS)addMark(userGPS,'gps','',gpsWatchId!==null?'ตำแหน่ง GPS สด':'ตำแหน่งล่าสุด');
