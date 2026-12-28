@@ -1,6 +1,6 @@
 /* VRU Smart Way: cache only the public app shell, never live GPS, routes or external map tiles. */
 const CACHE_PREFIX='vru-smart-way-pwa-';
-const CACHE_NAME=CACHE_PREFIX+'clean-5ccaf77f8e47';
+const CACHE_NAME=CACHE_PREFIX+'poi-78710ff8d4dc';
 const APP=new URL('./smartway.html',self.registration.scope).href;
 const ASSETS=['./smartway.html','./manifest.json','./icon-192.png','./icon-512.png']
   .map(path=>new URL(path,self.registration.scope).href);
